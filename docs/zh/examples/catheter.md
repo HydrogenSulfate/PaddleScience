@@ -335,7 +335,7 @@ $$⟨x_{up}⟩ = - ∫^{-∞}_{0} ρ(x)xdx ≈ - \frac{1}{N} ∑_{i=1}^{N} xi$$
 
 ```py
 --8<--
-examples/catheter/catheter.py:31:75
+examples/catheter/catheter.py:32:76
 --8<--
 ```
 
@@ -361,7 +361,7 @@ ppsci/arch/geofno.py:95:205
 
 ```python
 --8<--
-examples/catheter/catheter.py:162:177
+examples/catheter/catheter.py:164:177
 --8<--
 ```
 

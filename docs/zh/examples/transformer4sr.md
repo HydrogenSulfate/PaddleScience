@@ -105,17 +105,17 @@ git clone https://huggingface.co/datasets/yoshitomo-matsubara/srsd-feynman_hard/
 
 训练时需要读取自主生成的数据集：
 
-``` py linenums="37"
+``` py linenums="38"
 --8<--
-examples/transformer4sr/transformer4sr.py:37:45
+examples/transformer4sr/transformer4sr.py:38:46
 --8<--
 ```
 
 验证时需要读取 SRSD 数据集：
 
-``` py linenums="134"
+``` py linenums="135"
 --8<--
-examples/transformer4sr/transformer4sr.py:134:143
+examples/transformer4sr/transformer4sr.py:135:144
 --8<--
 ```
 
@@ -131,9 +131,9 @@ examples/transformer4sr/conf/transformer4sr.yaml:50:58
 
 在本问题中，我们使用神经网络 `Transformer` 作为模型。
 
-``` py linenums="46"
+``` py linenums="47"
 --8<--
-examples/transformer4sr/transformer4sr.py:46:55
+examples/transformer4sr/transformer4sr.py:47:56
 --8<--
 ```
 
@@ -143,9 +143,9 @@ examples/transformer4sr/transformer4sr.py:46:55
 
 本案例使用一种自定义的学习率策略 `LambdaDecay`，该学习率策略支持自定义学习率衰减函数。训练过程会调用优化器来更新模型参数，此处选择较为常用的 `Adam` 优化器。
 
-``` py linenums="56"
+``` py linenums="57"
 --8<--
-examples/transformer4sr/transformer4sr.py:56:68
+examples/transformer4sr/transformer4sr.py:57:69
 --8<--
 ```
 
@@ -153,9 +153,9 @@ examples/transformer4sr/transformer4sr.py:56:68
 
 在本案例中，我们使用监督数据集对模型进行训练，因此需要构建监督约束 `SupervisedConstraint`：
 
-``` py linenums="69"
+``` py linenums="70"
 --8<--
-examples/transformer4sr/transformer4sr.py:69:91
+examples/transformer4sr/transformer4sr.py:70:92
 --8<--
 ```
 
@@ -185,9 +185,9 @@ examples/transformer4sr/functions_loss_metric.py:26:30
 
 在约束构建完毕之后，以我们刚才的命名为关键字，封装到一个字典中，方便后续访问：
 
-``` py linenums="92"
+``` py linenums="93"
 --8<--
-examples/transformer4sr/transformer4sr.py:92:94
+examples/transformer4sr/transformer4sr.py:93:95
 --8<--
 ```
 
@@ -195,9 +195,9 @@ examples/transformer4sr/transformer4sr.py:92:94
 
 在训练过程中通常会按一定轮数间隔，用验证集(测试集)评估当前模型的训练情况，因此使用 `ppsci.validate.SupervisedValidator` 构建评估器，构建过程与 [约束构建](#35) 类似。
 
-``` py linenums="95"
+``` py linenums="96"
 --8<--
-examples/transformer4sr/transformer4sr.py:95:116
+examples/transformer4sr/transformer4sr.py:96:117
 --8<--
 ```
 
@@ -223,9 +223,9 @@ examples/transformer4sr/conf/transformer4sr.yaml:71:77
 
 完成上述设置之后，只需要将上述实例化的对象按顺序传递给 `ppsci.solver.Solver`，然后启动训练、评估。
 
-``` py linenums="117"
+``` py linenums="118"
 --8<--
-examples/transformer4sr/transformer4sr.py:117:131
+examples/transformer4sr/transformer4sr.py:118:132
 --8<--
 ```
 
@@ -233,17 +233,17 @@ examples/transformer4sr/transformer4sr.py:117:131
 
 该案例在开源符号回归数据集 [SRSD](https://arxiv.org/abs/2206.10540)(Rethinking Symbolic Regression Datasets and Benchmarks for Scientific Discovery) 上进行模型验证，验证时采用自回归的方式运行解码器，不需要运行编码器。验证时的指标为一种基于树编辑距离的归一化指标 ZSS。
 
-``` py linenums="157"
+``` py linenums="158"
 --8<--
-examples/transformer4sr/transformer4sr.py:157:183
+examples/transformer4sr/transformer4sr.py:158:184
 --8<--
 ```
 
 可视化的代码定义在文件 functions_vis.py 中，除了对验证集中的结果进行可视化外，还提供了一个公式为 $25*x1+x2*log(x1)$ 的 demo 的可视化结果：
 
-``` py linenums="205"
+``` py linenums="206"
 --8<--
-examples/transformer4sr/transformer4sr.py:205:209
+examples/transformer4sr/transformer4sr.py:206:210
 --8<--
 ```
 
