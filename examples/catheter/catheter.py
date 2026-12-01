@@ -20,6 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import paddle
 from omegaconf import DictConfig
+from omegaconf import OmegaConf
 
 import ppsci
 from ppsci.loss import L2RelLoss
@@ -134,6 +135,7 @@ def train(cfg: DictConfig):
 
     # set optimizer
     ITERS_PER_EPOCH = int(cfg.TRAIN_DATA.n / cfg.TRAIN.batch_size)
+    cfg.TRAIN.iters_per_epoch = ITERS_PER_EPOCH
     scheduler = lr_scheduler.Step(
         **cfg.TRAIN.lr_scheduler, iters_per_epoch=ITERS_PER_EPOCH
     )
@@ -160,17 +162,15 @@ def train(cfg: DictConfig):
     }
 
     # initialize solver
+    solver_cfg = OmegaConf.merge(
+        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
+    )
     solver = ppsci.solver.Solver(
         model,
         constraint,
-        cfg.output_dir,
-        optimizer,
-        epochs=cfg.TRAIN.epochs,
-        iters_per_epoch=ITERS_PER_EPOCH,
-        eval_with_no_grad=True,
-        eval_during_train=cfg.TRAIN.eval_during_train,
+        optimizer=optimizer,
         validator=l2rel_validator,
-        save_freq=cfg.TRAIN.save_freq,
+        cfg=solver_cfg,
     )
 
     # train model
@@ -242,9 +242,10 @@ def export(cfg: DictConfig):
     # set model
     model = ppsci.arch.FNO1d(**cfg.MODEL)
     # initialize solver
+    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
-        pretrained_model_path=cfg.INFER.pretrained_model_path,
+        cfg=solver_cfg,
     )
     # export model
     from paddle.static import InputSpec
