@@ -25,6 +25,7 @@ from functions_loss_metric import compute_inaccuracy
 from functions_loss_metric import cross_entropy_loss_func
 from functions_vis import VisualizeFuncs
 from omegaconf import DictConfig
+from omegaconf import OmegaConf
 from tqdm import tqdm
 from utils import compute_norm_zss_dist
 from utils import is_tree_complete
@@ -248,9 +249,10 @@ def export(cfg: DictConfig):
     warpped_model.eval()
 
     # initialize solver
+    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         warpped_model,
-        pretrained_model_path=cfg.INFER.pretrained_model_path,
+        cfg=solver_cfg,
     )
 
     # export model
