@@ -538,30 +538,34 @@ class Solver:
                 for expr in getattr(item, "output_expr", {}).values()
             )
             if has_symbolic_expr:
-                if hasattr(core, "_set_prim_all_enabled"):
-                    core._set_prim_all_enabled(True)
-                    logger.message(
-                        "Enabled primitive op decomposition for to_static with "
-                        "symbolic derivatives."
-                    )
-                else:
-                    logger.warning(
-                        "to_static with symbolic derivatives may fail because "
-                        "primitive op decomposition is unavailable in this "
-                        "Paddle build."
-                    )
+                core.set_prim_eager_enabled(True)
+                core._set_prim_all_enabled(True)
+                if (
+                    cfg
+                    and cfg.full_graph
+                    and hasattr(core, "_clear_prim_vjp_skip_default_ops")
+                ):
+                    # Paddle skips matmul_grad VJP decomposition by default for
+                    # CINN performance. Full-graph higher-order derivatives need
+                    # it to avoid unsupported matmul_triple_grad in the outer
+                    # backward graph.
+                    core._clear_prim_vjp_skip_default_ops()
+                logger.message(
+                    "Primitive op decomposition is enabled for symbolic derivatives "
+                    "in to_static mode."
+                )
 
             jit.enable_to_static(self.to_static)
             logger.message("Enable jit.to_static for computational optimization.")
             self.forward_helper.train_forward = paddle.jit.to_static(
                 self.forward_helper.train_forward,
                 full_graph=cfg.full_graph if cfg else None,
-                backend='CINN',
+                backend="CINN",
             )
             self.forward_helper.eval_forward = paddle.jit.to_static(
                 self.forward_helper.eval_forward,
                 full_graph=cfg.full_graph if cfg else None,
-                backend='CINN',
+                backend="CINN",
             )
 
         # convert sympy to callable object if exist
