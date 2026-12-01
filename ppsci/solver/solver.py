@@ -555,11 +555,13 @@ class Solver:
             logger.message("Enable jit.to_static for computational optimization.")
             self.forward_helper.train_forward = paddle.jit.to_static(
                 self.forward_helper.train_forward,
-                # full_graph=True,
+                full_graph=cfg.full_graph if cfg else None,
+                backend='CINN',
             )
             self.forward_helper.eval_forward = paddle.jit.to_static(
                 self.forward_helper.eval_forward,
-                # full_graph=True,
+                full_graph=cfg.full_graph if cfg else None,
+                backend='CINN',
             )
 
         # convert sympy to callable object if exist
