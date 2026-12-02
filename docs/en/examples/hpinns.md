@@ -203,9 +203,9 @@ examples/hpinns/holography.py:58:60
 --8<--
 ```
 
-``` py linenums="195"
+``` py linenums="194"
 --8<--
-examples/hpinns/holography.py:195:197
+examples/hpinns/holography.py:194:196
 --8<--
 ```
 
@@ -291,7 +291,7 @@ After completing the above settings, you only need to pass the instantiated obje
 
 ``` py linenums="179"
 --8<--
-examples/hpinns/holography.py:179:192
+examples/hpinns/holography.py:179:191
 --8<--
 ```
 
@@ -301,9 +301,9 @@ Since there are multiple training modes in this problem, $[2,1+k]$ complete trai
 
 PaddleScience provides a visualizer, but due to the large number of pictures and complexity of this problem, a visualization function is customized in the code. Visualization can be achieved by calling the custom function.
 
-``` py linenums="279"
+``` py linenums="278"
 --8<--
-examples/hpinns/holography.py:279:292
+examples/hpinns/holography.py:278:291
 --8<--
 ```
 

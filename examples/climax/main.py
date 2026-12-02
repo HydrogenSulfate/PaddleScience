@@ -245,15 +245,12 @@ def train(cfg: DictConfig):
     # initialize solver (env CLIMAX_USE_CINN overrides cfg.to_static)
     cfg.to_static = _USE_CINN
     cfg.TRAIN.iters_per_epoch = ITERS_PER_EPOCH
-    solver_cfg = OmegaConf.merge(
-        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
-    )
     solver = ppsci.solver.Solver(
         model=model,
         constraint=constraint,
         optimizer=optimizer,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # train model
     solver.train()

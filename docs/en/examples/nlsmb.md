@@ -193,9 +193,9 @@ examples/NLS-MB/NLS-MB_optical_soliton.py:188:209
 
 After the model training is completed, we can take points in the computational domain for prediction, manually calculate the amplitude, and visualize the results.
 
-``` py linenums="264"
+``` py linenums="261"
 --8<--
-examples/NLS-MB/NLS-MB_optical_soliton.py:264:278
+examples/NLS-MB/NLS-MB_optical_soliton.py:261:275
 --8<--
 ```
 
@@ -205,9 +205,9 @@ examples/NLS-MB/NLS-MB_optical_soliton.py:264:278
 
 After completing the above settings, you only need to pass the instantiated objects to `ppsci.solver.Solver` in order, and then start training, evaluation, and visualization.
 
-``` py linenums="214"
+``` py linenums="211"
 --8<--
-examples/NLS-MB/NLS-MB_optical_soliton.py:214:227
+examples/NLS-MB/NLS-MB_optical_soliton.py:211:224
 --8<--
 ```
 
@@ -215,9 +215,9 @@ examples/NLS-MB/NLS-MB_optical_soliton.py:214:227
 
 After training with the `Adam` optimizer, we can replace the optimizer with the second-order optimizer `L-BFGS` to continue training for a small number of epochs (here we use 10% of the `Adam` optimization epochs), thereby further improving model accuracy.
 
-``` py linenums="229"
+``` py linenums="226"
 --8<--
-examples/NLS-MB/NLS-MB_optical_soliton.py:229:262
+examples/NLS-MB/NLS-MB_optical_soliton.py:226:259
 --8<--
 ```
 

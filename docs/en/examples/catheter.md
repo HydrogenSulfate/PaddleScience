@@ -335,7 +335,7 @@ After loading data, x and y need to be merged, and merged training data reshaped
 
 ```py
 --8<--
-examples/catheter/catheter.py:32:76
+examples/catheter/catheter.py:31:75
 --8<--
 ```
 
@@ -361,7 +361,7 @@ After completing above settings, just pass instantiated objects to `ppsci.solver
 
 ```python
 --8<--
-examples/catheter/catheter.py:164:177
+examples/catheter/catheter.py:163:173
 --8<--
 ```
 

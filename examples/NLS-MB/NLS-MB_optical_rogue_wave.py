@@ -231,9 +231,6 @@ def train(cfg: DictConfig):
     validator = {residual_validator.name: residual_validator}
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
-    )
     solver = ppsci.solver.Solver(
         model,
         constraint,
@@ -241,7 +238,7 @@ def train(cfg: DictConfig):
         equation=equation,
         geom=geom,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # train model
     solver.train()
@@ -348,13 +345,12 @@ def evaluate(cfg: DictConfig):
     validator = {residual_validator.name: residual_validator}
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
         equation=equation,
         geom=geom,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     solver.eval()
 
@@ -380,10 +376,9 @@ def export(cfg: DictConfig):
     model = ppsci.arch.MLP(**cfg.MODEL)
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # export model
     from paddle.static import InputSpec

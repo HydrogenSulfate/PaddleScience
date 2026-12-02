@@ -142,9 +142,6 @@ def train(cfg: DictConfig):
     }
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
-    )
     solver = ppsci.solver.Solver(
         model,
         constraint,
@@ -153,7 +150,7 @@ def train(cfg: DictConfig):
         geom=geom,
         validator=validator,
         visualizer=visualizer,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # train model
     solver.train()
@@ -280,14 +277,13 @@ def evaluate(cfg: DictConfig):
         )
     }
 
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
         equation=equation,
         geom=geom,
         validator=validator,
         visualizer=visualizer,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     solver.eval()
     # visualize prediction
@@ -299,10 +295,9 @@ def export(cfg: DictConfig):
     model = ppsci.arch.MLP(**cfg.MODEL)
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # export model
     from paddle.static import InputSpec

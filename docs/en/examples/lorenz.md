@@ -221,9 +221,9 @@ examples/lorenz/conf/transformer.yaml:39:46
 
 We again use `SupervisedConstraint`. The data loading configuration is:
 
-``` py linenums="63" title="examples/lorenz/train_transformer.py"
+``` py linenums="62" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:63:80
+examples/lorenz/train_transformer.py:62:79
 --8<--
 ```
 
@@ -231,9 +231,9 @@ examples/lorenz/train_transformer.py:63:80
 
 The code for defining supervised constraints is as follows:
 
-``` py linenums="82" title="examples/lorenz/train_transformer.py"
+``` py linenums="81" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:82:87
+examples/lorenz/train_transformer.py:81:86
 --8<--
 ```
 
@@ -248,9 +248,9 @@ The Transformer operates entirely within the latent encoding space.
 
 Expressed in PaddleScience code as follows:
 
-``` py linenums="93" title="examples/lorenz/train_transformer.py"
+``` py linenums="92" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:93:93
+examples/lorenz/train_transformer.py:92:92
 --8<--
 ```
 
@@ -260,9 +260,9 @@ In addition to filling in `input_keys` and `output_keys`, the class `PhysformerG
 
 The learning rate method used in this case is `CosineWarmRestarts`, and the learning rate size is set to 0.001. The optimizer uses `Adam`, and gradient clipping uses the `ClipGradByGlobalNorm` method built in Paddle. Expressed in PaddleScience code as follows:
 
-``` py linenums="96" title="examples/lorenz/train_transformer.py"
+``` py linenums="95" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:96:102
+examples/lorenz/train_transformer.py:95:101
 --8<--
 ```
 
@@ -270,9 +270,9 @@ examples/lorenz/train_transformer.py:96:102
 
 During the training process, the training status of the current model will be evaluated using the validation set at certain training round intervals, and `SupervisedValidator` is needed to construct the validator. Expressed in PaddleScience code as follows:
 
-``` py linenums="105" title="examples/lorenz/train_transformer.py"
+``` py linenums="104" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:105:130
+examples/lorenz/train_transformer.py:104:129
 --8<--
 ```
 
@@ -280,23 +280,23 @@ examples/lorenz/train_transformer.py:105:130
 
 To visualize results, we must map the Transformer's latent output back to physical space using the Decoder. We define an `OutputTransform` for this purpose:
 
-``` py linenums="33" title="examples/lorenz/train_transformer.py"
+``` py linenums="32" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:33:51
+examples/lorenz/train_transformer.py:32:50
 --8<--
 ```
 
-``` py linenums="59" title="examples/lorenz/train_transformer.py"
+``` py linenums="58" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:59:60
+examples/lorenz/train_transformer.py:58:59
 --8<--
 ```
 
 `OutputTransform` loads the Embedding model and decodes the latent vectors. We then construct the visualizer:
 
-``` py linenums="133" title="examples/lorenz/train_transformer.py"
+``` py linenums="132" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:133:150
+examples/lorenz/train_transformer.py:132:149
 --8<--
 ```
 
@@ -306,9 +306,9 @@ First, use the dataset in `mse_validator` above for visualization, and introduce
 
 After completing the above settings, you only need to pass the instantiated objects to `ppsci.solver.Solver`, and then start training and evaluation.
 
-``` py linenums="155" title="examples/lorenz/train_transformer.py"
+``` py linenums="151" title="examples/lorenz/train_transformer.py"
 --8<--
-examples/lorenz/train_transformer.py:155:168
+examples/lorenz/train_transformer.py:151:164
 --8<--
 ```
 

@@ -197,15 +197,12 @@ def train(cfg: DictConfig):
     validator_idn = {sup_validator_idn.name: sup_validator_idn}
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
-    )
     solver = ppsci.solver.Solver(
         model_list,
         constraint_idn,
         optimizer=optimizer_idn,
         validator=validator_idn,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # train model

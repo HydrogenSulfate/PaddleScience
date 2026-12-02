@@ -222,7 +222,7 @@ After training, the trained model can be evaluated and visualized in `eval` mode
 
 ``` py linenums="253"
 --8<--
-examples/biharmonic2d/biharmonic2d.py:253:330
+examples/biharmonic2d/biharmonic2d.py:253:329
 --8<--
 ```
 

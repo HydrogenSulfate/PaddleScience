@@ -93,9 +93,9 @@ OpenFWI一共12份数据集，共分成了四类：Vel Family、Fault Family、S
 由于一份数据集由120个数据文件组成，传入所有文件路径是很麻烦的。为了方便读取数据，可以将所有路径打包成一个文本文件。通过依次解析其中的路径，从而读取所有数据。由于这种特殊的读取方式，我们无法使用PaddleScience内置的dataset API，所以自定义了`ppsci.data.dataset.FWIDataset`。
 
 下面给出dataloader的配置代码：
-``` py linenums="122"
+``` py linenums="121"
 --8<--
-examples/velocityGAN/velocityGAN.py:122:143
+examples/velocityGAN/velocityGAN.py:121:142
 --8<--
 ```
 其中，`dataset`使用我们自定义的`FWIDataset`，`anno`传入的是文本文件的路径，它包含了所有数据文件的路径。
@@ -106,9 +106,9 @@ examples/velocityGAN/velocityGAN.py:122:143
 
 模型的构建代码如下：
 
-``` py linenums="114"
+``` py linenums="113"
 --8<--
-examples/velocityGAN/velocityGAN.py:114:116
+examples/velocityGAN/velocityGAN.py:113:115
 --8<--
 ```
 
@@ -158,9 +158,9 @@ examples/velocityGAN/functions.py:80:80
 
 构建代码如下：
 
-``` py linenums="145"
+``` py linenums="144"
 --8<--
-examples/velocityGAN/velocityGAN.py:145:160
+examples/velocityGAN/velocityGAN.py:144:159
 --8<--
 ```
 
@@ -172,9 +172,9 @@ examples/velocityGAN/velocityGAN.py:145:160
 
 VelocityGAN使用AdamW优化器，可直接调用`ppsci.optimizer.AdamW`构建，代码如下：
 
-``` py linenums="162"
+``` py linenums="161"
 --8<--
-examples/velocityGAN/velocityGAN.py:162:167
+examples/velocityGAN/velocityGAN.py:161:166
 --8<--
 ```
 
@@ -182,17 +182,17 @@ examples/velocityGAN/velocityGAN.py:162:167
 
 将构建好的模型、约束、优化器和其它参数传递给 `ppsci.solver.Solver`。
 
-``` py linenums="169"
+``` py linenums="168"
 --8<--
-examples/velocityGAN/velocityGAN.py:169:204
+examples/velocityGAN/velocityGAN.py:168:203
 --8<--
 ```
 
 ### 3.8 模型训练
 
-``` py linenums="206"
+``` py linenums="205"
 --8<--
-examples/velocityGAN/velocityGAN.py:206:210
+examples/velocityGAN/velocityGAN.py:205:209
 --8<--
 ```
 
@@ -225,7 +225,7 @@ examples/velocityGAN/velocityGAN.py:57:69
 
 ``` py linenums="71"
 --8<--
-examples/velocityGAN/velocityGAN.py:71:80
+examples/velocityGAN/velocityGAN.py:71:79
 --8<--
 ```
 
@@ -233,9 +233,9 @@ examples/velocityGAN/velocityGAN.py:71:80
 
 评估完成后，我们以图片的形式对结果进行可视化，代码如下：
 
-``` py linenums="82"
+``` py linenums="81"
 --8<--
-examples/velocityGAN/velocityGAN.py:82:96
+examples/velocityGAN/velocityGAN.py:81:95
 --8<--
 ```
 

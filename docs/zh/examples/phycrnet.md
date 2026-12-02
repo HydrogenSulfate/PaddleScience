@@ -81,9 +81,9 @@ $$K_s = \begin{bmatrix}
 
 ![image](https://paddle-org.bj.bcebos.com/paddlescience/docs/phycrnet/Hard_IC_BC.png)
 
-``` py linenums="16"
+``` py linenums="15"
 --8<--
-examples/phycrnet/main.py:16:38
+examples/phycrnet/main.py:15:37
 --8<--
 ```
 
@@ -96,9 +96,9 @@ examples/phycrnet/conf/burgers_equations.yaml:38:46
 ### 3.2 数据载入
 我们使用RK4或者谱方法生成的数据（初值为使用正态分布生成），需要从.mat文件中将其读入，：
 
-``` py linenums="39"
+``` py linenums="38"
 --8<--
-examples/phycrnet/main.py:39:64
+examples/phycrnet/main.py:38:63
 --8<--
 ```
 
@@ -106,9 +106,9 @@ examples/phycrnet/main.py:39:64
 
 设置约束以及相关损失函数：
 
-``` py linenums="66"
+``` py linenums="65"
 --8<--
-examples/phycrnet/main.py:66:83
+examples/phycrnet/main.py:65:82
 --8<--
 ```
 
@@ -116,9 +116,9 @@ examples/phycrnet/main.py:66:83
 
 设置评估数据集和相关损失函数：
 
-``` py linenums="85"
+``` py linenums="84"
 --8<--
-examples/phycrnet/main.py:85:103
+examples/phycrnet/main.py:84:102
 --8<--
 ```
 
@@ -126,9 +126,9 @@ examples/phycrnet/main.py:85:103
 
 训练过程会调用优化器来更新模型参数，此处选择 `Adam` 优化器并设定 `learning_rate`
 
-``` py linenums="105"
+``` py linenums="104"
 --8<--
-examples/phycrnet/main.py:105:107
+examples/phycrnet/main.py:104:106
 --8<--
 ```
 
@@ -142,33 +142,33 @@ $$
 
 这一步需要通过设置外界函数来进行，因此在训练过程中，我们使用`function.transform_out`来进行训练
 
-``` py linenums="39"
+``` py linenums="38"
 --8<--
-examples/phycrnet/main.py:39:43
+examples/phycrnet/main.py:38:42
 --8<--
 ```
 
 而在评估过程中，我们使用`function.tranform_output_val`来进行评估，并生成累计均方根误差。
 
-``` py linenums="126"
+``` py linenums="119"
 --8<--
-examples/phycrnet/main.py:126:127
+examples/phycrnet/main.py:119:120
 --8<--
 ```
 
 完成上述设置之后，只需要将上述实例化的对象按顺序传递给 `ppsci.solver.Solver`。
 
-``` py linenums="109"
+``` py linenums="108"
 --8<--
-examples/phycrnet/main.py:109:122
+examples/phycrnet/main.py:108:115
 --8<--
 ```
 
 最后启动训练、评估即可：
 
-``` py linenums="124"
+``` py linenums="117"
 --8<--
-examples/phycrnet/main.py:124:128
+examples/phycrnet/main.py:117:121
 --8<--
 ```
 

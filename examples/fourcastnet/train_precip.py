@@ -23,7 +23,6 @@ import numpy as np
 import paddle
 import utils as fourcast_utils
 from omegaconf import DictConfig
-from omegaconf import OmegaConf
 
 import ppsci
 
@@ -164,15 +163,12 @@ def train(cfg: DictConfig):
     optimizer = ppsci.optimizer.Adam(lr_scheduler)(model)
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
-    )
     solver = ppsci.solver.Solver(
         model,
         constraint,
         optimizer=optimizer,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # train model
     solver.train()
@@ -304,12 +300,11 @@ def evaluate(cfg: DictConfig):
         )
     }
 
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
         validator=validator,
         visualizer=visualizer,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     solver.eval()
     # visualize prediction
@@ -331,10 +326,9 @@ def export(cfg: DictConfig):
     )
     model = ppsci.arch.PrecipNet(**model_cfg)
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # export model
     from paddle.static import InputSpec

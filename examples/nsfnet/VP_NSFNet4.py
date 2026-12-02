@@ -20,7 +20,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import paddle
 from omegaconf import DictConfig
-from omegaconf import OmegaConf
 
 import ppsci
 from ppsci.utils import logger
@@ -283,12 +282,6 @@ def train(cfg: DictConfig):
     lr_scheduler = ppsci.optimizer.lr_scheduler.Piecewise(**cfg.TRAIN.lr_scheduler)()
     optimizer = ppsci.optimizer.Adam(lr_scheduler)(model)
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg,
-        {
-            "TRAIN": {"checkpoint_path": None, "pretrained_model_path": None},
-        },
-    )
     solver = ppsci.solver.Solver(
         model=model,
         constraint=constraint,
@@ -296,7 +289,7 @@ def train(cfg: DictConfig):
         equation=equation,
         geom=geom,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # train model
     solver.train()
@@ -454,10 +447,9 @@ def export(cfg: DictConfig):
     model = ppsci.arch.MLP(**cfg.MODEL)
 
     # load pretrained model
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model=model,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # export models

@@ -145,15 +145,15 @@ examples/nsfnet/VP_NSFNet3.py:316:326
 
 ``` py linenums="327"
 --8<--
-examples/nsfnet/VP_NSFNet3.py:327:341
+examples/nsfnet/VP_NSFNet3.py:327:337
 --8<--
 ```
 
 最后启动训练即可：
 
-``` py linenums="342"
+``` py linenums="338"
 --8<--
-examples/nsfnet/VP_NSFNet3.py:342:343
+examples/nsfnet/VP_NSFNet3.py:338:339
 --8<--
 ```
 

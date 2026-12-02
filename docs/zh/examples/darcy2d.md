@@ -215,7 +215,7 @@ examples/darcy/darcy2d.py:102:143
 
 ``` py linenums="144"
 --8<--
-examples/darcy/darcy2d.py:144:163
+examples/darcy/darcy2d.py:144:160
 --8<--
 ```
 
@@ -223,9 +223,9 @@ examples/darcy/darcy2d.py:144:163
 
 在使用 `Adam` 优化器训练完毕之后，我们可以将优化器更换成二阶优化器 `L-BFGS` 继续训练少量轮数（此处我们使用 `Adam` 优化轮数的 10% 即可），从而进一步提高模型精度。
 
-``` py linenums="166"
+``` py linenums="163"
 --8<--
-examples/darcy/darcy2d.py:166:201
+examples/darcy/darcy2d.py:163:198
 --8<--
 
 ```

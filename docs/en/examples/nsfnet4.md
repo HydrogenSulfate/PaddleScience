@@ -78,9 +78,9 @@ The dataset is a high-precision dataset of three-dimensional incompressible forc
 
 This paper uses the classic PINN MLP model for training.
 
-``` py linenums="138"
+``` py linenums="137"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:138:138
+examples/nsfnet/VP_NSFNet4.py:137:137
 --8<--
 ```
 
@@ -88,9 +88,9 @@ examples/nsfnet/VP_NSFNet4.py:138:138
 
 Boundary points, initial value points, and internal points for calculating residuals are taken successively (see section 3.3 of [paper](https://arxiv.org/abs/2003.06496) for specific selection method) and test points are generated.
 
-``` py linenums="140"
+``` py linenums="139"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:140:168
+examples/nsfnet/VP_NSFNet4.py:139:167
 --8<--
 ```
 
@@ -98,9 +98,9 @@ examples/nsfnet/VP_NSFNet4.py:140:168
 
 To change the selected smaller rectangular area into a cubic area, we embed the normalization function before the network training.
 
-``` py linenums="170"
+``` py linenums="169"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:170:175
+examples/nsfnet/VP_NSFNet4.py:169:174
 --8<--
 ```
 
@@ -108,17 +108,17 @@ examples/nsfnet/VP_NSFNet4.py:170:175
 
 Since our boundary points and initial value points have analytical solutions, we use supervised constraints, where alpha and beta are the weights of the loss function, which are both taken as 100 in this code, consistent with the description in the paper.
 
-``` py linenums="227"
+``` py linenums="226"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:227:238
+examples/nsfnet/VP_NSFNet4.py:226:237
 --8<--
 ```
 
 Use internal points to construct residual constraints of Navier-Stokes equations
 
-``` py linenums="240"
+``` py linenums="239"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:240:263
+examples/nsfnet/VP_NSFNet4.py:239:262
 --8<--
 ```
 
@@ -126,9 +126,9 @@ examples/nsfnet/VP_NSFNet4.py:240:263
 
 Use the test set generated during data generation for model evaluation:
 
-``` py linenums="272"
+``` py linenums="271"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:272:277
+examples/nsfnet/VP_NSFNet4.py:271:276
 --8<--
 ```
 
@@ -136,9 +136,9 @@ examples/nsfnet/VP_NSFNet4.py:272:277
 
 Consistent with the description in the paper, we use piecewise learning rate to construct the Adam optimizer, where the number of training epochs can be adjusted by adjusting epoch_list.
 
-``` py linenums="282"
+``` py linenums="281"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:282:284
+examples/nsfnet/VP_NSFNet4.py:281:283
 --8<--
 ```
 
@@ -146,17 +146,17 @@ examples/nsfnet/VP_NSFNet4.py:282:284
 
 After completing the above settings, you only need to pass the instantiated objects to `ppsci.solver.Solver`.
 
-``` py linenums="285"
+``` py linenums="284"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:285:300
+examples/nsfnet/VP_NSFNet4.py:284:293
 --8<--
 ```
 
 Finally start training:
 
-``` py linenums="301"
+``` py linenums="294"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:301:302
+examples/nsfnet/VP_NSFNet4.py:294:295
 --8<--
 ```
 

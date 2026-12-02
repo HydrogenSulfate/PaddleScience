@@ -207,7 +207,7 @@ After completing the above settings, you only need to pass the instantiated obje
 
 ``` py linenums="144"
 --8<--
-examples/darcy/darcy2d.py:144:163
+examples/darcy/darcy2d.py:144:160
 --8<--
 ```
 
@@ -215,9 +215,9 @@ examples/darcy/darcy2d.py:144:163
 
 After training with the `Adam` optimizer, we can replace the optimizer with the second-order optimizer `L-BFGS` to continue training for a small number of rounds (here we use 10% of the `Adam` optimization rounds) to further improve model accuracy.
 
-``` py linenums="166"
+``` py linenums="163"
 --8<--
-examples/darcy/darcy2d.py:166:201
+examples/darcy/darcy2d.py:163:198
 --8<--
 
 ```

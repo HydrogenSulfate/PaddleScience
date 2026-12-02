@@ -20,7 +20,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import paddle
 from omegaconf import DictConfig
-from omegaconf import OmegaConf
 
 import ppsci
 from ppsci.loss import L2RelLoss
@@ -162,15 +161,12 @@ def train(cfg: DictConfig):
     }
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg, {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}}
-    )
     solver = ppsci.solver.Solver(
         model,
         constraint,
         optimizer=optimizer,
         validator=l2rel_validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # train model
@@ -242,10 +238,9 @@ def export(cfg: DictConfig):
     # set model
     model = ppsci.arch.FNO1d(**cfg.MODEL)
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # export model
     from paddle.static import InputSpec

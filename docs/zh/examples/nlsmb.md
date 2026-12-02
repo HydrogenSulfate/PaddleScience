@@ -193,9 +193,9 @@ examples/NLS-MB/NLS-MB_optical_soliton.py:188:209
 
 在模型训练完毕之后，我们可以在计算域取点进行预测，并手动计算出振幅，并可视化结果。
 
-``` py linenums="264"
+``` py linenums="261"
 --8<--
-examples/NLS-MB/NLS-MB_optical_soliton.py:264:278
+examples/NLS-MB/NLS-MB_optical_soliton.py:261:275
 --8<--
 ```
 
@@ -205,9 +205,9 @@ examples/NLS-MB/NLS-MB_optical_soliton.py:264:278
 
 完成上述设置之后，只需要将上述实例化的对象按顺序传递给 `ppsci.solver.Solver`，然后启动训练、评估、可视化。
 
-``` py linenums="214"
+``` py linenums="211"
 --8<--
-examples/NLS-MB/NLS-MB_optical_soliton.py:214:227
+examples/NLS-MB/NLS-MB_optical_soliton.py:211:224
 --8<--
 ```
 
@@ -215,9 +215,9 @@ examples/NLS-MB/NLS-MB_optical_soliton.py:214:227
 
 在使用 `Adam` 优化器训练完毕之后，我们可以将优化器更换成二阶优化器 `L-BFGS` 继续训练少量轮数（此处我们使用 `Adam` 优化轮数的 10% 即可），从而进一步提高模型精度。
 
-``` py linenums="229"
+``` py linenums="226"
 --8<--
-examples/NLS-MB/NLS-MB_optical_soliton.py:229:262
+examples/NLS-MB/NLS-MB_optical_soliton.py:226:259
 --8<--
 ```
 

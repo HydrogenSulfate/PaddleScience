@@ -237,9 +237,9 @@ examples/deephpms/burgers.py:94:100
 
 注意 Net3 开始训练前，重新注册 Net2 的transform
 
-``` py linenums="234"
+``` py linenums="231"
 --8<--
-examples/deephpms/burgers.py:234:235
+examples/deephpms/burgers.py:231:232
 --8<--
 ```
 
@@ -317,9 +317,9 @@ examples/deephpms/burgers.py:125:131
 
 第二阶段对 Net2 的训练是无监督学习，但仍可采用监督约束 `SupervisedConstraint`，要注意上述提到的给定“假的”标签数据
 
-``` py linenums="182"
+``` py linenums="179"
 --8<--
-examples/deephpms/burgers.py:182:191
+examples/deephpms/burgers.py:179:188
 --8<--
 ```
 
@@ -331,9 +331,9 @@ examples/deephpms/burgers.py:182:191
 
 第三阶段 Net3 的训练复杂，包含了对部分初始点的监督学习、与 PDE 有关的无监督学习以及与边界条件有关的无监督学习，这里仍采用监督约束 `SupervisedConstraint`，同样要注意给定“假的”标签数据，各参数含义同上
 
-``` py linenums="266"
+``` py linenums="263"
 --8<--
-examples/deephpms/burgers.py:266:294
+examples/deephpms/burgers.py:263:291
 --8<--
 ```
 
@@ -357,9 +357,9 @@ examples/deephpms/burgers.py:144:151
 
 评价指标 `metric` 为 `FunctionalMetric`，这是 PaddleScience 预留的自定义 metric 函数类，该类支持编写代码时自定义 metric 的计算方法，而不是使用诸如 `MSE`、 `L2` 等现有方法。自定义 metric 函数代码请参考下一部分 [自定义 loss 和 metric](#38-loss-metric)。
 
-``` py linenums="204"
+``` py linenums="201"
 --8<--
-examples/deephpms/burgers.py:204:214
+examples/deephpms/burgers.py:201:211
 --8<--
 ```
 
@@ -367,9 +367,9 @@ examples/deephpms/burgers.py:204:214
 
 因为第三阶段评价时只需要对训练得到的点的值进行评价，而不需要对边界条件满足程度或 PDE 满足程度进行评价，因此评价指标 `metric` 为 `L2` 正则化函数
 
-``` py linenums="307"
+``` py linenums="304"
 --8<--
-examples/deephpms/burgers.py:307:314
+examples/deephpms/burgers.py:304:311
 --8<--
 ```
 
@@ -411,23 +411,23 @@ examples/deephpms/burgers.py:45:56
 
 ``` py linenums="153"
 --8<--
-examples/deephpms/burgers.py:153:168
+examples/deephpms/burgers.py:153:165
 --8<--
 ```
 
 第二阶段训练、评估
 
-``` py linenums="216"
+``` py linenums="213"
 --8<--
-examples/deephpms/burgers.py:216:231
+examples/deephpms/burgers.py:213:228
 --8<--
 ```
 
 第三阶段训练、评估
 
-``` py linenums="316"
+``` py linenums="313"
 --8<--
-examples/deephpms/burgers.py:316:331
+examples/deephpms/burgers.py:313:328
 --8<--
 ```
 
@@ -435,9 +435,9 @@ examples/deephpms/burgers.py:316:331
 
 本问题训练结束后，可以在 `evaluation` 中使用第三阶段网络 Net3 对模拟情况 2 的数据进行推理，结果为 $u|_{(x,t)}$ 值，同时输出 `l2 error` 的值。画图部分在 plotting.py 文件中。
 
-``` py linenums="374"
+``` py linenums="371"
 --8<--
-examples/deephpms/burgers.py:374:416
+examples/deephpms/burgers.py:371:413
 --8<--
 ```
 

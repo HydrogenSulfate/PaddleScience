@@ -207,9 +207,9 @@ examples/rossler/conf/transformer.yaml:23:37
 
 Transformer 模型同样基于数据驱动的方法求解问题，因此需要使用 PaddleScience 内置的 `SupervisedConstraint` 构建监督约束。在定义约束之前，需要首先指定监督约束中用于数据加载的各个参数，代码如下：
 
-``` py linenums="58" title="examples/rossler/train_transformer.py"
+``` py linenums="57" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:58:76
+examples/rossler/train_transformer.py:57:75
 --8<--
 ```
 
@@ -217,9 +217,9 @@ examples/rossler/train_transformer.py:58:76
 
 定义监督约束的代码如下：
 
-``` py linenums="78" title="examples/rossler/train_transformer.py"
+``` py linenums="77" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:78:83
+examples/rossler/train_transformer.py:77:82
 --8<--
 ```
 
@@ -234,9 +234,9 @@ examples/rossler/train_transformer.py:78:83
 
 用 PaddleScience 代码表示如下：
 
-``` py linenums="89" title="examples/rossler/train_transformer.py"
+``` py linenums="88" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:89:89
+examples/rossler/train_transformer.py:88:88
 --8<--
 ```
 
@@ -246,9 +246,9 @@ examples/rossler/train_transformer.py:89:89
 
 本案例中使用的学习率方法为 `CosineWarmRestarts`，学习率大小设置为0.001。优化器使用 `Adam`，梯度裁剪使用了 Paddle 内置的 `ClipGradByGlobalNorm` 方法。用 PaddleScience 代码表示如下：
 
-``` py linenums="91" title="examples/rossler/train_transformer.py"
+``` py linenums="90" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:91:98
+examples/rossler/train_transformer.py:90:97
 --8<--
 ```
 
@@ -256,9 +256,9 @@ examples/rossler/train_transformer.py:91:98
 
 训练过程中会按照一定的训练轮数间隔，使用验证集评估当前模型的训练情况，需要使用 `SupervisedValidator` 构建评估器。用 PaddleScience 代码表示如下：
 
-``` py linenums="101" title="examples/rossler/train_transformer.py"
+``` py linenums="100" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:101:126
+examples/rossler/train_transformer.py:100:125
 --8<--
 ```
 
@@ -268,15 +268,15 @@ examples/rossler/train_transformer.py:101:126
 
 在本文中首先定义了对 Transformer 模型输出数据变换到物理状态空间的代码：
 
-``` py linenums="33" title="examples/rossler/train_transformer.py"
+``` py linenums="32" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:33:51
+examples/rossler/train_transformer.py:32:50
 --8<--
 ```
 
-``` py linenums="57" title="examples/rossler/train_transformer.py"
+``` py linenums="56" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:57:58
+examples/rossler/train_transformer.py:56:57
 --8<--
 ```
 
@@ -284,9 +284,9 @@ examples/rossler/train_transformer.py:57:58
 
 在定义好了以上代码之后，就可以实现可视化器代码的构建了：
 
-``` py linenums="128" title="examples/rossler/train_transformer.py"
+``` py linenums="127" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:128:146
+examples/rossler/train_transformer.py:127:145
 --8<--
 ```
 
@@ -296,9 +296,9 @@ examples/rossler/train_transformer.py:128:146
 
 完成上述设置之后，只需要将上述实例化的对象按顺序传递给 `ppsci.solver.Solver`，然后启动训练、评估。
 
-``` py linenums="151" title="examples/rossler/train_transformer.py"
+``` py linenums="147" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:151:164
+examples/rossler/train_transformer.py:147:160
 --8<--
 ```
 

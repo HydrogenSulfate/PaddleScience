@@ -150,9 +150,9 @@ examples/wgangp/functions.py:194:236
 ```
 
 The configuration code of dataloader is given below:
-``` py linenums="95"
+``` py linenums="94"
 --8<--
-examples/wgangp/wgangp_toy.py:95:108
+examples/wgangp/wgangp_toy.py:94:107
 --8<--
 ```
 
@@ -177,9 +177,9 @@ examples/wgangp/wgangp_mnist.py:94:95
 ```
 
 `WganGpToyGenerator` and `WganGpToyDiscriminator`
-``` py linenums="81"
+``` py linenums="80"
 --8<--
-examples/wgangp/wgangp_toy.py:81:82
+examples/wgangp/wgangp_toy.py:80:81
 --8<--
 ```
 
@@ -277,9 +277,9 @@ examples/wgangp/wgangp_mnist.py:124:139
 ```
 
 For toy dataset experiment
-``` py linenums="111"
+``` py linenums="110"
 --8<--
-examples/wgangp/wgangp_toy.py:111:126
+examples/wgangp/wgangp_toy.py:110:125
 --8<--
 ```
 
@@ -302,9 +302,9 @@ examples/wgangp/wgangp_mnist.py:142:144
 ```
 
 For toy dataset experiment
-``` py linenums="129"
+``` py linenums="128"
 --8<--
-examples/wgangp/wgangp_toy.py:129:132
+examples/wgangp/wgangp_toy.py:128:131
 --8<--
 ```
 
@@ -327,9 +327,9 @@ examples/wgangp/wgangp_mnist.py:159:182
 ```
 
 For toy dataset experiment
-``` py linenums="147"
+``` py linenums="146"
 --8<--
-examples/wgangp/wgangp_toy.py:147:170
+examples/wgangp/wgangp_toy.py:146:169
 --8<--
 ```
 
@@ -350,9 +350,9 @@ examples/wgangp/wgangp_mnist.py:185:190
 ```
 
 For toy dataset experiment
-``` py linenums="173"
+``` py linenums="172"
 --8<--
-examples/wgangp/wgangp_toy.py:173:178
+examples/wgangp/wgangp_toy.py:172:177
 --8<--
 ```
 
@@ -422,9 +422,9 @@ examples/wgangp/wgangp_mnist.py:57:72
 ```
 
 For toy dataset experiment
-``` py linenums="57"
+``` py linenums="56"
 --8<--
-examples/wgangp/wgangp_toy.py:57:64
+examples/wgangp/wgangp_toy.py:56:63
 --8<--
 ```
 
@@ -447,9 +447,9 @@ examples/wgangp/wgangp_mnist.py:74:90
 ```
 
 For toy dataset experiment
-``` py linenums="66"
+``` py linenums="65"
 --8<--
-examples/wgangp/wgangp_toy.py:66:76
+examples/wgangp/wgangp_toy.py:65:75
 --8<--
 ```
 

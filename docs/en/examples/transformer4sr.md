@@ -105,17 +105,17 @@ Since data reading and conversion are relatively complicated, dataset-related fu
 
 Reading autonomously generated datasets during training:
 
-``` py linenums="38"
+``` py linenums="37"
 --8<--
-examples/transformer4sr/transformer4sr.py:38:46
+examples/transformer4sr/transformer4sr.py:37:45
 --8<--
 ```
 
 Reading SRSD dataset during validation:
 
-``` py linenums="135"
+``` py linenums="134"
 --8<--
-examples/transformer4sr/transformer4sr.py:135:144
+examples/transformer4sr/transformer4sr.py:134:143
 --8<--
 ```
 
@@ -131,9 +131,9 @@ examples/transformer4sr/conf/transformer4sr.yaml:50:58
 
 In this problem, we use the neural network `Transformer` as the model.
 
-``` py linenums="47"
+``` py linenums="46"
 --8<--
-examples/transformer4sr/transformer4sr.py:47:56
+examples/transformer4sr/transformer4sr.py:46:55
 --8<--
 ```
 
@@ -143,9 +143,9 @@ In order to accurately and quickly access the value of specific variables during
 
 This case uses a custom learning rate strategy `LambdaDecay`, which supports custom learning rate decay functions. The training process will call the optimizer to update model parameters. Here, the commonly used `Adam` optimizer is selected.
 
-``` py linenums="57"
+``` py linenums="56"
 --8<--
-examples/transformer4sr/transformer4sr.py:57:69
+examples/transformer4sr/transformer4sr.py:56:68
 --8<--
 ```
 
@@ -153,9 +153,9 @@ examples/transformer4sr/transformer4sr.py:57:69
 
 In this case, we use a supervised dataset to train the model, so we need to construct supervised constraint `SupervisedConstraint`:
 
-``` py linenums="70"
+``` py linenums="69"
 --8<--
-examples/transformer4sr/transformer4sr.py:70:92
+examples/transformer4sr/transformer4sr.py:69:91
 --8<--
 ```
 
@@ -185,9 +185,9 @@ The third parameter is the name of the constraint condition. We need to name eac
 
 After the constraint construction is completed, encapsulate it into a dictionary with the name we just named as the keyword for subsequent access:
 
-``` py linenums="93"
+``` py linenums="92"
 --8<--
-examples/transformer4sr/transformer4sr.py:93:95
+examples/transformer4sr/transformer4sr.py:92:94
 --8<--
 ```
 
@@ -195,9 +195,9 @@ examples/transformer4sr/transformer4sr.py:93:95
 
 Usually during the training process, the training status of the current model is evaluated using the validation set (test set) at a certain epoch interval, so `ppsci.validate.SupervisedValidator` is used to construct the validator. The construction process is similar to [Constraint Construction](#35-constraint-construction).
 
-``` py linenums="96"
+``` py linenums="95"
 --8<--
-examples/transformer4sr/transformer4sr.py:96:117
+examples/transformer4sr/transformer4sr.py:95:116
 --8<--
 ```
 
@@ -223,9 +223,9 @@ examples/transformer4sr/conf/transformer4sr.yaml:71:77
 
 After completing the above settings, you only need to pass the instantiated objects to `ppsci.solver.Solver` in order, and then start training and evaluation.
 
-``` py linenums="118"
+``` py linenums="117"
 --8<--
-examples/transformer4sr/transformer4sr.py:118:132
+examples/transformer4sr/transformer4sr.py:117:131
 --8<--
 ```
 
@@ -233,17 +233,17 @@ examples/transformer4sr/transformer4sr.py:118:132
 
 This case validates the model on the open source symbolic regression dataset [SRSD](https://arxiv.org/abs/2206.10540) (Rethinking Symbolic Regression Datasets and Benchmarks for Scientific Discovery). During verification, the decoder is run in an autoregressive manner, and the encoder does not need to be run. The metric during verification is a normalized metric ZSS based on tree edit distance.
 
-``` py linenums="158"
+``` py linenums="157"
 --8<--
-examples/transformer4sr/transformer4sr.py:158:184
+examples/transformer4sr/transformer4sr.py:157:183
 --8<--
 ```
 
 The visualization code is defined in the file functions_vis.py. In addition to visualizing the results in the validation set, a visualization result of a demo with the formula $25*x1+x2*log(x1)$ is also provided:
 
-``` py linenums="206"
+``` py linenums="205"
 --8<--
-examples/transformer4sr/transformer4sr.py:206:210
+examples/transformer4sr/transformer4sr.py:205:209
 --8<--
 ```
 

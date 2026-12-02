@@ -429,10 +429,9 @@ def export(cfg: DictConfig):
     model_list = ppsci.arch.ModelList((model_gen,))
 
     # load pretrained model
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model=model_list,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # export models

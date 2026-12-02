@@ -186,7 +186,7 @@ examples/climax/main.py:157:180
 
 ```py linenums="245" title="examples/climax/main.py"
 --8<--
-examples/climax/main.py:245:261
+examples/climax/main.py:245:258
 --8<--
 ```
 
@@ -198,9 +198,9 @@ examples/climax/main.py:245:261
 
 `mode=eval` 路径只构建测试集评估器。归一化统计量仍然在训练分区上重新拟合（与训练时同一套逻辑），保证评估口径不变：
 
-```py linenums="266" title="examples/climax/main.py"
+```py linenums="263" title="examples/climax/main.py"
 --8<--
-examples/climax/main.py:266:275
+examples/climax/main.py:263:272
 --8<--
 ```
 
@@ -208,9 +208,9 @@ examples/climax/main.py:266:275
 
 待评估的 checkpoint 由 `EVAL.pretrained_model_path` 指定，用 `_load_weights_strict` 严格加载。Solver 内置的加载函数无法解开 `{"state_dict": ...}` 包装结构，所以结构判断放在 `main.py` 里做：
 
-```py linenums="278" title="examples/climax/main.py"
+```py linenums="275" title="examples/climax/main.py"
 --8<--
-examples/climax/main.py:278:297
+examples/climax/main.py:275:294
 --8<--
 ```
 

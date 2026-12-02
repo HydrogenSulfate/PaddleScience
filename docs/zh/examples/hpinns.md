@@ -204,9 +204,9 @@ examples/hpinns/holography.py:58:60
 --8<--
 ```
 
-``` py linenums="195"
+``` py linenums="194"
 --8<--
-examples/hpinns/holography.py:195:197
+examples/hpinns/holography.py:194:196
 --8<--
 ```
 
@@ -292,7 +292,7 @@ examples/hpinns/functions.py:320:336
 
 ``` py linenums="179"
 --8<--
-examples/hpinns/holography.py:179:192
+examples/hpinns/holography.py:179:191
 --8<--
 ```
 
@@ -302,9 +302,9 @@ examples/hpinns/holography.py:179:192
 
 PaddleScience 中提供了可视化器，但由于本问题图片数量较多且较为复杂，代码中自定义了可视化函数，调用自定义函数即可实现可视化
 
-``` py linenums="279"
+``` py linenums="278"
 --8<--
-examples/hpinns/holography.py:279:292
+examples/hpinns/holography.py:278:291
 --8<--
 ```
 

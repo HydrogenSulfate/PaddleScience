@@ -207,9 +207,9 @@ examples/rossler/conf/transformer.yaml:23:37
 
 The Transformer model also solves problems based on data-driven methods, so it is necessary to use `SupervisedConstraint` built in PaddleScience to construct supervised constraints. Before defining constraints, you need to first specify various parameters used for data loading in supervised constraints. The code is as follows:
 
-``` py linenums="58" title="examples/rossler/train_transformer.py"
+``` py linenums="57" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:58:76
+examples/rossler/train_transformer.py:57:75
 --8<--
 ```
 
@@ -217,9 +217,9 @@ The various parameters for data loading are basically consistent with those in t
 
 The code for defining supervised constraints is as follows:
 
-``` py linenums="78" title="examples/rossler/train_transformer.py"
+``` py linenums="77" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:78:83
+examples/rossler/train_transformer.py:77:82
 --8<--
 ```
 
@@ -234,9 +234,9 @@ In this case, the input and output of the Transformer model are vectors in the c
 
 Expressed in PaddleScience code as follows:
 
-``` py linenums="89" title="examples/rossler/train_transformer.py"
+``` py linenums="88" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:89:89
+examples/rossler/train_transformer.py:88:88
 --8<--
 ```
 
@@ -246,9 +246,9 @@ In addition to filling in `input_keys` and `output_keys`, the class `PhysformerG
 
 The learning rate method used in this case is `CosineWarmRestarts`, and the learning rate size is set to 0.001. The optimizer uses `Adam`, and gradient clipping uses Paddle's built-in `ClipGradByGlobalNorm` method. Expressed in PaddleScience code as follows:
 
-``` py linenums="91" title="examples/rossler/train_transformer.py"
+``` py linenums="90" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:91:98
+examples/rossler/train_transformer.py:90:97
 --8<--
 ```
 
@@ -256,9 +256,9 @@ examples/rossler/train_transformer.py:91:98
 
 During the training process, the training status of the current model will be evaluated using the validation set at certain training round intervals, and `SupervisedValidator` is needed to construct the validator. Expressed in PaddleScience code as follows:
 
-``` py linenums="101" title="examples/rossler/train_transformer.py"
+``` py linenums="100" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:101:126
+examples/rossler/train_transformer.py:100:125
 --8<--
 ```
 
@@ -268,15 +268,15 @@ In this case, the visualizer can be constructed to visualize the evaluation resu
 
 In this paper, the code for transforming the output data of the Transformer model to the physical state space is defined first:
 
-``` py linenums="33" title="examples/rossler/train_transformer.py"
+``` py linenums="32" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:33:51
+examples/rossler/train_transformer.py:32:50
 --8<--
 ```
 
-``` py linenums="57" title="examples/rossler/train_transformer.py"
+``` py linenums="56" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:57:58
+examples/rossler/train_transformer.py:56:57
 --8<--
 ```
 
@@ -284,9 +284,9 @@ It can be seen that the program first loads the trained Embedding model, and the
 
 After defining the above code, you can implement the construction of the visualizer code:
 
-``` py linenums="128" title="examples/rossler/train_transformer.py"
+``` py linenums="127" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:128:146
+examples/rossler/train_transformer.py:127:145
 --8<--
 ```
 
@@ -296,9 +296,9 @@ First use the dataset in `mse_validator` above for visualization, and also intro
 
 After completing the above settings, you only need to pass the instantiated objects to `ppsci.solver.Solver`, and then start training and evaluation.
 
-``` py linenums="151" title="examples/rossler/train_transformer.py"
+``` py linenums="147" title="examples/rossler/train_transformer.py"
 --8<--
-examples/rossler/train_transformer.py:151:164
+examples/rossler/train_transformer.py:147:160
 --8<--
 ```
 

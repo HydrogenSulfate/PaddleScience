@@ -7,7 +7,6 @@ import hydra
 import paddle
 import scipy.io as scio
 from omegaconf import DictConfig
-from omegaconf import OmegaConf
 
 import ppsci
 
@@ -107,18 +106,12 @@ def train(cfg: DictConfig):
     optimizer = ppsci.optimizer.Adam(scheduler)(model)
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg,
-        {
-            "TRAIN": {"checkpoint_path": None},
-        },
-    )
     solver = ppsci.solver.Solver(
         model,
         constraint_pde,
         optimizer=optimizer,
         validator=validator_pde,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # train model

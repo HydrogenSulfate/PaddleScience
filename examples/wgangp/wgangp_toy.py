@@ -53,11 +53,10 @@ def evaluate(cfg: DictConfig):
     validator_dict = {validator.name: validator}
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model=generator_model,
         validator=validator_dict,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # eval

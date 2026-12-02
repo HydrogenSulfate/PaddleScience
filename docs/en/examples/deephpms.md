@@ -237,9 +237,9 @@ examples/deephpms/burgers.py:94:100
 
 Note that before Net3 starts training, re-register Net2's transform.
 
-``` py linenums="234"
+``` py linenums="231"
 --8<--
-examples/deephpms/burgers.py:234:235
+examples/deephpms/burgers.py:231:232
 --8<--
 ```
 
@@ -317,9 +317,9 @@ After the constraint is constructed, encapsulate it into a dictionary with the n
 
 The training of Net2 in the second stage is unsupervised learning, but supervised constraint `SupervisedConstraint` can still be used. Pay attention to the given "fake" label data mentioned above.
 
-``` py linenums="182"
+``` py linenums="179"
 --8<--
-examples/deephpms/burgers.py:182:191
+examples/deephpms/burgers.py:179:188
 --8<--
 ```
 
@@ -331,9 +331,9 @@ After the constraint is constructed, encapsulate it into a dictionary with the n
 
 The training of Net3 in the third stage is complex, including supervised learning for some initial points, unsupervised learning related to PDE, and unsupervised learning related to boundary conditions. Here, supervised constraint `SupervisedConstraint` is still used. Also pay attention to giving "fake" label data. The meanings of parameters are the same as above.
 
-``` py linenums="266"
+``` py linenums="263"
 --8<--
-examples/deephpms/burgers.py:266:294
+examples/deephpms/burgers.py:263:291
 --8<--
 ```
 
@@ -357,9 +357,9 @@ examples/deephpms/burgers.py:144:151
 
 The evaluation metric `metric` is `FunctionalMetric`, which is a custom metric function class reserved by PaddleScience. This class supports customizing the calculation method of metric when writing code, rather than using existing methods such as `MSE`, `L2`, etc. For custom metric function code, please refer to the next part [Custom loss and metric](#38-custom-loss-and-metric).
 
-``` py linenums="204"
+``` py linenums="201"
 --8<--
-examples/deephpms/burgers.py:204:214
+examples/deephpms/burgers.py:201:211
 --8<--
 ```
 
@@ -367,9 +367,9 @@ examples/deephpms/burgers.py:204:214
 
 Because only the values of trained points need to be evaluated in the third stage evaluation, and the satisfaction of boundary conditions or PDE satisfaction does not need to be evaluated, the evaluation metric `metric` is `L2` regularization function.
 
-``` py linenums="307"
+``` py linenums="304"
 --8<--
-examples/deephpms/burgers.py:307:314
+examples/deephpms/burgers.py:304:311
 --8<--
 ```
 
@@ -411,23 +411,23 @@ First stage training and evaluation
 
 ``` py linenums="153"
 --8<--
-examples/deephpms/burgers.py:153:168
+examples/deephpms/burgers.py:153:165
 --8<--
 ```
 
 Second stage training and evaluation
 
-``` py linenums="216"
+``` py linenums="213"
 --8<--
-examples/deephpms/burgers.py:216:231
+examples/deephpms/burgers.py:213:228
 --8<--
 ```
 
 Third stage training and evaluation
 
-``` py linenums="316"
+``` py linenums="313"
 --8<--
-examples/deephpms/burgers.py:316:331
+examples/deephpms/burgers.py:313:328
 --8<--
 ```
 
@@ -435,9 +435,9 @@ examples/deephpms/burgers.py:316:331
 
 After training this problem, you can use the third stage network Net3 to infer the data of simulation case 2 in `evaluation`, and the result is the value of $u|_{(x,t)}$, and output the value of `l2 error`. The drawing part is in plotting.py file.
 
-``` py linenums="374"
+``` py linenums="371"
 --8<--
-examples/deephpms/burgers.py:374:416
+examples/deephpms/burgers.py:371:413
 --8<--
 ```
 

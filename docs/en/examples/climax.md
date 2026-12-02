@@ -192,7 +192,7 @@ After completing the above settings, you only need to pass the instantiated obje
 
 ```py linenums="245" title="examples/climax/main.py"
 --8<--
-examples/climax/main.py:245:261
+examples/climax/main.py:245:258
 --8<--
 ```
 
@@ -212,9 +212,9 @@ examples/climax/conf/climax.yaml:66:67
 
 For standalone evaluation (`mode=eval`), the test dataset is constructed in the same way as in training, reusing the normalization statistics fitted on the training partition, and a `Test` validator is built over it:
 
-```py linenums="265" title="examples/climax/main.py"
+```py linenums="262" title="examples/climax/main.py"
 --8<--
-examples/climax/main.py:265:275
+examples/climax/main.py:262:272
 --8<--
 ```
 
@@ -222,9 +222,9 @@ examples/climax/main.py:265:275
 
 The evaluation checkpoint given by `EVAL.pretrained_model_path` is loaded strictly before the solver is built (the `{"state_dict": ...}` wrapper and the `net.` key prefix are unwrapped automatically), then `ppsci.solver.Solver` is instantiated and evaluation starts:
 
-```py linenums="277" title="examples/climax/main.py"
+```py linenums="274" title="examples/climax/main.py"
 --8<--
-examples/climax/main.py:277:297
+examples/climax/main.py:274:294
 --8<--
 ```
 

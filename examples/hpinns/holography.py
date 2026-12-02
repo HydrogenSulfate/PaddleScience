@@ -177,13 +177,12 @@ def train(cfg: DictConfig):
     }
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"pretrained_model_path": None}})
     solver = ppsci.solver.Solver(
         model_list,
         constraint,
         optimizer=optimizer_adam,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # train model
@@ -393,11 +392,10 @@ def evaluate(cfg: DictConfig):
         sup_validator_val.name: sup_validator_val,
     }
 
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model_list,
         validator=validator,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # evaluate
@@ -423,10 +421,9 @@ def export(cfg: DictConfig):
     model_list = ppsci.arch.ModelList((model_re, model_im, model_eps))
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model_list,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # export model

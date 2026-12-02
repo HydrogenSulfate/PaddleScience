@@ -407,9 +407,9 @@ examples/fourcastnet/conf/fourcastnet_precip.yaml:31:59
 
 This case solves the problem based on data-driven methods, so it is necessary to use `SupervisedConstraint` built in PaddleScience to construct supervised constraints. Before defining constraints, you need to first specify various parameters used for data loading in supervised constraints. First introduce the data preprocessing part, the code is as follows:
 
-``` py linenums="61" title="examples/fourcastnet/train_precip.py"
+``` py linenums="60" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:61:80
+examples/fourcastnet/train_precip.py:60:79
 --8<--
 ```
 
@@ -422,9 +422,9 @@ The data preprocessing part contains a total of 4 preprocessing methods, namely:
 
 The code for data loading is as follows:
 
-``` py linenums="82" title="examples/fourcastnet/train_precip.py"
+``` py linenums="81" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:82:100
+examples/fourcastnet/train_precip.py:81:99
 --8<--
 ```
 
@@ -432,9 +432,9 @@ Among them, the "dataset" field defines the used `Dataset` class name as `ERA5Da
 
 The code for defining supervised constraints is as follows:
 
-``` py linenums="102" title="examples/fourcastnet/train_precip.py"
+``` py linenums="101" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:102:107
+examples/fourcastnet/train_precip.py:101:106
 --8<--
 ```
 
@@ -448,9 +448,9 @@ The third parameter is the name of the constraint condition, which is convenient
 
 We first define the wind speed model architecture and load its pre-trained weights. Then, we define the precipitation model:
 
-``` py linenums="152" title="examples/fourcastnet/train_precip.py"
+``` py linenums="151" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:152:157
+examples/fourcastnet/train_precip.py:151:156
 --8<--
 ```
 
@@ -468,9 +468,9 @@ Among them, `input_keys` and `output_keys` represent the names of input and outp
 
 The learning rate method used in this case is `Cosine`, and the learning rate size is set to 2.5e-4. The optimizer uses `Adam`, expressed in PaddleScience code as follows:
 
-``` py linenums="159" title="examples/fourcastnet/train_precip.py"
+``` py linenums="158" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:159:163
+examples/fourcastnet/train_precip.py:158:162
 --8<--
 ```
 
@@ -478,9 +478,9 @@ examples/fourcastnet/train_precip.py:159:163
 
 In this case, the validation set is used to evaluate the training status of the current model at certain training epoch intervals during the training process, and `SupervisedValidator` is needed to construct the validator. The code is as follows:
 
-``` py linenums="112" title="examples/fourcastnet/train_precip.py"
+``` py linenums="111" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:112:150
+examples/fourcastnet/train_precip.py:111:149
 --8<--
 ```
 
@@ -490,9 +490,9 @@ The `SupervisedValidator` validator is similar to `SupervisedConstraint`, the di
 
 After completing the above settings, you only need to pass the instantiated objects to `ppsci.solver.Solver` in order, and then start training and evaluation.
 
-``` py linenums="165" title="examples/fourcastnet/train_precip.py"
+``` py linenums="164" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:165:179
+examples/fourcastnet/train_precip.py:164:175
 --8<--
 ```
 
@@ -502,17 +502,17 @@ According to the settings in the paper, when evaluating the model on the test se
 
 The code for constructing the model is:
 
-``` py linenums="186" title="examples/fourcastnet/train_precip.py"
+``` py linenums="182" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:186:197
+examples/fourcastnet/train_precip.py:182:193
 --8<--
 ```
 
 The code for constructing the validator is:
 
-``` py linenums="220" title="examples/fourcastnet/train_precip.py"
+``` py linenums="216" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:220:258
+examples/fourcastnet/train_precip.py:216:254
 --8<--
 ```
 
@@ -520,15 +520,15 @@ examples/fourcastnet/train_precip.py:220:258
 
 The precipitation model uses autoregressive method for inference, and the input data for model inference needs to be set first. The code is as follows:
 
-``` py linenums="260" title="examples/fourcastnet/train_precip.py"
+``` py linenums="256" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:260:271
+examples/fourcastnet/train_precip.py:256:267
 --8<--
 ```
 
-``` py linenums="30" title="examples/fourcastnet/train_precip.py"
+``` py linenums="29" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:30:57
+examples/fourcastnet/train_precip.py:29:56
 --8<--
 ```
 
@@ -536,25 +536,25 @@ In the above code, the corresponding data is read for model input based on the s
 
 Since the model performs logarithmic processing on precipitation, it is necessary to remap the model results back to linear space. The code is as follows:
 
-``` py linenums="273" title="examples/fourcastnet/train_precip.py"
+``` py linenums="269" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:273:286
+examples/fourcastnet/train_precip.py:269:282
 --8<--
 ```
 
 Finally, the code for constructing the visualizer is as follows:
 
-``` py linenums="288" title="examples/fourcastnet/train_precip.py"
+``` py linenums="284" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:288:304
+examples/fourcastnet/train_precip.py:284:300
 --8<--
 ```
 
 The constructed model, validator, and visualizer above will be passed to `ppsci.solver.Solver` for evaluating performance on the test set and visualization.
 
-``` py linenums="307" title="examples/fourcastnet/train_precip.py"
+``` py linenums="303" title="examples/fourcastnet/train_precip.py"
 --8<--
-examples/fourcastnet/train_precip.py:307:315
+examples/fourcastnet/train_precip.py:303:310
 --8<--
 ```
 

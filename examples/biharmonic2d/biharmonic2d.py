@@ -255,10 +255,9 @@ def evaluate(cfg: DictConfig):
     disp_net = ppsci.arch.MLP(**cfg.MODEL)
 
     # load pretrained model
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model=disp_net,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     # generate samples
@@ -338,10 +337,9 @@ def export(cfg: DictConfig):
     disp_net = ppsci.arch.MLP(**cfg.MODEL)
 
     # load pretrained model
-    solver_cfg = OmegaConf.merge(cfg, {"TRAIN": {"checkpoint_path": None}})
     solver = ppsci.solver.Solver(
         model=disp_net,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
 
     class Wrapped_Model(nn.Layer):

@@ -265,10 +265,6 @@ def train(cfg: DictConfig):
     optimizer = ppsci.optimizer.Adam(lr_scheduler)(model)
 
     # initialize solver
-    solver_cfg = OmegaConf.merge(
-        cfg,
-        {"TRAIN": {"checkpoint_path": None, "pretrained_model_path": None}},
-    )
     solver = ppsci.solver.Solver(
         model=model,
         constraint=constraint,
@@ -277,7 +273,7 @@ def train(cfg: DictConfig):
         geom=geom,
         validator=validator,
         visualizer=None,
-        cfg=solver_cfg,
+        cfg=cfg,
     )
     # train model
     solver.train()

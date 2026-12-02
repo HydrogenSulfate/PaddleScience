@@ -78,9 +78,9 @@ $$\frac{\partial \mathbf{u}}{\partial n} =0 \quad \text { on } \Gamma_N.$$
 
 本文使用PINN经典的MLP模型进行训练。
 
-``` py linenums="138"
+``` py linenums="137"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:138:138
+examples/nsfnet/VP_NSFNet4.py:137:137
 --8<--
 ```
 
@@ -88,9 +88,9 @@ examples/nsfnet/VP_NSFNet4.py:138:138
 
 先后取边界点、初值点、以及用于计算残差的内部点（具体取法见[论文](https://arxiv.org/abs/2003.06496)节3.3）以及生成测试点。
 
-``` py linenums="140"
+``` py linenums="139"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:140:168
+examples/nsfnet/VP_NSFNet4.py:139:167
 --8<--
 ```
 
@@ -98,9 +98,9 @@ examples/nsfnet/VP_NSFNet4.py:140:168
 
 为将所取较小长方体区域改为正方体区域, 我们将归一化函数嵌入网络训练前。
 
-``` py linenums="170"
+``` py linenums="169"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:170:175
+examples/nsfnet/VP_NSFNet4.py:169:174
 --8<--
 ```
 
@@ -108,17 +108,17 @@ examples/nsfnet/VP_NSFNet4.py:170:175
 
 由于我们边界点和初值点具有解析解, 因此我们使用监督约束, 其中alpha和beta为该损失函数的权重, 在本代码中与论文中描述一致, 都取为100。
 
-``` py linenums="227"
+``` py linenums="226"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:227:238
+examples/nsfnet/VP_NSFNet4.py:226:237
 --8<--
 ```
 
 使用内部点构造纳韦斯托克方程的残差约束
 
-``` py linenums="240"
+``` py linenums="239"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:240:263
+examples/nsfnet/VP_NSFNet4.py:239:262
 --8<--
 ```
 
@@ -126,9 +126,9 @@ examples/nsfnet/VP_NSFNet4.py:240:263
 
 使用在数据生成时生成的测试点构造的测试集用于模型评估：
 
-``` py linenums="272"
+``` py linenums="271"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:272:277
+examples/nsfnet/VP_NSFNet4.py:271:276
 --8<--
 ```
 
@@ -136,9 +136,9 @@ examples/nsfnet/VP_NSFNet4.py:272:277
 
 与论文中描述相同, 我们使用分段学习率构造Adam优化器, 其中可以通过调节epoch_list来调节训练轮数。
 
-``` py linenums="282"
+``` py linenums="281"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:282:284
+examples/nsfnet/VP_NSFNet4.py:281:283
 --8<--
 ```
 
@@ -146,17 +146,17 @@ examples/nsfnet/VP_NSFNet4.py:282:284
 
 完成上述设置之后, 只需要将上述实例化的对象按顺序传递给 `ppsci.solver.Solver`。
 
-``` py linenums="285"
+``` py linenums="284"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:285:300
+examples/nsfnet/VP_NSFNet4.py:284:293
 --8<--
 ```
 
 最后启动训练即可：
 
-``` py linenums="301"
+``` py linenums="294"
 --8<--
-examples/nsfnet/VP_NSFNet4.py:301:302
+examples/nsfnet/VP_NSFNet4.py:294:295
 --8<--
 ```
 
