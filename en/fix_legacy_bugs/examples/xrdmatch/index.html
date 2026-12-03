@@ -5743,20 +5743,18 @@
 
 <h1 id="xrdmatch">XRDMatch<a class="headerlink" href="#xrdmatch" title="Permanent link">&para;</a></h1>
 <h2 id="1-model-training-and-evaluation">1. Model Training and Evaluation<a class="headerlink" href="#1-model-training-and-evaluation" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Model Training Command</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Model Training Command</label><label for="__tabbed_1_2">Model Evaluation Command</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block"></div>
-</div>
-</div>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">    </span>python<span class="w"> </span>main.py
+<div class="tabbed-block">
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>main.py
 </span></code></pre></div>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Model Evaluation Command</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block"></div>
 </div>
-</div>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">    </span>python<span class="w"> </span>main.py<span class="w"> </span>--mode<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--exp_id<span class="w"> </span>x<span class="w"> </span>--epoch<span class="w"> </span>x
+<div class="tabbed-block">
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>main.py<span class="w"> </span>--mode<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>--exp_id<span class="w"> </span>x<span class="w"> </span>--epoch<span class="w"> </span>x
 </span></code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="2-background-introduction">2. Background Introduction<a class="headerlink" href="#2-background-introduction" title="Permanent link">&para;</a></h2>
 <p>XRDMatch is a semi-supervised learning example of XRD data based on PaddleScience, using the FlexMatch algorithm for material classification. This example demonstrates how to use a small amount of labeled data and a large amount of unlabeled data to train a high-performance classification model, which is particularly suitable for XRD spectral analysis in materials science.</p>
 <p>X-ray diffraction (XRD) is an important characterization technique in materials science that can provide information on the crystal structure of materials. In practical applications, obtaining a large amount of labeled XRD data is costly and time-consuming, while semi-supervised learning can make full use of a large amount of unlabeled data to improve model performance and reduce annotation costs.</p>
