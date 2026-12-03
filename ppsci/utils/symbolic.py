@@ -371,13 +371,16 @@ class FusedDerivativeNode(nn.Layer):
 
     def forward(self, data_dict: DATA_DICT):
         # use cache
-        # NOTE: use a plain loop instead of a comprehension here, the latter fails
-        # with "argument of type 'cell' is not iterable" under to_static on
-        # Python 3.11.
+        # NOTE: avoid comprehensions (fail with "argument of type 'cell' is not
+        # iterable" under to_static on Python 3.11) and avoid `return` inside
+        # `for ... else:` (rejected by Paddle's SingleReturnTransformer under
+        # full_graph=True).
+        all_cached = True
         for key in self.key:
             if key not in data_dict:
+                all_cached = False
                 break
-        else:
+        if all_cached:
             return data_dict
 
         return self._apply_func(data_dict)
