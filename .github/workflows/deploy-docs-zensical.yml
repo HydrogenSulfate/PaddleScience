@@ -74,6 +74,7 @@ jobs:
           OWNER_LOWER="${GITHUB_REPOSITORY_OWNER,,}"
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
           SITE_URL="https://${OWNER_LOWER}.github.io/${REPO_NAME}/"
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}"
 
           # Determine target version / alias / default
           BRANCH="${GITHUB_REF_NAME}"
@@ -114,6 +115,7 @@ jobs:
               python tools/build_zensical_docs.py \
                 --source-dir /tmp/wt-develop \
                 --site-url "${SITE_URL}" \
+                --repo-url "${REPO_URL}" \
                 --output-dir /tmp/gh-pages \
                 --version develop \
                 --title develop \
@@ -151,6 +153,7 @@ jobs:
           python tools/build_zensical_docs.py \
             --source-dir "${SOURCE_DIR}" \
             --site-url "${SITE_URL}" \
+            --repo-url "${REPO_URL}" \
             --output-dir /tmp/gh-pages \
             --version "${VERSION}" \
             --title "${VERSION}" \

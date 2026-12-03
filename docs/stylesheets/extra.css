@@ -13,12 +13,17 @@ html:has(meta[name="generator"][content^="zensical"]) [data-md-color-scheme="def
   --md-accent-fg-color--transparent: rgba(96, 103, 231, 0.12);
 }
 
-html:has(meta[name="generator"][content^="zensical"]) .md-header,
-html:has(meta[name="generator"][content^="zensical"]) .md-tabs {
+html:has(meta[name="generator"][content^="zensical"]) .md-header {
   background-color: var(--md-primary-fg-color);
   color: var(--md-primary-bg-color);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html:has(meta[name="generator"][content^="zensical"]) .md-header {
+    background-color: rgba(96, 103, 231, 0.84);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+  }
 }
 
 html:has(meta[name="generator"][content^="zensical"]) .md-header--shadow {
@@ -26,6 +31,8 @@ html:has(meta[name="generator"][content^="zensical"]) .md-header--shadow {
 }
 
 html:has(meta[name="generator"][content^="zensical"]) .md-tabs {
+  background-color: transparent;
+  color: var(--md-primary-bg-color);
   box-shadow: none;
 }
 

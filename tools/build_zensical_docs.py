@@ -353,6 +353,7 @@ def build_bilingual(
     aliases: list[str] | None = None,
     default_version: str | None = None,
     edit_branch: str | None = None,
+    repo_url: str | None = None,
     override_extra_css: Path | None = None,
     clean_root: bool = False,
     keep_temp: bool = False,
@@ -436,6 +437,8 @@ def build_bilingual(
                 cfg["site_url"] = site_url if is_default else f"{site_url}{locale}/"
 
             branch_ref = edit_branch or "develop"
+            if repo_url:
+                cfg["repo_url"] = repo_url.rstrip("/")
             cfg["edit_uri"] = f"edit/{branch_ref}/docs/{locale}/"
             cfg["theme"]["language"] = locale
 
@@ -614,6 +617,11 @@ def main() -> None:
         help="Git branch name used in edit_uri links (defaults to develop).",
     )
     parser.add_argument(
+        "--repo-url",
+        default=None,
+        help="Override repo_url in generated config so edit/view links point to the built repository.",
+    )
+    parser.add_argument(
         "--override-extra-css",
         type=Path,
         default=None,
@@ -655,6 +663,7 @@ def main() -> None:
         aliases=args.alias,
         default_version=args.default_version,
         edit_branch=args.edit_branch,
+        repo_url=args.repo_url,
         override_extra_css=override_css,
         clean_root=args.clean_root,
         keep_temp=args.keep_temp,
