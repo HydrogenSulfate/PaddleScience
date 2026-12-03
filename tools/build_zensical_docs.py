@@ -14,19 +14,27 @@
 # limitations under the License.
 """Build bilingual (zh + en) PaddleScience docs with Zensical from mkdocs.yml.
 
-Zensical 0.1.x does not support mkdocs-static-i18n yet, so this script uses
-mkdocs.yml as the single source of truth for navigation and translations,
-stages each locale into a temporary directory, builds both locales with
-Zensical, and merges them into a single static output directory:
+Supports two layouts:
+1. Single-version layout (when --version is omitted):
+       <output-dir>/          -> Chinese (default) + Chinese search.json
+       <output-dir>/en/       -> English           + English search.json
 
-    <output-dir>/          -> Chinese (default) + Chinese search.json
-    <output-dir>/en/       -> English           + English search.json
+2. Multi-version layout (when --version is provided, compatible with Zensical's
+   built-in mike version selector):
+       <output-dir>/index.html          -> redirects to zh/<default-version>/
+       <output-dir>/zh/index.html       -> redirects to <default-version>/
+       <output-dir>/zh/versions.json    -> version metadata for Chinese site
+       <output-dir>/zh/<version>/       -> Chinese docs for <version>
+       <output-dir>/en/index.html       -> redirects to <default-version>/
+       <output-dir>/en/versions.json    -> version metadata for English site
+       <output-dir>/en/<version>/       -> English docs for <version>
 """
 
 from __future__ import annotations
 
 import argparse
 import copy
+import json
 import os
 import re
 import shutil
@@ -38,10 +46,11 @@ from urllib.parse import urlsplit
 
 import yaml
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_REPO_ROOT = Path(__file__).resolve().parent.parent
 SHARED_ASSET_DIRS = ("images", "stylesheets", "javascripts")
 UNSUPPORTED_OR_STAGED_PLUGINS = {
     "i18n",
+    "include-markdown",
     "mike",
     "git-revision-date-localized",
 }
@@ -94,7 +103,28 @@ def _extract_i18n_languages(plugins: list[Any]) -> list[dict[str, Any]]:
     ]
 
 
-def _stage_locale_docs(src_docs: Path, locale: str, stage_docs: Path) -> None:
+def _ensure_snippets_base_path(cfg: dict[str, Any]) -> None:
+    """Ensure pymdownx.snippets resolves relative to repo root even on older branches."""
+    exts = cfg.get("markdown_extensions")
+    if not isinstance(exts, list):
+        return
+    for i, item in enumerate(exts):
+        if item == "pymdownx.snippets":
+            exts[i] = {"pymdownx.snippets": {"base_path": ["."]}}
+            return
+        if isinstance(item, dict) and "pymdownx.snippets" in item:
+            settings = item["pymdownx.snippets"] or {}
+            settings.setdefault("base_path", ["."])
+            item["pymdownx.snippets"] = settings
+            return
+
+
+def _stage_locale_docs(
+    src_docs: Path,
+    locale: str,
+    stage_docs: Path,
+    override_extra_css: Path | None = None,
+) -> None:
     if stage_docs.exists():
         shutil.rmtree(stage_docs)
     shutil.copytree(src_docs / locale, stage_docs)
@@ -102,6 +132,11 @@ def _stage_locale_docs(src_docs: Path, locale: str, stage_docs: Path) -> None:
         src = src_docs / asset_dir
         if src.is_dir():
             shutil.copytree(src, stage_docs / asset_dir)
+
+    if override_extra_css is not None and override_extra_css.is_file():
+        dst_css = stage_docs / "stylesheets" / "extra.css"
+        dst_css.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(override_extra_css, dst_css)
 
     # Top-level pages (overview.md, quickstart.md, user_guide.md, etc.) reference
     # shared images as ../images/... because their source files live under docs/<locale>/.
@@ -120,8 +155,22 @@ def _filter_plugins(plugins: list[Any]) -> list[Any]:
     filtered = []
     for plugin in plugins:
         name = plugin if isinstance(plugin, str) else next(iter(plugin.keys()))
-        if name not in UNSUPPORTED_OR_STAGED_PLUGINS:
-            filtered.append(plugin)
+        if name in UNSUPPORTED_OR_STAGED_PLUGINS:
+            continue
+        if isinstance(plugin, dict) and "mkdocstrings" in plugin:
+            # Normalize legacy mkdocstrings-python 0.x/1.x keys (setup_commands,
+            # selection, ../ppsci) so older branches build cleanly on 2.x.
+            py_handler = (
+                (plugin.get("mkdocstrings") or {})
+                .get("handlers", {})
+                .get("python")
+            )
+            if isinstance(py_handler, dict):
+                py_handler.pop("setup_commands", None)
+                py_handler.pop("selection", None)
+                if py_handler.get("paths") == ["../ppsci"]:
+                    py_handler["paths"] = ["."]
+        filtered.append(plugin)
     return filtered
 
 
@@ -137,10 +186,85 @@ def _needs_poll_watcher() -> bool:
     return False
 
 
+def _redirect_html(target: str) -> str:
+    return (
+        "<!doctype html>\n"
+        "<html lang=\"en\">\n"
+        "<head>\n"
+        "  <meta charset=\"utf-8\">\n"
+        "  <title>Redirecting...</title>\n"
+        f"  <link rel=\"canonical\" href=\"{target}\">\n"
+        f"  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n"
+        f"  <script>var h=window.location.hash;window.location.replace(\"{target}\"+h);</script>\n"
+        "</head>\n"
+        "<body>\n"
+        f"  <p>Redirecting to <a href=\"{target}\">{target}</a>...</p>\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+def _update_versions_json(
+    versions_file: Path,
+    version: str,
+    title: str,
+    aliases: list[str],
+    prepend: bool = True,
+) -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+    if versions_file.is_file():
+        try:
+            loaded = json.loads(versions_file.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                entries = loaded
+        except json.JSONDecodeError:
+            entries = []
+
+    alias_set = set(aliases)
+    cleaned: list[dict[str, Any]] = []
+    for entry in entries:
+        if entry.get("version") == version:
+            continue
+        existing_aliases = [
+            a for a in entry.get("aliases", []) if a not in alias_set
+        ]
+        cleaned.append(
+            {
+                "version": entry["version"],
+                "title": entry.get("title", entry["version"]),
+                "aliases": existing_aliases,
+            }
+        )
+
+    new_entry = {
+        "version": version,
+        "title": title,
+        "aliases": list(dict.fromkeys(aliases)),
+    }
+    if prepend:
+        updated = [new_entry, *cleaned]
+    else:
+        updated = [*cleaned, new_entry]
+
+    versions_file.write_text(
+        json.dumps(updated, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return updated
+
+
 def build_bilingual(
+    source_dir: Path,
     site_url: str,
     output_dir: Path,
     zensical_cmd: list[str],
+    version: str | None = None,
+    title: str | None = None,
+    aliases: list[str] | None = None,
+    default_version: str | None = None,
+    edit_branch: str | None = None,
+    override_extra_css: Path | None = None,
+    clean_root: bool = False,
     keep_temp: bool = False,
 ) -> None:
     if not site_url.endswith("/"):
@@ -149,18 +273,27 @@ def build_bilingual(
     if not base_path.endswith("/"):
         base_path += "/"
 
-    mkdocs_path = REPO_ROOT / "mkdocs.yml"
+    mkdocs_path = source_dir / "mkdocs.yml"
     base_cfg = yaml.load(mkdocs_path.read_text(encoding="utf-8"), Loader=_MkDocsLoader)
     languages = [
-        lang for lang in _extract_i18n_languages(base_cfg.get("plugins", []))
+        lang
+        for lang in _extract_i18n_languages(base_cfg.get("plugins", []))
         if lang.get("build", True)
     ]
+
+    default_locale = next(
+        (lang["locale"] for lang in languages if lang.get("default", False)),
+        languages[0]["locale"],
+    )
 
     alternate = []
     for lang in languages:
         locale = lang["locale"]
         is_default = bool(lang.get("default", False))
-        link = base_path if is_default else f"{base_path}{locale}/"
+        if version:
+            link = f"{base_path}{locale}/{version}/"
+        else:
+            link = base_path if is_default else f"{base_path}{locale}/"
         alternate.append(
             {
                 "name": lang.get("name", locale),
@@ -169,7 +302,7 @@ def build_bilingual(
             }
         )
 
-    work_dir = REPO_ROOT / ".zensical_build"
+    work_dir = source_dir / ".zensical_build"
     temp_configs: list[Path] = []
     env = os.environ.copy()
     if _needs_poll_watcher():
@@ -186,13 +319,23 @@ def build_bilingual(
             is_default = bool(lang.get("default", False))
             stage_docs = work_dir / f"docs_{locale}"
             site_dir = work_dir / f"site_{locale}"
-            _stage_locale_docs(REPO_ROOT / "docs", locale, stage_docs)
+            _stage_locale_docs(
+                source_dir / "docs",
+                locale,
+                stage_docs,
+                override_extra_css=override_extra_css,
+            )
 
             cfg = copy.deepcopy(base_cfg)
-            cfg["docs_dir"] = str(stage_docs.relative_to(REPO_ROOT))
-            cfg["site_dir"] = str(site_dir.relative_to(REPO_ROOT))
-            cfg["site_url"] = site_url if is_default else f"{site_url}{locale}/"
-            cfg["edit_uri"] = f"edit/develop/docs/{locale}/"
+            cfg["docs_dir"] = str(stage_docs.relative_to(source_dir))
+            cfg["site_dir"] = str(site_dir.relative_to(source_dir))
+            if version:
+                cfg["site_url"] = f"{site_url}{locale}/{version}/"
+            else:
+                cfg["site_url"] = site_url if is_default else f"{site_url}{locale}/"
+
+            branch_ref = edit_branch or "develop"
+            cfg["edit_uri"] = f"edit/{branch_ref}/docs/{locale}/"
             cfg["theme"]["language"] = locale
 
             translations = lang.get("nav_translations") or {}
@@ -200,40 +343,116 @@ def build_bilingual(
                 cfg["nav"] = _translate_nav(cfg["nav"], translations)
 
             cfg["plugins"] = _filter_plugins(cfg.get("plugins", []))
+            _ensure_snippets_base_path(cfg)
 
             extra = copy.deepcopy(cfg.get("extra") or {})
-            extra.pop("version", None)
             extra["alternate"] = alternate
+            if version:
+                version_cfg: dict[str, Any] = {
+                    "provider": "mike",
+                    "alias": True,
+                }
+                if default_version:
+                    version_cfg["default"] = default_version
+                extra["version"] = version_cfg
+            else:
+                extra.pop("version", None)
             cfg["extra"] = extra
 
-            cfg_file = REPO_ROOT / f".zensical_{locale}.yml"
+            cfg_file = source_dir / f".zensical_{locale}.yml"
             cfg_file.write_text(_dump_mkdocs_yaml(cfg), encoding="utf-8")
             temp_configs.append(cfg_file)
 
-            print(f"[build_zensical_docs] Building locale '{locale}' -> {site_dir}")
+            label = f"{locale}/{version}" if version else locale
+            print(f"[build_zensical_docs] Building '{label}' from {source_dir} -> {site_dir}")
             subprocess.run(
                 [*zensical_cmd, "build", "-c", "-f", str(cfg_file)],
-                cwd=REPO_ROOT,
+                cwd=source_dir,
                 env=env,
                 check=True,
             )
             built_sites.append((lang, site_dir))
 
-        if output_dir.exists():
-            shutil.rmtree(output_dir)
+        if version:
+            output_dir.mkdir(parents=True, exist_ok=True)
+            locale_names = {lang["locale"] for lang in languages}
+            if clean_root:
+                is_first_mv = not (
+                    output_dir / default_locale / "versions.json"
+                ).is_file()
+                for child in list(output_dir.iterdir()):
+                    if child.name == ".git":
+                        continue
+                    if not is_first_mv and child.name in locale_names:
+                        continue
+                    if child.is_dir() and not child.is_symlink():
+                        shutil.rmtree(child)
+                    else:
+                        child.unlink()
 
-        default_site = next(
-            site for lang, site in built_sites if lang.get("default", False)
-        )
-        shutil.copytree(default_site, output_dir)
+            ver_title = title or version
+            ver_aliases = aliases or []
+            for lang, site in built_sites:
+                locale = lang["locale"]
+                locale_dir = output_dir / locale
+                locale_dir.mkdir(parents=True, exist_ok=True)
 
-        for lang, site in built_sites:
-            if not lang.get("default", False):
-                target = output_dir / lang["locale"]
+                target = locale_dir / version
+                if target.exists():
+                    shutil.rmtree(target)
                 shutil.copytree(site, target)
 
-        (output_dir / ".nojekyll").write_text("", encoding="utf-8")
-        print(f"[build_zensical_docs] Merged bilingual site into {output_dir}")
+                entries = _update_versions_json(
+                    locale_dir / "versions.json",
+                    version=version,
+                    title=ver_title,
+                    aliases=ver_aliases,
+                    prepend=bool(default_version == version or "latest" in ver_aliases),
+                )
+
+                for alias in ver_aliases:
+                    if alias == version:
+                        continue
+                    alias_dir = locale_dir / alias
+                    if alias_dir.exists() or alias_dir.is_symlink():
+                        if alias_dir.is_dir() and not alias_dir.is_symlink():
+                            shutil.rmtree(alias_dir)
+                        else:
+                            alias_dir.unlink()
+                    alias_dir.mkdir(parents=True, exist_ok=True)
+                    (alias_dir / "index.html").write_text(
+                        _redirect_html(f"../{version}/"), encoding="utf-8"
+                    )
+
+                effective_default = default_version or entries[0]["version"]
+                (locale_dir / "index.html").write_text(
+                    _redirect_html(f"{effective_default}/"), encoding="utf-8"
+                )
+
+            root_default = default_version or version
+            (output_dir / "index.html").write_text(
+                _redirect_html(f"{default_locale}/{root_default}/"), encoding="utf-8"
+            )
+            (output_dir / ".nojekyll").write_text("", encoding="utf-8")
+            print(
+                f"[build_zensical_docs] Merged version '{version}' into multi-version dir {output_dir}"
+            )
+        else:
+            if output_dir.exists():
+                shutil.rmtree(output_dir)
+
+            default_site = next(
+                site for lang, site in built_sites if lang.get("default", False)
+            )
+            shutil.copytree(default_site, output_dir)
+
+            for lang, site in built_sites:
+                if not lang.get("default", False):
+                    target = output_dir / lang["locale"]
+                    shutil.copytree(site, target)
+
+            (output_dir / ".nojekyll").write_text("", encoding="utf-8")
+            print(f"[build_zensical_docs] Merged bilingual site into {output_dir}")
     finally:
         if not keep_temp:
             for cfg_file in temp_configs:
@@ -246,15 +465,58 @@ def build_bilingual(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--source-dir",
+        type=Path,
+        default=SCRIPT_REPO_ROOT,
+        help="Repository checkout directory to build docs from.",
+    )
+    parser.add_argument(
         "--site-url",
         default="https://hydrogensulfate.github.io/PaddleScience/",
-        help="Root URL where the merged site will be served.",
+        help="Root URL where the site is served.",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("dist"),
-        help="Output directory for the merged bilingual site.",
+        help="Output/publish directory for the merged site.",
+    )
+    parser.add_argument(
+        "--version",
+        default=None,
+        help="Version directory name (enables multi-version /<lang>/<version>/ layout).",
+    )
+    parser.add_argument(
+        "--title",
+        default=None,
+        help="Display title in the version selector (defaults to --version).",
+    )
+    parser.add_argument(
+        "--alias",
+        action="append",
+        default=[],
+        help="Optional alias for this version (repeatable, e.g. --alias latest).",
+    )
+    parser.add_argument(
+        "--default-version",
+        default=None,
+        help="Default version for root/locale redirects and version selector.",
+    )
+    parser.add_argument(
+        "--edit-branch",
+        default=None,
+        help="Git branch name used in edit_uri links (defaults to develop).",
+    )
+    parser.add_argument(
+        "--override-extra-css",
+        type=Path,
+        default=None,
+        help="Optional extra.css file to inject into staged docs (useful for older branches).",
+    )
+    parser.add_argument(
+        "--clean-root",
+        action="store_true",
+        help="Remove non-locale files/dirs at output-dir root (for migrating single-version -> multi-version).",
     )
     parser.add_argument(
         "--zensical-bin",
@@ -268,14 +530,29 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    source_dir = args.source_dir.resolve()
     out_dir = args.output_dir
     if not out_dir.is_absolute():
-        out_dir = (REPO_ROOT / out_dir).resolve()
+        out_dir = (SCRIPT_REPO_ROOT / out_dir).resolve()
 
+    override_css = args.override_extra_css.resolve() if args.override_extra_css else None
     zensical_cmd = (
         [args.zensical_bin] if args.zensical_bin else [sys.executable, "-m", "zensical"]
     )
-    build_bilingual(args.site_url, out_dir, zensical_cmd, keep_temp=args.keep_temp)
+    build_bilingual(
+        source_dir=source_dir,
+        site_url=args.site_url,
+        output_dir=out_dir,
+        zensical_cmd=zensical_cmd,
+        version=args.version,
+        title=args.title,
+        aliases=args.alias,
+        default_version=args.default_version,
+        edit_branch=args.edit_branch,
+        override_extra_css=override_css,
+        clean_root=args.clean_root,
+        keep_temp=args.keep_temp,
+    )
 
 
 if __name__ == "__main__":
