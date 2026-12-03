@@ -5894,7 +5894,8 @@ u = m(x, y, z)
 </span><span id="__span-7-83"><a id="__codelineno-7-83" name="__codelineno-7-83"></a>    <span class="k">return</span> <span class="n">xc</span><span class="p">,</span> <span class="n">yc</span><span class="p">,</span> <span class="n">zc</span><span class="p">,</span> <span class="n">uc</span><span class="p">,</span> <span class="n">xb</span><span class="p">,</span> <span class="n">yb</span><span class="p">,</span> <span class="n">zb</span>
 </span></code></pre></div></td></tr></table></div>
 <p>用于构建内部点约束的代码如下：</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-106">106</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-105">105</a></span>
+<span class="normal"><a href="#__codelineno-8-106">106</a></span>
 <span class="normal"><a href="#__codelineno-8-107">107</a></span>
 <span class="normal"><a href="#__codelineno-8-108">108</a></span>
 <span class="normal"><a href="#__codelineno-8-109">109</a></span>
@@ -5943,7 +5944,8 @@ u = m(x, y, z)
 <span class="normal"><a href="#__codelineno-8-152">152</a></span>
 <span class="normal"><a href="#__codelineno-8-153">153</a></span>
 <span class="normal"><a href="#__codelineno-8-154">154</a></span>
-<span class="normal"><a href="#__codelineno-8-155">155</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-106"><a id="__codelineno-8-106" name="__codelineno-8-106"></a><span class="k">class</span><span class="w"> </span><span class="nc">InteriorDataGenerator</span><span class="p">:</span>
+<span class="normal"><a href="#__codelineno-8-155">155</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-105"><a id="__codelineno-8-105" name="__codelineno-8-105"></a><span class="c1"># set constraint</span>
+</span><span id="__span-8-106"><a id="__codelineno-8-106" name="__codelineno-8-106"></a><span class="k">class</span><span class="w"> </span><span class="nc">InteriorDataGenerator</span><span class="p">:</span>
 </span><span id="__span-8-107"><a id="__codelineno-8-107" name="__codelineno-8-107"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="__span-8-108"><a id="__codelineno-8-108" name="__codelineno-8-108"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="o">=</span> <span class="mi">0</span>
 </span><span id="__span-8-109"><a id="__codelineno-8-109" name="__codelineno-8-109"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_gen</span><span class="p">()</span>
@@ -6000,7 +6002,8 @@ u = m(x, y, z)
 <p>第四个参数是约束条件的名字，需要给每一个约束条件命名，方便后续对其索引。此处命名为 "PDE" 即可。</p>
 <h4 id="332">3.3.2 边值约束<a class="headerlink" href="#332" title="Permanent link">&para;</a></h4>
 <p>第三个约束条件是边值约束，代码如下：</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-158">158</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-157">157</a></span>
+<span class="normal"><a href="#__codelineno-9-158">158</a></span>
 <span class="normal"><a href="#__codelineno-9-159">159</a></span>
 <span class="normal"><a href="#__codelineno-9-160">160</a></span>
 <span class="normal"><a href="#__codelineno-9-161">161</a></span>
@@ -6031,7 +6034,8 @@ u = m(x, y, z)
 <span class="normal"><a href="#__codelineno-9-186">186</a></span>
 <span class="normal"><a href="#__codelineno-9-187">187</a></span>
 <span class="normal"><a href="#__codelineno-9-188">188</a></span>
-<span class="normal"><a href="#__codelineno-9-189">189</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-158"><a id="__codelineno-9-158" name="__codelineno-9-158"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="normal"><a href="#__codelineno-9-189">189</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-157"><a id="__codelineno-9-157" name="__codelineno-9-157"></a><span class="k">class</span><span class="w"> </span><span class="nc">BCDataGenerator</span><span class="p">:</span>
+</span><span id="__span-9-158"><a id="__codelineno-9-158" name="__codelineno-9-158"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
 </span><span id="__span-9-159"><a id="__codelineno-9-159" name="__codelineno-9-159"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">idx</span> <span class="o">=</span> <span class="n">idx</span>
 </span><span id="__span-9-160"><a id="__codelineno-9-160" name="__codelineno-9-160"></a>
 </span><span id="__span-9-161"><a id="__codelineno-9-161" name="__codelineno-9-161"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -6102,17 +6106,20 @@ u = m(x, y, z)
 </span></code></pre></div></td></tr></table></div>
 <h3 id="35">3.5 优化器构建<a class="headerlink" href="#35" title="Permanent link">&para;</a></h3>
 <p>训练过程会调用优化器来更新模型参数，此处选择较为常用的 <code>Adam</code> 优化器，并配合使用机器学习中常用的 ExponentialDecay 学习率调整策略。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-192">192</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-191">191</a></span>
+<span class="normal"><a href="#__codelineno-11-192">192</a></span>
 <span class="normal"><a href="#__codelineno-11-193">193</a></span>
 <span class="normal"><a href="#__codelineno-11-194">194</a></span>
-<span class="normal"><a href="#__codelineno-11-195">195</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-192"><a id="__codelineno-11-192" name="__codelineno-11-192"></a><span class="n">lr_scheduler</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">ExponentialDecay</span><span class="p">(</span>
+<span class="normal"><a href="#__codelineno-11-195">195</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-191"><a id="__codelineno-11-191" name="__codelineno-11-191"></a><span class="c1"># set optimizer</span>
+</span><span id="__span-11-192"><a id="__codelineno-11-192" name="__codelineno-11-192"></a><span class="n">lr_scheduler</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">ExponentialDecay</span><span class="p">(</span>
 </span><span id="__span-11-193"><a id="__codelineno-11-193" name="__codelineno-11-193"></a>    <span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">lr_scheduler</span>
 </span><span id="__span-11-194"><a id="__codelineno-11-194" name="__codelineno-11-194"></a><span class="p">)()</span>
 </span><span id="__span-11-195"><a id="__codelineno-11-195" name="__codelineno-11-195"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">lr_scheduler</span><span class="p">)(</span><span class="n">model</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="36">3.6 模型训练、评估与可视化<a class="headerlink" href="#36" title="Permanent link">&para;</a></h3>
 <p>完成上述设置之后，只需要将上述实例化的对象按顺序传递给 <code>ppsci.solver.Solver</code>，然后启动训练、评估、可视化。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-198">198</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-197">197</a></span>
+<span class="normal"><a href="#__codelineno-12-198">198</a></span>
 <span class="normal"><a href="#__codelineno-12-199">199</a></span>
 <span class="normal"><a href="#__codelineno-12-200">200</a></span>
 <span class="normal"><a href="#__codelineno-12-201">201</a></span>
@@ -6140,7 +6147,8 @@ u = m(x, y, z)
 <span class="normal"><a href="#__codelineno-12-223">223</a></span>
 <span class="normal"><a href="#__codelineno-12-224">224</a></span>
 <span class="normal"><a href="#__codelineno-12-225">225</a></span>
-<span class="normal"><a href="#__codelineno-12-226">226</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-198"><a id="__codelineno-12-198" name="__codelineno-12-198"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+<span class="normal"><a href="#__codelineno-12-226">226</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-197"><a id="__codelineno-12-197" name="__codelineno-12-197"></a><span class="c1"># initialize solver</span>
+</span><span id="__span-12-198"><a id="__codelineno-12-198" name="__codelineno-12-198"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
 </span><span id="__span-12-199"><a id="__codelineno-12-199" name="__codelineno-12-199"></a>    <span class="n">model</span><span class="p">,</span>
 </span><span id="__span-12-200"><a id="__codelineno-12-200" name="__codelineno-12-200"></a>    <span class="n">constraint</span><span class="p">,</span>
 </span><span id="__span-12-201"><a id="__codelineno-12-201" name="__codelineno-12-201"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
