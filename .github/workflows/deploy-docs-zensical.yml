@@ -112,7 +112,7 @@ jobs:
           if [ "${BRANCH}" = "exp/zensical-pages" ] && [ ! -f "/tmp/gh-pages/zh/develop/javascripts/contributors.json" ]; then
             if git rev-parse --verify origin/develop >/dev/null 2>&1; then
               git worktree add --detach /tmp/wt-develop origin/develop
-              python tools/build_zensical_docs.py \
+              python docs/build_zensical_docs.py \
                 --source-dir /tmp/wt-develop \
                 --site-url "${SITE_URL}" \
                 --repo-url "${REPO_URL}" \
@@ -150,7 +150,7 @@ jobs:
           fi
 
           echo "Building version='${VERSION}' from '${SOURCE_DIR}' for ${SITE_URL}"
-          python tools/build_zensical_docs.py \
+          python docs/build_zensical_docs.py \
             --source-dir "${SOURCE_DIR}" \
             --site-url "${SITE_URL}" \
             --repo-url "${REPO_URL}" \

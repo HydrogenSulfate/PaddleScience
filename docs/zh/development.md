@@ -937,29 +937,20 @@ solver.visualize()
 
 ## 3. 编写文档
 
-除了案例代码，PaddleScience 同时存放了对应案例的详细文档，使用 Markdown + [Zensical](https://zensical.org/)（同时兼容 [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)）进行编写和渲染，撰写文档步骤如下。
+除了案例代码，PaddleScience 同时存放了对应案例的详细文档，使用 Markdown + [Zensical](https://zensical.org/) 进行编写和渲染，撰写文档步骤如下。
 
 ### 3.1 安装必要依赖包
 
-文档撰写过程中需进行本地渲染预览以检查格式与链接是否有误。推荐使用依赖更精简、构建更快的 **Zensical**，也兼容原有 MkDocs 环境：
+文档撰写过程中需进行本地渲染预览以检查格式与链接是否有误，请执行以下命令安装 Zensical 及相关依赖包：
 
-=== "Zensical（推荐）"
-
-    ``` sh
-    uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
-        --default-index https://pypi.tuna.tsinghua.edu.cn/simple
-    ```
-
-=== "MkDocs（兼容 ReadTheDocs）"
-
-    ``` sh
-    uv pip install -r docs/requirements.txt \
-        --default-index https://pypi.tuna.tsinghua.edu.cn/simple
-    ```
+``` sh
+uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
+    --default-index https://pypi.tuna.tsinghua.edu.cn/simple
+```
 
 ### 3.2 撰写文档内容
 
-PaddleScience 文档基于 [Zensical](https://zensical.org/) / [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) 与 [PyMdown](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/) 等扩展进行编写，在 Markdown 语法基础上支持代码片段引用、内容选项卡、提示框、数学公式等功能，能显著提升文档的美观程度和阅读体验。建议参考超链接内的文档内容，选择合适的功能辅助文档撰写。
+PaddleScience 文档基于 [Zensical](https://zensical.org/) 与 [PyMdown](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/) 等扩展进行编写，在 Markdown 语法基础上支持代码片段引用、内容选项卡、提示框、数学公式等功能，能显著提升文档的美观程度和阅读体验。建议参考超链接内的文档内容，选择合适的功能辅助文档撰写。
 
 ### 3.3 使用 markdownlint 格式化文档[可选]
 
@@ -978,51 +969,35 @@ mkdocs.yml:38:58
 ...
 ```
 
-然后在 `PaddleScience/` 目录下启动本地预览服务，等待构建完成后，点击终端显示的链接即可在浏览器中预览文档内容：
+然后在 `PaddleScience/` 目录下通过 `docs/build_zensical_docs.py` 启动 Zensical 本地热更新预览，等待构建完成后，点击终端显示的链接即可在浏览器中预览文档内容：
 
-=== "使用 Zensical 预览（推荐）"
+``` sh
+# 默认预览中文文档，监听 127.0.0.1:8000（修改文档自动热更新）
+python docs/build_zensical_docs.py --serve
+```
 
-    由于 `mkdocs.yml` 采用 `docs/zh` 与 `docs/en` 分目录多语言结构，推荐直接通过仓库自带的 `tools/build_zensical_docs.py` 启动 Zensical 本地热更新预览：
+``` log
+# ====== 终端打印信息如下 ======
+[build_zensical_docs] Serving locale 'zh' with Zensical at http://127.0.0.1:8000/
+Serving .../PaddleScience/site on http://127.0.0.1:8000
+Build started
+No issues found
+```
 
-    ``` sh
-    # 默认预览中文文档，监听 127.0.0.1:8000（修改文档自动热更新）
-    python tools/build_zensical_docs.py --serve
-    ```
+!!! tip "切换预览语言、端口或预览完整中英双语站点"
 
-    ``` log
-    # ====== 终端打印信息如下 ======
-    [build_zensical_docs] Serving locale 'zh' with Zensical at http://127.0.0.1:8000/
-    Serving .../PaddleScience/site on http://127.0.0.1:8000
-    Build started
-    No issues found
-    ```
+    - 指定英文文档或自定义地址与端口：
 
-    !!! tip "切换预览语言、端口或预览完整中英双语站点"
+      ``` sh
+      python docs/build_zensical_docs.py --serve --locale en --dev-addr 127.0.0.1:8687
+      ```
 
-        - 指定英文文档或自定义地址与端口：
+    - 若需要完整构建并预览中英双语切换效果（与 GitHub Pages 一致）：
 
-          ``` sh
-          python tools/build_zensical_docs.py --serve --locale en --dev-addr 127.0.0.1:8687
-          ```
-
-        - 若需要完整构建并预览中英双语切换效果（与 GitHub Pages 一致）：
-
-          ``` sh
-          python tools/build_zensical_docs.py --site-url http://127.0.0.1:8687/ --output-dir site
-          python -m http.server 8687 -d site --bind 127.0.0.1
-          ```
-
-=== "使用 MkDocs 预览"
-
-    ``` sh
-    mkdocs serve
-    ```
-
-    若默认端口 `8000` 被占用，可以手动指定地址和端口：
-
-    ``` sh
-    mkdocs serve -a 127.0.0.1:8687
-    ```
+      ``` sh
+      python docs/build_zensical_docs.py --site-url http://127.0.0.1:8687/ --output-dir site
+      python -m http.server 8687 -d site --bind 127.0.0.1
+      ```
 
 ## 4. 整理代码并提交
 

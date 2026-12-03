@@ -929,29 +929,20 @@ solver.visualize()
 
 ## 3. Write Documentation
 
-In addition to example code, PaddleScience maintains detailed documentation written in Markdown and rendered with [Zensical](https://zensical.org/) (while staying compatible with [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)). The steps for writing documentation are as follows.
+In addition to example code, PaddleScience maintains detailed documentation written in Markdown and rendered with [Zensical](https://zensical.org/). The steps for writing documentation are as follows.
 
 ### 3.1 Install Necessary Dependent Packages
 
-Local rendering preview is needed while writing docs to verify formatting and links. **Zensical** is recommended for its minimal dependencies and fast builds, while the legacy MkDocs setup remains supported:
+Local rendering preview is needed while writing docs to verify formatting and links. Install Zensical and its required packages with:
 
-=== "Zensical (Recommended)"
-
-    ``` sh
-    uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
-        --default-index https://pypi.tuna.tsinghua.edu.cn/simple
-    ```
-
-=== "MkDocs (ReadTheDocs Compatible)"
-
-    ``` sh
-    uv pip install -r docs/requirements.txt \
-        --default-index https://pypi.tuna.tsinghua.edu.cn/simple
-    ```
+``` sh
+uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
+    --default-index https://pypi.tuna.tsinghua.edu.cn/simple
+```
 
 ### 3.2 Write Document Content
 
-PaddleScience documentation is written with [Zensical](https://zensical.org/) / [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) and [PyMdown](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/) extensions, supporting code snippet includes, content tabs, admonitions, and LaTeX math on top of Markdown. Refer to their documentation to choose the right features when authoring pages.
+PaddleScience documentation is written with [Zensical](https://zensical.org/) and [PyMdown](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/) extensions, supporting code snippet includes, content tabs, admonitions, and LaTeX math on top of Markdown. Refer to their documentation to choose the right features when authoring pages.
 
 ### 3.3 Use markdownlint to Format Document [Optional]
 
@@ -970,51 +961,35 @@ mkdocs.yml:38:58
 ...
 ```
 
-Then start a local preview server from the `PaddleScience/` root directory and open the printed URL in your browser:
+Then start a live-reloading Zensical dev server from the `PaddleScience/` root directory via `docs/build_zensical_docs.py`, and open the printed URL in your browser:
 
-=== "Preview with Zensical (Recommended)"
+``` sh
+# Preview English docs with live reload on 127.0.0.1:8000
+python docs/build_zensical_docs.py --serve --locale en
+```
 
-    Because `mkdocs.yml` uses the folder-based `docs/zh` and `docs/en` layout, use the bundled `tools/build_zensical_docs.py` script to launch a live-reloading Zensical dev server:
+``` log
+# ====== Terminal output ======
+[build_zensical_docs] Serving locale 'en' with Zensical at http://127.0.0.1:8000/
+Serving .../PaddleScience/site on http://127.0.0.1:8000
+Build started
+No issues found
+```
 
-    ``` sh
-    # Preview English docs with live reload on 127.0.0.1:8000
-    python tools/build_zensical_docs.py --serve --locale en
-    ```
+!!! tip "Custom Locale, Port, or Full Bilingual Preview"
 
-    ``` log
-    # ====== Terminal output ======
-    [build_zensical_docs] Serving locale 'en' with Zensical at http://127.0.0.1:8000/
-    Serving .../PaddleScience/site on http://127.0.0.1:8000
-    Build started
-    No issues found
-    ```
+    - Preview Chinese docs or specify a custom address and port:
 
-    !!! tip "Custom Locale, Port, or Full Bilingual Preview"
+      ``` sh
+      python docs/build_zensical_docs.py --serve --locale zh --dev-addr 127.0.0.1:8687
+      ```
 
-        - Preview Chinese docs or specify a custom address and port:
+    - Build and preview the complete bilingual site (matching GitHub Pages):
 
-          ``` sh
-          python tools/build_zensical_docs.py --serve --locale zh --dev-addr 127.0.0.1:8687
-          ```
-
-        - Build and preview the complete bilingual site (matching GitHub Pages):
-
-          ``` sh
-          python tools/build_zensical_docs.py --site-url http://127.0.0.1:8687/ --output-dir site
-          python -m http.server 8687 -d site --bind 127.0.0.1
-          ```
-
-=== "Preview with MkDocs"
-
-    ``` sh
-    mkdocs serve
-    ```
-
-    If port `8000` is already in use, specify a custom host and port:
-
-    ``` sh
-    mkdocs serve -a 127.0.0.1:8687
-    ```
+      ``` sh
+      python docs/build_zensical_docs.py --site-url http://127.0.0.1:8687/ --output-dir site
+      python -m http.server 8687 -d site --bind 127.0.0.1
+      ```
 
 ## 4. Organize Code and Submit
 

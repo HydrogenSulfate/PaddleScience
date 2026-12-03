@@ -616,8 +616,11 @@ def serve_locale(
     cfg["theme"]["language"] = locale
 
     other_locales = [loc for loc in lang_map if loc != locale]
-    if other_locales:
-        cfg["exclude_docs"] = "\n".join(f"{loc}/**" for loc in other_locales) + "\n"
+    exclude_patterns = [f"{loc}/**" for loc in other_locales] + [
+        "build_zensical_docs.py",
+        "requirements.txt",
+    ]
+    cfg["exclude_docs"] = "\n".join(exclude_patterns) + "\n"
 
     plugins = _filter_plugins(cfg.get("plugins", []))
     plugins.append({"redirects": {"redirect_maps": {"index.md": f"{locale}/index.md"}}})
