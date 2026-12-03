@@ -5517,7 +5517,7 @@
 </blockquote>
 <p><a href="https://pypi.org/project/paddlesci/"><img alt="Version" src="https://img.shields.io/pypi/v/paddlesci" /></a>
 <a href="https://pypi.org/project/paddlesci/"><img alt="Python Version" src="https://img.shields.io/pypi/pyversions/paddlesci" /></a>
-<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest/"><img alt="Doc" src="https://img.shields.io/readthedocs/paddlescience-docs/latest" /></a>
+<a href="/PaddleScience/zh/fix_legacy_bugs/"><img alt="Doc" src="https://img.shields.io/readthedocs/paddlescience-docs/latest" /></a>
 <a href="https://github.com/psf/black"><img alt="Code Style" src="https://img.shields.io/badge/code_style-black-black" /></a>
 <a href="https://hydra.cc/"><img alt="Hydra" src="https://img.shields.io/badge/config-hydra-89b8cd" /></a>
 <a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE"><img alt="License" src="https://img.shields.io/github/license/PaddlePaddle/PaddleScience" /></a></p>
@@ -5574,8 +5574,8 @@
 </blockquote>
 <h2 id="_2">✨特性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>支持 <strong><a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#112">实验源码跟踪</a>，<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#114">一键启动并行实验</a></strong>，提高科研效率。</li>
-<li>支持 <strong><a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#28">编译加速</a></strong>（实验性功能）：通过 <code>to_static=True full_graph=True</code> 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。以 <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/spinn/">SPINN</a> 案例为例，单步训练提速约 7～9 倍，50 个 epoch 的完整训练总耗时（含编译）从约 2 小时 16 分钟缩短至约 19 分钟（提速 7.2 倍）。</li>
+<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#112">实验源码跟踪</a>，<a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#114">一键启动并行实验</a></strong>，提高科研效率。</li>
+<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#28">编译加速</a></strong>（实验性功能）：通过 <code>to_static=True full_graph=True</code> 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。以 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">SPINN</a> 案例为例，单步训练提速约 7～9 倍，50 个 epoch 的完整训练总耗时（含编译）从约 2 小时 16 分钟缩短至约 19 分钟（提速 7.2 倍）。</li>
 <li>支持简单几何和复杂 STL 几何的采样与布尔运算。</li>
 <li>支持包括 Dirichlet、Neumann、Robin 以及自定义边界条件。</li>
 <li>支持物理机理驱动、数据驱动、数理融合三种问题求解方式。涵盖流体、结构、气象等领域 20+ 案例。</li>
@@ -6402,7 +6402,7 @@
 </div>
 </div>
 <h2 id="_4">🚀快速安装<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">方式1: 源码安装[推荐]</label><label for="__tabbed_2_2">方式2: pip安装</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">方式1: 源码安装[推荐]</label><label for="__tabbed_2_2">方式2: PyPI 安装（uv）</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span>https://github.com/PaddlePaddle/PaddleScience.git
@@ -6416,7 +6416,10 @@
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>paddlesci
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># release</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>paddlesci<span class="w"> </span>--default-index<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># nightly build</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># uv pip install https://paddle-qa.bj.bcebos.com/PaddleScience/whl/latest/dist/paddlesci-0.0.0-py3-none-any.whl --default-index https://pypi.tuna.tsinghua.edu.cn/simple</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -6424,19 +6427,23 @@
 <p><strong>完整安装流程</strong>：<a href="./install_setup/">安装与使用</a></p>
 <h2 id="_5">🕘最近更新<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://www.metax-tech.com/">沐曦MetaX</a> 和 <a href="http://www.tecorigin.com/cn/index.html">太初元碁Tecorigin</a> 完成与 PaddleScience 的第一阶段适配工作，详见：<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//multi_device/">多硬件支持</a>。</li>
+<li><strong>编译加速（实验性功能）</strong>：<code>Solver</code> 支持 <code>to_static=True full_graph=True</code> 静态图与 CINN 整图编译加速，<a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">SPINN</a> 案例端到端训练提速 <strong>7.2 倍</strong>（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#28">编译加速</a>）；新增覆盖 57+ 案例的 CINN 编译器精度与速度测试套件。</li>
+<li><strong>环境与工程化升级</strong>：全面适配 <strong>Python 3.10～3.12</strong>（含 <code>install_mesh.sh</code> 一键安装 PyMesh 脚本），升级至现代 <code>pyproject.toml</code> 打包规范与 <code>uv</code> 环境管理（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/install_setup/">安装使用</a>）；推理模块重构为统一 <a href="/PaddleScience/zh/fix_legacy_bugs/api/deploy/python_infer/"><code>GeneralPredictor</code></a>；全仓库案例简化并统一推荐使用 <code>yaml + cfg</code> 方式构建 <code>Solver</code>（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/development/#211-solver">构建 Solver</a>）。</li>
+<li><strong>新增前沿科学计算案例</strong>：原生飞桨版大气基础模型 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/aurora/">Aurora</a>（ERA5 与 Solver 全流程）、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/climax/">ClimaX</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/kmcast/">KMCast</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/transolver/">Transolver</a>（汽车风阻预测）、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/preformer/">Preformer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/UTAE/">UTAE</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/tadf/">TADF</a> 等。</li>
+<li><strong>文档升级</strong>：新增完整英文文档支持，并推荐配合 <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> 辅助理解代码。</li>
+<li><a href="https://www.metax-tech.com/">沐曦MetaX</a> 和 <a href="http://www.tecorigin.com/cn/index.html">太初元碁Tecorigin</a> 完成与 PaddleScience 的第一阶段适配工作，详见：<a href="/PaddleScience/zh/fix_legacy_bugs/multi_device/">多硬件支持</a>。</li>
 <li>基于 PaddleScience 的 ADR 方程求解方法 <a href="https://doi.org/10.1063/5.0221924">Physics-informed neural networks for advection–diffusion–Langmuir adsorption processes</a> 被 Physics of Fluids 2024 接受。</li>
 <li>添加 <a href="https://competition.atomgit.com/competitionInfo?id=7f3f276465e9e845fd3a811d2d6925b5">IJCAI 2024: 任意三维几何外形车辆的风阻快速预测竞赛</a>，track A, B, C 的 paddle/pytorch 代码链接。</li>
-<li>添加 SPINN(基于 Helmholtz3D 方程求解) <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/spinn/">helmholtz3d</a>。</li>
-<li>添加 CVit(基于 Advection 方程和 N-S 方程求解) <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/ns_cvit/">CVit(Navier-Stokes)</a>、<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/adv_cvit/">CVit(Advection)</a>。</li>
-<li>添加 PirateNet(基于 Allen-cahn 方程和 N-S 方程求解) <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/allen_cahn/">Allen-Cahn</a>、<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/ldc2d_steady/">LDC2D(Re3200)</a>。</li>
+<li>添加 SPINN(基于 Helmholtz3D 方程求解) <a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">helmholtz3d</a>。</li>
+<li>添加 CVit(基于 Advection 方程和 N-S 方程求解) <a href="/PaddleScience/zh/fix_legacy_bugs/examples/ns_cvit/">CVit(Navier-Stokes)</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/adv_cvit/">CVit(Advection)</a>。</li>
+<li>添加 PirateNet(基于 Allen-cahn 方程和 N-S 方程求解) <a href="/PaddleScience/zh/fix_legacy_bugs/examples/allen_cahn/">Allen-Cahn</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/ldc2d_steady/">LDC2D(Re3200)</a>。</li>
 <li>基于 PaddleScience 的快速热仿真方法 <a href="https://doi.org/10.1063/5.0194245">A fast general thermal simulation model based on MultiBranch Physics-Informed deep operator neural network</a> 被 Physics of Fluids 2024 接受。</li>
-<li>添加多目标优化算法 <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//api/loss/mtl/#ppsci.loss.mtl.Relobralo">Relobralo</a> 。</li>
-<li>添加气泡流求解案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/bubble">Bubble</a>)、机翼优化案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/deepcfd/">DeepCFD</a>)、热传导仿真案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/heat_pinn">HeatPINN</a>)、非线性短临预报模型(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/nowcastnet">Nowcasting(仅推理)</a>)、拓扑优化案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/topopt">TopOpt</a>)、矩形平板线弹性方程求解案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/biharmonic2d">Biharmonic2D</a>)。</li>
-<li>添加二维血管案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/labelfree_DNN_surrogate/#4">LabelFree-DNN-Surrogate</a>)、空气激波案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/shock_wave/">ShockWave</a>)、去噪网络模型(<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/DU_CNN">DUCNN</a>)、风电预测模型(<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/Deep-Spatio-Temporal">Deep Spatial Temporal</a>)、域分解模型(<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/XPINNs">XPINNs</a>)、积分方程求解案例(<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/volterra_ide">Volterra Equation</a>)、分数阶方程求解案例(<a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/examples/fpde/fractional_poisson_2d.py">Fractional Poisson 2D</a>)。</li>
+<li>添加多目标优化算法 <a href="/PaddleScience/zh/fix_legacy_bugs/api/loss/mtl/#ppsci.loss.mtl.Relobralo">Relobralo</a> 。</li>
+<li>添加气泡流求解案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/bubble/">Bubble</a>)、机翼优化案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/deepcfd/">DeepCFD</a>)、热传导仿真案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/heat_pinn/">HeatPINN</a>)、非线性短临预报模型(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/nowcastnet/">Nowcasting(仅推理)</a>)、拓扑优化案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/topopt/">TopOpt</a>)、矩形平板线弹性方程求解案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/biharmonic2d/">Biharmonic2D</a>)。</li>
+<li>添加二维血管案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/labelfree_DNN_surrogate/#4">LabelFree-DNN-Surrogate</a>)、空气激波案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/shock_wave/">ShockWave</a>)、去噪网络模型(<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/DU_CNN">DUCNN</a>)、风电预测模型(<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/Deep-Spatio-Temporal">Deep Spatial Temporal</a>)、域分解模型(<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/XPINNs">XPINNs</a>)、积分方程求解案例(<a href="/PaddleScience/zh/fix_legacy_bugs/examples/volterra_ide/">Volterra Equation</a>)、分数阶方程求解案例(<a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/examples/fpde/fractional_poisson_2d.py">Fractional Poisson 2D</a>)。</li>
 <li>针对串联方程和复杂方程场景，<code>Equation</code> 模块支持基于 <a href="https://docs.sympy.org/dev/tutorials/intro-tutorial/intro.html">sympy</a> 的符号计算，并支持和 python 函数混合使用(<a href="https://github.com/PaddlePaddle/PaddleScience/pull/507">#507</a>、<a href="https://github.com/PaddlePaddle/PaddleScience/pull/505">#505</a>)。</li>
 <li><code>Geometry</code> 模块和 <code>InteriorConstraint</code>、<code>InitialConstraint</code> 支持计算 SDF 微分功能(<a href="https://github.com/PaddlePaddle/PaddleScience/pull/539">#539</a>)。</li>
-<li>添加 <strong>M</strong>ulti<strong>T</strong>ask<strong>L</strong>earning(<code>ppsci.loss.mtl</code>) 多任务学习模块，针对多任务优化(如 PINN 方法)进一步提升性能，使用方式：<a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#24">多任务学习指南</a>(<a href="https://github.com/PaddlePaddle/PaddleScience/pull/505">#493</a>、<a href="https://github.com/PaddlePaddle/PaddleScience/pull/505">#492</a>)。</li>
+<li>添加 <strong>M</strong>ulti<strong>T</strong>ask<strong>L</strong>earning(<code>ppsci.loss.mtl</code>) 多任务学习模块，针对多任务优化(如 PINN 方法)进一步提升性能，使用方式：<a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#25">多任务学习指南</a>(<a href="https://github.com/PaddlePaddle/PaddleScience/pull/505">#493</a>、<a href="https://github.com/PaddlePaddle/PaddleScience/pull/505">#492</a>)。</li>
 </ul>
 <h2 id="_6">🎈生态工具<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>除 PaddleScience 外，Paddle 框架同时支持了科学计算领域相关的研发套件和基础工具：</p>
@@ -6521,7 +6528,7 @@
 <h2 id="_8">👫开源共建<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>PaddleScience 项目欢迎并依赖开发人员和开源社区中的用户，会不定期推出开源活动。</p>
 <blockquote>
-<p>在开源活动中如需使用 PaddleScience 进行开发，可参考 <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest//development/"><strong>PaddleScience 开发与贡献指南</strong></a> 以提升开发效率和质量。</p>
+<p>在开源活动中如需使用 PaddleScience 进行开发，可参考 <a href="/PaddleScience/zh/fix_legacy_bugs/development/"><strong>PaddleScience 开发与贡献指南</strong></a> 以提升开发效率和质量。</p>
 </blockquote>
 <ul>
 <li>
@@ -6539,23 +6546,10 @@
 </li>
 <li>
 <p>PaddleScience 的部分代码由以下优秀开发者贡献（按 <a href="https://github.com/PaddlePaddle/PaddleScience/graphs/contributors">Contributors</a> 排序）：</p>
-<p><style>
-    .avatar {
-        height: 64px;
-        width: 64px;
-        border: 2px solid rgba(128, 128, 128, 0.308);
-        border-radius: 50%;
-    }</p>
-<div class="language-text highlight"><pre><span></span><code>.avatar:hover {
-    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
-    transition: 0.4s;
-    transform:translateY(-10px);
-}
-</code></pre></div>
-<p></style>
-<div id="contributors"></div></p>
 </li>
 </ul>
+<div id="contributors"></div>
+
 <h2 id="_11">🤝合作单位<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
 <p><a class="glightbox" data-type="image" href="./images/overview/cooperation.png"><img alt="cooperation" src="./images/overview/cooperation.png" /></a></p>
 <h2 id="_12">📜开源协议<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>

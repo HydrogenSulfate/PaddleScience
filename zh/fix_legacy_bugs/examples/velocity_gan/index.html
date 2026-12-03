@@ -5948,7 +5948,7 @@ L_g = - \underset{\tilde{x} \sim \mathbb{P}_g}{\mathbb{E}}D(\tilde{x}) + \frac{\
 \]</div>
 <p>其中，<span class="arithmatex">\(w\)</span>和<span class="arithmatex">\(h\)</span>分别为速度图的宽和高，<span class="arithmatex">\(v(\cdot)\)</span>和<span class="arithmatex">\(\tilde{v}(\cdot)\)</span>分别表示速度图的真实像素值和预测像素值。<span class="arithmatex">\(\lambda_1\)</span>和<span class="arithmatex">\(\lambda_2\)</span>为超参数，用于调节两项损失的相对重要性。</p>
 <h2 id="3">3. 模型构建<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
-<p>接下来开始讲解如何使用PaddleScience框架实现VelocityGAN。以下内容仅对关键步骤进行阐述，其余细节请参考 <a href="https://paddlescience-docs.readthedocs.io/zh-cn/latest/api/arch/">API文档</a>。</p>
+<p>接下来开始讲解如何使用PaddleScience框架实现VelocityGAN。以下内容仅对关键步骤进行阐述，其余细节请参考 <a href="../../api/arch/">API文档</a>。</p>
 <h3 id="31">3.1 数据集介绍<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
 <p>数据集采用了<a href="https://smileunc.github.io/">SMILE Team</a>开源的<a href="https://openfwi-lanl.github.io/docs/data.html#vel">OpenFWI</a>数据集。</p>
 <p>OpenFWI一共12份数据集，共分成了四类：Vel Family、Fault Family、Style Family和Kimberlina Family。本案例主要采用了前两类，其配置信息如下：</p>

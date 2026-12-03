@@ -69,15 +69,22 @@ html:has(meta[name="generator"][content^="zensical"]) .md-nav__title[for="__draw
   white-space: nowrap;
 }
 
+#contributors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
 .avatar {
     height: 64px;
     width: 64px;
     border: 2px solid rgba(128, 128, 128, 0.308);
     border-radius: 50%;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .avatar:hover {
     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
-    transition: 0.4s;
-    transform:translateY(-10px);
+    transform: translateY(-6px);
 }
