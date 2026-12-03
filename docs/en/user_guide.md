@@ -1222,7 +1222,7 @@ def show_learnable_params(slv):
 solver.register_callback_on_iter_begin(show_learnable_params)
 ```
 
-### 2.8 Graph Compilation
+### 2.8 Graph Compilation⭐
 
 !!! warning "Experimental feature"
 
