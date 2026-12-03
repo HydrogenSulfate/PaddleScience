@@ -64,6 +64,7 @@ jobs:
 
       - name: Build and merge multi-version bilingual docs (zh + en)
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_ALIAS: ${{ inputs.alias }}
           INPUT_SET_DEFAULT: ${{ inputs.set_default }}
@@ -107,7 +108,7 @@ jobs:
 
           # On first multi-version deployment from exp/zensical-pages, also
           # publish origin/develop as a second version so version switching works immediately.
-          if [ "${BRANCH}" = "exp/zensical-pages" ] && [ ! -d "/tmp/gh-pages/zh/develop" ]; then
+          if [ "${BRANCH}" = "exp/zensical-pages" ] && [ ! -f "/tmp/gh-pages/zh/develop/javascripts/contributors.json" ]; then
             if git rev-parse --verify origin/develop >/dev/null 2>&1; then
               git worktree add --detach /tmp/wt-develop origin/develop
               python tools/build_zensical_docs.py \

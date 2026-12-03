@@ -100,9 +100,9 @@ Choose **one** of the following three installation methods.
     ./README.md:git_install
     --8<--
 
-=== "Pip Installation"
+=== "PyPI Installation (uv)"
 
-    Execute the following command to install the latest version of PaddleScience via pip.
+    Execute the following command to install the latest version of PaddleScience from PyPI using `uv`.
 
     --8<--
     ./README.md:pip_install

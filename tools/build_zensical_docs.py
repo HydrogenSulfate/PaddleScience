@@ -40,6 +40,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -55,6 +56,17 @@ UNSUPPORTED_OR_STAGED_PLUGINS = {
     "git-revision-date-localized",
 }
 PYNAME_SENTINEL = "__PYNAME_TAG__:"
+RTD_HREF_RE = re.compile(
+    r'href="https?://paddlescience-docs\.readthedocs\.io/(?:zh-cn|en)/latest/([^"]*)"'
+)
+EN_ANCHOR_MAP = {
+    ("user_guide", "112"): "112-save-experiment-code-snapshot",
+    ("user_guide", "114"): "114-automate-experiments",
+    ("user_guide", "25"): "25-multi-task-learning",
+    ("user_guide", "28"): "28-graph-compilation",
+    ("development", "211-solver"): "211-build-solver",
+    ("install_setup", "142-mesh"): "142-install-mesh-geometry-optional",
+}
 
 
 class _MkDocsLoader(yaml.SafeLoader):
@@ -119,11 +131,77 @@ def _ensure_snippets_base_path(cfg: dict[str, Any]) -> None:
             return
 
 
+def _fetch_contributors() -> list[dict[str, str]] | None:
+    """Prefetch repository contributors once at build time to avoid browser rate limits."""
+    url = "https://api.github.com/repos/PaddlePaddle/PaddleScience/contributors?per_page=65&page=1"
+    headers = {
+        "Accept": "application/vnd.github.v3+json",
+        "User-Agent": "PaddleScience-Docs-Builder",
+    }
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        if isinstance(raw, list):
+            items = [
+                {"login": c["login"], "avatar_url": c["avatar_url"]}
+                for c in raw
+                if isinstance(c, dict) and c.get("login") and c.get("avatar_url")
+            ]
+            print(f"[build_zensical_docs] Prefetched {len(items)} contributors")
+            return items
+    except Exception as exc:
+        print(f"[build_zensical_docs] Warning: could not prefetch contributors: {exc}")
+    return None
+
+
+def _rewrite_rtd_links_in_html(
+    site_dir: Path, locale_base_path: str, locale: str
+) -> int:
+    """Rewrite paddlescience-docs.readthedocs.io hrefs to stay inside this site."""
+    if not locale_base_path.endswith("/"):
+        locale_base_path += "/"
+
+    total = 0
+
+    def repl(match: re.Match[str]) -> str:
+        nonlocal total
+        total += 1
+        tail = match.group(1).lstrip("/")
+        path_part, sep, frag = tail.partition("#")
+        path_part = path_part.strip("/")
+        if path_part.endswith(".md"):
+            path_part = path_part[:-3]
+        if locale == "en" and sep:
+            frag = EN_ANCHOR_MAP.get((path_part, frag), frag)
+        if path_part:
+            target = f"{locale_base_path}{path_part}/"
+        else:
+            target = locale_base_path
+        if sep and frag:
+            target = f"{target}#{frag}"
+        return f'href="{target}"'
+
+    for html_file in site_dir.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8", errors="ignore")
+        if "paddlescience-docs.readthedocs.io" not in text:
+            continue
+        updated = RTD_HREF_RE.sub(repl, text)
+        if updated != text:
+            html_file.write_text(updated, encoding="utf-8")
+    return total
+
+
 def _stage_locale_docs(
     src_docs: Path,
     locale: str,
     stage_docs: Path,
     override_extra_css: Path | None = None,
+    override_contributors_js: Path | None = None,
+    contributors_data: list[dict[str, str]] | None = None,
 ) -> None:
     if stage_docs.exists():
         shutil.rmtree(stage_docs)
@@ -137,6 +215,18 @@ def _stage_locale_docs(
         dst_css = stage_docs / "stylesheets" / "extra.css"
         dst_css.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(override_extra_css, dst_css)
+
+    if override_contributors_js is not None and override_contributors_js.is_file():
+        dst_js = stage_docs / "javascripts" / "contributors.js"
+        dst_js.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(override_contributors_js, dst_js)
+
+    if contributors_data:
+        dst_json = stage_docs / "javascripts" / "contributors.json"
+        dst_json.parent.mkdir(parents=True, exist_ok=True)
+        dst_json.write_text(
+            json.dumps(contributors_data, ensure_ascii=False), encoding="utf-8"
+        )
 
     # Top-level pages (overview.md, quickstart.md, user_guide.md, etc.) reference
     # shared images as ../images/... because their source files live under docs/<locale>/.
@@ -308,6 +398,13 @@ def build_bilingual(
     if _needs_poll_watcher():
         env["ZENSICAL_POLL_WATCHER"] = "1"
 
+    contributors_data = _fetch_contributors()
+    override_contributors_js = (
+        SCRIPT_REPO_ROOT / "docs" / "javascripts" / "contributors.js"
+        if source_dir != SCRIPT_REPO_ROOT
+        else None
+    )
+
     try:
         if work_dir.exists():
             shutil.rmtree(work_dir)
@@ -324,14 +421,18 @@ def build_bilingual(
                 locale,
                 stage_docs,
                 override_extra_css=override_extra_css,
+                override_contributors_js=override_contributors_js,
+                contributors_data=contributors_data,
             )
 
             cfg = copy.deepcopy(base_cfg)
             cfg["docs_dir"] = str(stage_docs.relative_to(source_dir))
             cfg["site_dir"] = str(site_dir.relative_to(source_dir))
             if version:
+                locale_base_path = f"{base_path}{locale}/{version}/"
                 cfg["site_url"] = f"{site_url}{locale}/{version}/"
             else:
+                locale_base_path = base_path if is_default else f"{base_path}{locale}/"
                 cfg["site_url"] = site_url if is_default else f"{site_url}{locale}/"
 
             branch_ref = edit_branch or "develop"
@@ -371,6 +472,11 @@ def build_bilingual(
                 env=env,
                 check=True,
             )
+            rewritten = _rewrite_rtd_links_in_html(site_dir, locale_base_path, locale)
+            if rewritten:
+                print(
+                    f"[build_zensical_docs] Rewrote {rewritten} ReadTheDocs link(s) -> {locale_base_path}"
+                )
             built_sites.append((lang, site_dir))
 
         if version:

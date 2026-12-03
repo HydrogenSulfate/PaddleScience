@@ -100,9 +100,9 @@
     ./README.md:git_install
     --8<--
 
-=== "pip 安装"
+=== "PyPI 安装（uv）"
 
-    执行以下命令以 pip 的方式安装最新版本的 PaddleScience。
+    执行以下命令使用 `uv` 从 PyPI 安装最新版本的 PaddleScience。
 
     --8<--
     ./README.md:pip_install
