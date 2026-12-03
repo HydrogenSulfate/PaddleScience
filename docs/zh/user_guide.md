@@ -1261,6 +1261,36 @@ full_graph: true
 
 首次运行需要执行图转换和 CINN 编译，耗时可能显著高于一次普通迭代；后续相同配置和 shape 通常可以复用编译结果。若日志出现大量 pattern rewrite、shape 推断警告或 CINN fallback，应先确认结果正确，再评估实际加速效果。
 
+以 [SPINN](./examples/spinn.md) 案例（Helmholtz3D）为例，在原有训练命令后追加两个参数即可开启：
+
+``` sh
+cd examples/spinn
+python helmholtz3d.py {++to_static=True full_graph=True++}
+```
+
+下表是该案例按默认配置（50 个 epoch，共 50000 个 iter）训练时，两种模式的对比。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914：
+
+| 对比项 | 动态图（默认） | `to_static=True full_graph=True` |
+| :--- | :--- | :--- |
+| 第 1 个 iter 耗时 | 0.78 s | 128.0 s（含图转换和 CINN 编译） |
+| 稳定后单步耗时（日志中的 `batch_cost`） | 约 0.161 s | 0.017～0.023 s |
+| 从启动到完成第 1000 个 iter 的累计耗时 | 161 s | 147 s |
+| 完整训练总耗时 | 2 小时 15 分 51 秒（实测） | 18 分 48 秒（实测，含编译） |
+| 最终精度 | l2_err = 0.0179，rmse = 0.0062（实测） | l2_err = 0.0182，rmse = 0.0063（实测） |
+
+<figure markdown>
+  ![SPINN validation error vs. training time](../images/overview/spinn_to_static_speedup.png){ loading=lazy }
+  <figcaption>SPINN（Helmholtz3D）验证误差随训练时间变化对比（每 10 个 epoch 评估一次检查点，横轴含编译耗时）</figcaption>
+</figure>
+
+从中可以看到：
+
+- **单步训练提速约 7～9 倍**，完整 50 个 epoch 训练总耗时（含编译）从 2 小时 15 分 51 秒缩短至 18 分 48 秒，整体提速 **7.2 倍**。
+- **编译开销很快被摊薄**：第 1 个 iter 要多花约 2 分钟做图转换和编译，但在第 1 个 epoch 结束前，累计耗时就已经低于动态图，之后差距持续拉大。
+- **结果与动态图一致**：两种模式下第 1 个 iter 的 loss 完全相同，第 1000 个 iter 的 loss 相对偏差约为 2e-4，各阶段检查点及最终验证精度均基本一致（`l2_err = 0.0182` 对 `0.0179`）。
+
+加速幅度与模型结构和算子组成密切相关，其它案例的提升可能明显不同，应以实测为准。
+
 建议按以下顺序排查和回退：
 
 ``` sh

@@ -195,7 +195,11 @@ theme:
     - navigation.sections
     # - navigation.prune # disabled temporarily for rendering speed
     - navigation.top
+    - navigation.path
+    - navigation.footer
+    - toc.follow
     - search.suggest
+    - search.share
     - content.code.copy
     - content.code.select
     - content.code.annotate
@@ -204,6 +208,7 @@ theme:
     - content.action.edit
     - content.action.view
     - content.tooltips
+    - content.footnote.tooltips
   icon:
     edit: material/pencil
     view: material/eye
@@ -291,6 +296,7 @@ markdown_extensions:
       pygments_lang_class: true
   - pymdownx.snippets:
       dedent_subsections: true
+      base_path: ["."]
   - pymdownx.arithmatex:
       generic: true
   - toc:

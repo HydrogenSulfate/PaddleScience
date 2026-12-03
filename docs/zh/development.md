@@ -599,25 +599,73 @@ visualizer = {
 
 ### 2.11 构建Solver
 
-[`Solver`](./api/solver.md) 是 PaddleScience 负责调用训练、评估、可视化的全局管理类。在训练开始前，需要把构建好的模型、约束、优化器等实例传给 `Solver` 以实例化，再调用它的内置方法进行训练、评估、可视化。
+[`Solver`](./api/solver.md) 是 PaddleScience 负责调度训练、评估和可视化的全局管理类。在实例化 `Solver` 时，**推荐将模型、约束、优化器等运行时对象在代码中传入，而将训练轮数、输出目录、评估频率、日志工具、混合精度、编译加速等超参数统一放在 `yaml` 配置文件中，通过 `cfg=cfg` 传入**（配置文件写法见 [2.12 编写配置文件](#212)）。这样既便于实验配置统一管理与复现，也支持在命令行直接覆盖参数进行实验切换，无需频繁修改源码。
 
-``` py title="examples/demo/demo.py"
-# initialize solver
-solver = ppsci.solver.Solver(
-    model,
-    constraint,
-    output_dir,
-    optimizer,
-    lr_scheduler,
-    EPOCHS,
-    iters_per_epoch,
-    eval_during_train=True,
-    eval_freq=eval_freq,
-    equation=equation,
-    validator=validator,
-    visualizer=visualizer,
-)
-```
+=== "通过 yaml + cfg 传参（推荐）"
+
+    ``` py title="examples/demo/demo.py"
+    # initialize solver
+    solver = ppsci.solver.Solver(
+        model,
+        constraint,
+        optimizer=optimizer,
+        equation=equation,
+        validator=validator,
+        visualizer=visualizer,
+        cfg=cfg,
+    )
+    ```
+
+    通过 `cfg=cfg` 传入 Hydra 解析后的 `DictConfig` 后，`Solver` 会自动从中读取以下配置项：
+
+    - **全局与运行设置**：`output_dir`、`log_freq`、`device`、`use_amp` / `amp_level`、`to_static` / `full_graph`、`use_vdl` / `use_tbd` / `use_wandb` / `wandb_config`；
+    - **训练设置（`TRAIN.*`）**：`epochs`、`iters_per_epoch`、`update_freq`、`save_freq`、`eval_during_train`、`start_eval_epoch`、`eval_freq`、`checkpoint_path`、`ema` / `swa`；
+    - **评估设置（`EVAL.*`）**：`compute_metric_by_batch`、`eval_with_no_grad`；
+    - **预训练权重**：根据 `cfg.mode` 自动读取 `TRAIN.pretrained_model_path`、`EVAL.pretrained_model_path` 或 `INFER.pretrained_model_path`。
+
+    在仅执行评估或推理导出时，也只需传入对应所需的对象和 `cfg=cfg`（无需传入 `constraint` 和 `optimizer`）：
+
+    ``` py title="examples/demo/demo.py"
+    solver = ppsci.solver.Solver(
+        model,
+        equation=equation,
+        validator=validator,
+        visualizer=visualizer,
+        cfg=cfg,
+    )
+    ```
+
+    配合 YAML 配置文件后，可在命令行直接切换超参数运行不同实验，例如：
+
+    ``` sh
+    python demo.py TRAIN.epochs=20000 TRAIN.eval_freq=500 to_static=True full_graph=True
+    ```
+
+=== "直接传参（快速脚本）"
+
+    如果只是编写不引入 Hydra / YAML 的轻量脚本，也仍支持将常用超参数直接传给 `Solver`：
+
+    ``` py title="examples/demo/demo.py"
+    # initialize solver
+    solver = ppsci.solver.Solver(
+        model,
+        constraint,
+        output_dir=output_dir,
+        optimizer=optimizer,
+        epochs=EPOCHS,
+        iters_per_epoch=iters_per_epoch,
+        eval_during_train=True,
+        eval_freq=eval_freq,
+        equation=equation,
+        validator=validator,
+        visualizer=visualizer,
+    )
+    ```
+
+!!! tip "注意事项"
+
+    - **不要混用 `cfg` 与单独的超参参数**：一旦传入 `cfg=cfg`，`Solver` 会统一从 `cfg` 解析 `output_dir`、`epochs`、`eval_freq`、`to_static`、`use_amp` 等配置，同名的散装入参不会生效。此外，`TRAIN.ema`、`TRAIN.swa`、`full_graph` 等能力仅支持通过 `cfg` 开启。
+    - **无需单独传入 `lr_scheduler`**：`Solver` 会自动从 `optimizer` 中获取已绑定的学习率调度器，显式传入 `lr_scheduler` 会触发弃用警告。
 
 ### 2.12 编写配置文件[重要]
 
