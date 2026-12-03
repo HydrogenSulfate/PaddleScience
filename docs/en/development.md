@@ -929,19 +929,29 @@ solver.visualize()
 
 ## 3. Write Documentation
 
-In addition to case code, PaddleScience also stores detailed documentation for corresponding cases, written and rendered using Markdown + [Mkdocs](https://www.mkdocs.org/) + [Mkdocs-Material](https://squidfunk.github.io/mkdocs-material/). The steps for writing documentation are as follows.
+In addition to example code, PaddleScience maintains detailed documentation written in Markdown and rendered with [Zensical](https://zensical.org/) (while staying compatible with [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)). The steps for writing documentation are as follows.
 
 ### 3.1 Install Necessary Dependent Packages
 
-Instant rendering is required during the documentation writing process to preview the document content to check for errors. Therefore, you need to install mkdocs related dependent packages according to the following command.
+Local rendering preview is needed while writing docs to verify formatting and links. **Zensical** is recommended for its minimal dependencies and fast builds, while the legacy MkDocs setup remains supported:
 
-``` sh
-python -m pip install -r docs/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-```
+=== "Zensical (Recommended)"
+
+    ``` sh
+    uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
+        --default-index https://pypi.tuna.tsinghua.edu.cn/simple
+    ```
+
+=== "MkDocs (ReadTheDocs Compatible)"
+
+    ``` sh
+    uv pip install -r docs/requirements.txt \
+        --default-index https://pypi.tuna.tsinghua.edu.cn/simple
+    ```
 
 ### 3.2 Write Document Content
 
-PaddleScience documentation is written based on plugins such as [Mkdocs-Material](https://squidfunk.github.io/mkdocs-material/), [PyMdown](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/). Based on Markdown syntax, it supports a variety of extensible functions, which can greatly improve the aesthetics and reading experience of the document. It is recommended to refer to the document content in the hyperlink and select appropriate functions to assist in document writing.
+PaddleScience documentation is written with [Zensical](https://zensical.org/) / [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) and [PyMdown](https://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/) extensions, supporting code snippet includes, content tabs, admonitions, and LaTeX math on top of Markdown. Refer to their documentation to choose the right features when authoring pages.
 
 ### 3.3 Use markdownlint to Format Document [Optional]
 
@@ -949,40 +959,60 @@ If your development environment is VSCode, it is recommended to install the [mar
 
 ### 3.4 Preview Document
 
-Assuming the location of the written document is `PaddleScience/docs/en/examples/your_example.md`, in order to display it in the left directory of PaddleScience official website [Classic Cases](./examples/allen_cahn.md), you need to modify `PaddleScience/mkdocs.yml`. Add the relative path of `your_example.md` to the list under `- Classic Cases:` following other cases, as shown in the highlighted line below.
+Assuming your documentation files are at `PaddleScience/docs/en/examples/your_example.md` (and the corresponding `docs/zh/examples/your_example.md`), add the locale-relative path `examples/your_example.md` to `PaddleScience/mkdocs.yml` under `- 经典案例:` so it appears in the left sidebar of [Case Studies](./examples/allen_cahn.md), as shown in the highlighted line below.
 
 ``` yaml hl_lines="23" title="PaddleScience/mkdocs.yml"
 ...
 --8<--
 mkdocs.yml:38:58
 --8<--
-        - EXAMPLE_NAME: docs/en/examples/your_example.md
+        - EXAMPLE_NAME: examples/your_example.md
 ...
 ```
 
-Then execute the following command in the `PaddleScience/` directory. After waiting for the build to complete, click the displayed link to enter the local webpage to preview the document content.
+Then start a local preview server from the `PaddleScience/` root directory and open the printed URL in your browser:
 
-``` sh
-mkdocs serve
-```
+=== "Preview with Zensical (Recommended)"
 
-``` log
-# ====== Terminal printing information is as follows ======
-# INFO     -  Building documentation...
-# INFO     -  Cleaning site directory
-# INFO     -  Documentation built in 20.95 seconds
-# INFO     -  [07:39:35] Watching paths for changes: 'docs', 'mkdocs.yml'
-# INFO     -  [07:39:35] Serving on http://127.0.0.1:8000/PaddlePaddle/PaddleScience/
-# INFO     -  [07:39:41] Browser connected: http://127.0.0.1:58903/PaddlePaddle/PaddleScience/
-# INFO     -  [07:40:41] Browser connected: http://127.0.0.1:58903/PaddlePaddle/PaddleScience/en/development/
-```
-
-!!! tip "Manually Specify Service Address and Port Number"
-
-    If the default port number 8000 is occupied, you can manually specify the address and port for service deployment. Examples are as follows.
+    Because `mkdocs.yml` uses the folder-based `docs/zh` and `docs/en` layout, use the bundled `tools/build_zensical_docs.py` script to launch a live-reloading Zensical dev server:
 
     ``` sh
-    # Specify 127.0.0.1 as address and 8687 as port number
+    # Preview English docs with live reload on 127.0.0.1:8000
+    python tools/build_zensical_docs.py --serve --locale en
+    ```
+
+    ``` log
+    # ====== Terminal output ======
+    [build_zensical_docs] Serving locale 'en' with Zensical at http://127.0.0.1:8000/
+    Serving .../PaddleScience/site on http://127.0.0.1:8000
+    Build started
+    No issues found
+    ```
+
+    !!! tip "Custom Locale, Port, or Full Bilingual Preview"
+
+        - Preview Chinese docs or specify a custom address and port:
+
+          ``` sh
+          python tools/build_zensical_docs.py --serve --locale zh --dev-addr 127.0.0.1:8687
+          ```
+
+        - Build and preview the complete bilingual site (matching GitHub Pages):
+
+          ``` sh
+          python tools/build_zensical_docs.py --site-url http://127.0.0.1:8687/ --output-dir site
+          python -m http.server 8687 -d site --bind 127.0.0.1
+          ```
+
+=== "Preview with MkDocs"
+
+    ``` sh
+    mkdocs serve
+    ```
+
+    If port `8000` is already in use, specify a custom host and port:
+
+    ``` sh
     mkdocs serve -a 127.0.0.1:8687
     ```
 

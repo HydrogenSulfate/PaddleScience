@@ -38,6 +38,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import urllib.request
@@ -88,7 +89,11 @@ def _dump_mkdocs_yaml(data: dict[str, Any]) -> str:
     )
 
 
-def _translate_nav(items: list[Any], translations: dict[str, str]) -> list[Any]:
+def _translate_nav(
+    items: list[Any],
+    translations: dict[str, str],
+    path_prefix: str | None = None,
+) -> list[Any]:
     out = []
     for item in items:
         if isinstance(item, dict):
@@ -96,10 +101,22 @@ def _translate_nav(items: list[Any], translations: dict[str, str]) -> list[Any]:
             for k, v in item.items():
                 tk = translations.get(k, k)
                 if isinstance(v, list):
-                    new_dict[tk] = _translate_nav(v, translations)
+                    new_dict[tk] = _translate_nav(v, translations, path_prefix)
+                elif (
+                    isinstance(v, str)
+                    and path_prefix
+                    and not v.startswith(("http://", "https://"))
+                ):
+                    new_dict[tk] = f"{path_prefix}/{v}"
                 else:
                     new_dict[tk] = v
             out.append(new_dict)
+        elif (
+            isinstance(item, str)
+            and path_prefix
+            and not item.startswith(("http://", "https://"))
+        ):
+            out.append(f"{path_prefix}/{item}")
         else:
             out.append(item)
     return out
@@ -571,8 +588,96 @@ def build_bilingual(
                 shutil.rmtree(work_dir)
 
 
+def serve_locale(
+    source_dir: Path,
+    locale: str,
+    dev_addr: str,
+    zensical_cmd: list[str],
+) -> None:
+    """Start a live-reloading Zensical dev server for a single locale directly on docs/."""
+    mkdocs_path = source_dir / "mkdocs.yml"
+    base_cfg = yaml.load(mkdocs_path.read_text(encoding="utf-8"), Loader=_MkDocsLoader)
+    languages = [
+        lang
+        for lang in _extract_i18n_languages(base_cfg.get("plugins", []))
+        if lang.get("build", True)
+    ]
+    lang_map = {lang["locale"]: lang for lang in languages}
+    if locale not in lang_map:
+        raise ValueError(
+            f"Unknown locale '{locale}', expected one of {sorted(lang_map)}"
+        )
+
+    cfg = copy.deepcopy(base_cfg)
+    lang_cfg = lang_map[locale]
+    translations = lang_cfg.get("nav_translations") or {}
+    cfg["nav"] = _translate_nav(cfg["nav"], translations, path_prefix=locale)
+    cfg["site_url"] = f"http://{dev_addr}/"
+    cfg["theme"]["language"] = locale
+
+    other_locales = [loc for loc in lang_map if loc != locale]
+    if other_locales:
+        cfg["exclude_docs"] = "\n".join(f"{loc}/**" for loc in other_locales) + "\n"
+
+    plugins = _filter_plugins(cfg.get("plugins", []))
+    plugins.append({"redirects": {"redirect_maps": {"index.md": f"{locale}/index.md"}}})
+    cfg["plugins"] = plugins
+    _ensure_snippets_base_path(cfg)
+
+    extra = copy.deepcopy(cfg.get("extra") or {})
+    extra.pop("version", None)
+    cfg["extra"] = extra
+
+    cfg_file = source_dir / f".zensical_serve_{locale}.yml"
+    cfg_file.write_text(_dump_mkdocs_yaml(cfg), encoding="utf-8")
+
+    env = os.environ.copy()
+    if _needs_poll_watcher():
+        env["ZENSICAL_POLL_WATCHER"] = "1"
+
+    print(
+        f"[build_zensical_docs] Serving locale '{locale}' with Zensical at http://{dev_addr}/"
+    )
+    proc = subprocess.Popen(
+        [*zensical_cmd, "serve", "-f", str(cfg_file), "-a", dev_addr],
+        cwd=source_dir,
+        env=env,
+    )
+
+    def _stop(_signum: int, _frame: Any) -> None:
+        if proc.poll() is None:
+            proc.terminate()
+
+    prev_term = signal.signal(signal.SIGTERM, _stop)
+    try:
+        proc.wait()
+    except KeyboardInterrupt:
+        if proc.poll() is None:
+            proc.terminate()
+            proc.wait(timeout=5)
+    finally:
+        signal.signal(signal.SIGTERM, prev_term)
+        if cfg_file.exists():
+            cfg_file.unlink()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--serve",
+        action="store_true",
+        help="Run a live-reloading `zensical serve` preview for --locale instead of building.",
+    )
+    parser.add_argument(
+        "--locale",
+        default="zh",
+        help="Locale to serve when --serve is enabled (default: zh).",
+    )
+    parser.add_argument(
+        "--dev-addr",
+        default="127.0.0.1:8000",
+        help="Host:port for --serve (default: 127.0.0.1:8000).",
+    )
     parser.add_argument(
         "--source-dir",
         type=Path,
@@ -653,6 +758,14 @@ def main() -> None:
     zensical_cmd = (
         [args.zensical_bin] if args.zensical_bin else [sys.executable, "-m", "zensical"]
     )
+    if args.serve:
+        serve_locale(
+            source_dir=source_dir,
+            locale=args.locale,
+            dev_addr=args.dev_addr,
+            zensical_cmd=zensical_cmd,
+        )
+        return
     build_bilingual(
         source_dir=source_dir,
         site_url=args.site_url,
