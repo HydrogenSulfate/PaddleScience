@@ -20,9 +20,9 @@ html:has(meta[name="generator"][content^="zensical"]) .md-header {
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   html:has(meta[name="generator"][content^="zensical"]) .md-header {
-    background-color: rgba(96, 103, 231, 0.84);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    backdrop-filter: saturate(180%) blur(12px);
+    background-color: rgba(96, 103, 231, 0.68);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
   }
 }
 
