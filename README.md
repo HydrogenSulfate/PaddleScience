@@ -5,13 +5,11 @@
 > *Developed with [PaddlePaddle](https://www.paddlepaddle.org.cn/)*
 
 [![Version](https://img.shields.io/pypi/v/paddlesci)](https://pypi.org/project/paddlesci/)
-[![Conda](https://anaconda.org/paddlescience/paddlescience/badges/version.svg)](https://anaconda.org/PaddleScience/paddlescience)
 [![Python Version](https://img.shields.io/pypi/pyversions/paddlesci)](https://pypi.org/project/paddlesci/)
 [![Doc](https://img.shields.io/readthedocs/paddlescience-docs/latest)](https://paddlescience-docs.readthedocs.io/zh-cn/latest/)
 [![Code Style](https://img.shields.io/badge/code_style-black-black)](https://github.com/psf/black)
 [![Hydra](https://img.shields.io/badge/config-hydra-89b8cd)](https://hydra.cc/)
 [![License](https://img.shields.io/github/license/PaddlePaddle/PaddleScience)](https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE)
-[![Update](https://anaconda.org/paddlescience/paddlescience/badges/latest_release_date.svg)](https://anaconda.org/PaddleScience/paddlescience)
 <!-- --8<-- [end:status] -->
 
 [📘 使用文档](https://paddlescience-docs.readthedocs.io/zh-cn/latest/) |
@@ -203,7 +201,16 @@ python -c "import paddle; paddle.utils.run_check()"
 
 1. 基础功能安装
 
-    **从以下四种安装方式中，任选一种均可安装。**
+    推荐先通过系统 Python 的 pip 安装 `uv`，再创建并激活项目虚拟环境。下面各安装命令均在该环境中执行：
+
+    ``` shell
+    python3 -m pip install --user uv # Windows 使用 py -m pip install --user uv
+    uv venv --python 3.10 .venv
+    source .venv/bin/activate # Windows 使用 .venv\Scripts\Activate.ps1
+    uv pip install setuptools # PaddlePaddle 在 import 时依赖 setuptools，而 uv 创建的虚拟环境默认不包含它
+    ```
+
+    **从以下三种安装方式中，任选一种均可安装。**
 
     - <details open>
       <summary>git 源码安装<strong>[推荐]</strong></summary>
@@ -218,37 +225,23 @@ python -c "import paddle; paddle.utils.run_check()"
       cd PaddleScience
 
       # install paddlesci with editable mode
-      python -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
+      uv pip install -e . --default-index https://pypi.tuna.tsinghua.edu.cn/simple
       ```
         <!-- --8<-- [end:git_install] -->
       </details>
 
     - <details>
-      <summary>pip 安装</summary>
+      <summary>PyPI 安装</summary>
 
-        执行以下命令以 pip 的方式安装 release / nightly build 版本的 PaddleScience。
+        执行以下命令安装 release / nightly build 版本的 PaddleScience。
         <!-- --8<-- [start:pip_install] -->
         ``` shell
         # release
-        python -m pip install -U paddlesci -i https://pypi.tuna.tsinghua.edu.cn/simple
+        uv pip install -U paddlesci --default-index https://pypi.tuna.tsinghua.edu.cn/simple
         # nightly build
-        # python -m pip install https://paddle-qa.bj.bcebos.com/PaddleScience/whl/latest/dist/paddlesci-0.0.0-py3-none-any.whl -i https://pypi.tuna.tsinghua.edu.cn/simple
+        # uv pip install https://paddle-qa.bj.bcebos.com/PaddleScience/whl/latest/dist/paddlesci-0.0.0-py3-none-any.whl --default-index https://pypi.tuna.tsinghua.edu.cn/simple
         ```
         <!-- --8<-- [end:pip_install] -->
-      </details>
-
-    - <details>
-      <summary>conda 安装</summary>
-
-        执行以下命令以 conda 的方式安装 release / nightly build 版本的 PaddleScience。
-        <!-- --8<-- [start:conda_install] -->
-        ``` shell
-        # nightly build
-        conda install paddlescience::paddlesci -c https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/Paddle -c conda-forge
-        # release
-        # conda install paddlescience::paddlescience=1.3.0 -c https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/Paddle -c conda-forge
-        ```
-        <!-- --8<-- [end:conda_install] -->
       </details>
 
     - <details>
@@ -260,7 +253,7 @@ python -c "import paddle; paddle.utils.run_check()"
         cd PaddleScience
         export PYTHONPATH=$PYTHONPATH:$PWD # for linux
         set PYTHONPATH=%cd% # for windows
-        python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple # manually install requirements
+        uv pip install -r requirements.txt --default-index https://pypi.tuna.tsinghua.edu.cn/simple # manually install requirements
         ```
 
         注：上述方式的优点是步骤简单无需安装，缺点是当环境变量生效的终端被关闭后，需要重新执行上述命令设置 `PYTHONPATH` 才能再次使用 PaddleScience，较为繁琐。

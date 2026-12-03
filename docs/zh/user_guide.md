@@ -358,7 +358,7 @@ pip install "paddle2onnx>=2.0.0"
     ppsci MESSAGE: Finish loading pretrained model from: /root/.paddlesci/weights/aneurysm_pretrained.pdparams
     ppsci INFO: Using paddlepaddle 3.0.0 on device Place(gpu:0)
     ppsci MESSAGE: Set to_static=False for computational optimization.
-    /workspace/hesensen/anaconda3/envs/conda_py310/lib/python3.10/site-packages/paddle/jit/api.py:662: UserWarning: Found 'dict' in given outputs, the values will be returned in a sequence sorted in lexicographical order by their keys.
+    .venv/lib/python3.10/site-packages/paddle/jit/api.py:662: UserWarning: Found 'dict' in given outputs, the values will be returned in a sequence sorted in lexicographical order by their keys.
     warnings.warn(
     ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
     [Paddle2ONNX] Start to parse PaddlePaddle model...
@@ -1222,7 +1222,7 @@ def show_learnable_params(slv):
 solver.register_callback_on_iter_begin(show_learnable_params)
 ```
 
-### 2.8 编译加速
+### 2.8 编译加速⭐
 
 !!! warning "实验性功能"
 
@@ -1273,14 +1273,15 @@ python example.py to_static=True full_graph=False
 # 3. 若 SOT/PIR 路径仍不兼容，再回退到动态图
 python example.py to_static=False
 ```
+!!! warning
 
-已知限制包括：
+    已知限制包括：
 
-- `mtl.GradNorm` 与 `to_static=True/PIR` 不兼容，应改用 `mtl.Sum()` 或关闭静态图；
-- 数据相关控制流、动态 Python 对象和部分第三方算子可能无法进入 PIR；
-- `full_graph=True` 禁用了 SOT 的自动图打断，遇到不支持的 API 时会直接失败；
-- 当前 Paddle/CINN 的个别算子组合仍可能存在编译器缺陷，需要回退到 `full_graph=False` 并向 Paddle 反馈；
-- 自定义多阶段训练脚本可能自行修改 `to_static` 或 optimizer 配置，应以对应案例文档和代码为准。
+    - `mtl.GradNorm` 与 `to_static=True/PIR` 不兼容，应改用 `mtl.Sum()` 或关闭静态图；
+    - 数据相关控制流、动态 Python 对象和部分第三方算子可能无法进入 PIR；
+    - `full_graph=True` 禁用了 SOT 的自动图打断，遇到不支持的 API 时会直接失败；
+    - 当前 Paddle/CINN 的个别算子组合仍可能存在编译器缺陷，需要回退到 `full_graph=False` 并向 Paddle 反馈；
+    - 自定义多阶段训练脚本可能自行修改 `to_static` 或 optimizer 配置，应以对应案例文档和代码为准。
 
 ## 3. 使用 Nsight 进行性能分析
 
