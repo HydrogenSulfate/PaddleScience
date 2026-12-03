@@ -7,25 +7,25 @@
 
 === "模型训练命令"
 
-```sh
-# CIFAR10实验
-python wgangp_cifar10.py
-# MNIST实验
-python wgangp_mnist.py
-# 玩具数据集实验
-python wgangp_toy.py
-```
+    ```sh
+    # CIFAR10实验
+    python wgangp_cifar10.py
+    # MNIST实验
+    python wgangp_mnist.py
+    # 玩具数据集实验
+    python wgangp_toy.py
+    ```
 
 === "模型评估命令"
 
-```sh
-# CIFAR10实验
-python wgangp_cifar10.py mode=eval EVAL.pretrained_gen_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_generator_cifar10.pdparams #EVAL.pretrained_dis_model_path为从https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_discriminator_cifar10.pdparams下载后模型地址
-# MNIST实验
-python wgangp_mnist.py mode=eval EVAL.pretrained_gen_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_generator_mnist.pdparams #EVAL.pretrained_dis_model_path为从https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_discriminator_mnist.pdparams下载后模型地址
-# 玩具数据集实验
-python wgangp_toy.py mode=eval EVAL.pretrained_gen_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_generator_toy_8gaussians.pdparams #EVAL.pretrained_dis_model_path为从https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_discriminator_toy_8gaussians.pdparams下载后模型地址
-```
+    ```sh
+    # CIFAR10实验
+    python wgangp_cifar10.py mode=eval EVAL.pretrained_gen_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_generator_cifar10.pdparams #EVAL.pretrained_dis_model_path为从https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_discriminator_cifar10.pdparams下载后模型地址
+    # MNIST实验
+    python wgangp_mnist.py mode=eval EVAL.pretrained_gen_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_generator_mnist.pdparams #EVAL.pretrained_dis_model_path为从https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_discriminator_mnist.pdparams下载后模型地址
+    # 玩具数据集实验
+    python wgangp_toy.py mode=eval EVAL.pretrained_gen_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_generator_toy_8gaussians.pdparams #EVAL.pretrained_dis_model_path为从https://paddle-org.bj.bcebos.com/paddlescience/models/wgangp/model_discriminator_toy_8gaussians.pdparams下载后模型地址
+    ```
 
 | 预训练模型                                                                                      | 指标      |
 |:-------------------------------------------------------------------------------------------|:--------|
@@ -48,9 +48,9 @@ WGAN-GP提出一种替代权重剪裁的方法：对评论者输入梯度的范�
 WGAN-GP是一个条件对抗网络，包含了一个noise-to-image的生成器和一个CNN的判别器。下面显示了模型的整体结构。
 
 ```
-    noise===>generator===>fake_image==
-                                      ==>discriminator===>Wasserstein Loss+Gradient Penalty
-                               image==
+noise===>generator===>fake_image==
+                                  ==>discriminator===>Wasserstein Loss+Gradient Penalty
+                           image==
 ```
 
 - `Generator`是一种卷积神经网络。
