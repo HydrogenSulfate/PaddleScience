@@ -1,11 +1,11 @@
 # PaddleScience
 
 --8<--
-./README.md:status
+./README_en.md:status
 --8<--
 
 --8<--
-./README.md:announcement
+./README_en.md:announcement
 --8<--
 
 <style>
@@ -57,13 +57,13 @@
 ## 👀Description
 
 --8<--
-./README.md:description
+./README_en.md:description
 --8<--
 
 ## ✨Feature
 
 --8<--
-./README.md:feature
+./README_en.md:feature
 --8<--
 
 --8<--
@@ -188,13 +188,13 @@
 === "Method 1: Source Code Installation [Recommended]"
 
     --8<--
-    ./README.md:git_install
+    ./README_en.md:git_install
     --8<--
 
 === "Method 2: PyPI Installation (uv)"
 
     --8<--
-    ./README.md:pip_install
+    ./README_en.md:pip_install
     --8<--
 
 **Complete Installation Guide**: [Installation and Setup](./install_setup.md)
@@ -202,37 +202,37 @@
 ## 🕘Recent Updates
 
 --8<--
-./README.md:update
+./README_en.md:update
 --8<--
 
 ## 🎈Ecosystem Tools
 
 --8<--
-./README.md:adaptation
+./README_en.md:adaptation
 --8<--
 
 ## 💬Support
 
 --8<--
-./README.md:support
+./README_en.md:support
 --8<--
 
 ## 👫Contribution
 
 --8<--
-./README.md:contribution
+./README_en.md:contribution
 --8<--
 
 ## 🎯Collaboration
 
 --8<--
-./README.md:collaboration
+./README_en.md:collaboration
 --8<--
 
 ## ❤️Thanks
 
 --8<--
-./README.md:thanks
+./README_en.md:thanks
 --8<--
 
 - Part of PaddleScience's code is contributed by the following outstanding developers (sorted by [Contributors](https://github.com/PaddlePaddle/PaddleScience/graphs/contributors)):
@@ -246,5 +246,5 @@
 ## 📜License
 
 --8<--
-./README.md:license
+./README_en.md:license
 --8<--

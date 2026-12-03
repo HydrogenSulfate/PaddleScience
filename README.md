@@ -12,6 +12,7 @@
 [![License](https://img.shields.io/github/license/PaddlePaddle/PaddleScience)](https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE)
 <!-- --8<-- [end:status] -->
 
+[🌐 English](./README_en.md) |
 [📘 使用文档](https://paddlescience-docs.readthedocs.io/zh-cn/latest/) |
 [🛠️ 安装使用](https://paddlescience-docs.readthedocs.io/zh-cn/latest//install_setup/) |
 [📘 快速开始](https://paddlescience-docs.readthedocs.io/zh-cn/latest//quickstart/) |

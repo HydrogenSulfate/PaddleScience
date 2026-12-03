@@ -83,7 +83,7 @@ Use `uv pip install` to install subsequent Python packages into the active `.ven
 ### 1.3 Install PaddlePaddle
 
 --8<--
-./README.md:paddle_install
+./README_en.md:paddle_install
 --8<--
 
 ### 1.4 Install PaddleScience
@@ -97,7 +97,7 @@ Choose **one** of the following three installation methods.
     Execute the following command to clone the PaddleScience source code from github and install PaddleScience in editable mode.
 
     --8<--
-    ./README.md:git_install
+    ./README_en.md:git_install
     --8<--
 
 === "PyPI Installation (uv)"
@@ -105,7 +105,7 @@ Choose **one** of the following three installation methods.
     Execute the following command to install the latest version of PaddleScience from PyPI using `uv`.
 
     --8<--
-    ./README.md:pip_install
+    ./README_en.md:pip_install
     --8<--
 
 === "Set PYTHONPATH"
