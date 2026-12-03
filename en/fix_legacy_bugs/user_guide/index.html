@@ -5254,7 +5254,7 @@
   <a href="#28-graph-compilation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.8 Graph Compilation
+        2.8 Graph Compilation⭐
       </span>
     </span>
   </a>
@@ -5863,7 +5863,7 @@
   <a href="#28-graph-compilation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.8 Graph Compilation
+        2.8 Graph Compilation⭐
       </span>
     </span>
   </a>
@@ -7159,7 +7159,7 @@ TODO -->
 </span></span><span id="__span-72-13"><a id="__codelineno-72-13" name="__codelineno-72-13" href="#__codelineno-72-13"></a><span class="hll">        <span class="n">ppsci</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k1</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k2</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></span><span id="__span-72-14"><a id="__codelineno-72-14" name="__codelineno-72-14" href="#__codelineno-72-14"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">register_callback_on_iter_begin</span><span class="p">(</span><span class="n">show_learnable_params</span><span class="p">)</span>
 </span></span></code></pre></div>
-<h3 id="28-graph-compilation">2.8 Graph Compilation<a class="headerlink" href="#28-graph-compilation" title="Permanent link">&para;</a></h3>
+<h3 id="28-graph-compilation">2.8 Graph Compilation⭐<a class="headerlink" href="#28-graph-compilation" title="Permanent link">&para;</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Experimental feature</p>
 <p><code>to_static + full_graph</code> is currently experimental. Most Hydra examples that pass <code>cfg</code> to <code>Solver</code> can enable it from the command line, but compilability depends on the model, operators, dynamic behavior, and Paddle version. Compare the compiled result with eager execution before relying on it, and keep an easy fallback to <code>full_graph=False</code> or <code>to_static=False</code>.</p>
