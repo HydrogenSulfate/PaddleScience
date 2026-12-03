@@ -371,7 +371,13 @@ class FusedDerivativeNode(nn.Layer):
 
     def forward(self, data_dict: DATA_DICT):
         # use cache
-        if all([key in data_dict for key in self.key]):
+        # NOTE: use a plain loop instead of a comprehension here, the latter fails
+        # with "argument of type 'cell' is not iterable" under to_static on
+        # Python 3.11.
+        for key in self.key:
+            if key not in data_dict:
+                break
+        else:
             return data_dict
 
         return self._apply_func(data_dict)
