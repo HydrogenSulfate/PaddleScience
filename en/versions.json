@@ -1,0 +1,14 @@
+[
+  {
+    "version": "fix_legacy_bugs",
+    "title": "fix_legacy_bugs",
+    "aliases": [
+      "latest"
+    ]
+  },
+  {
+    "version": "develop",
+    "title": "develop",
+    "aliases": []
+  }
+]
