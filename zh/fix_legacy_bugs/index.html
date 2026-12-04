@@ -5575,8 +5575,8 @@
 </blockquote>
 <h2 id="_2">✨特性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
+<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#28">编译加速</a></strong>（实验性功能）：通过 <code>to_static=True full_graph=True</code> 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。</li>
 <li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#112">实验源码跟踪</a>，<a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#114">一键启动并行实验</a></strong>，提高科研效率。</li>
-<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#28">编译加速</a></strong>（实验性功能）：通过 <code>to_static=True full_graph=True</code> 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。以 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">SPINN</a> 案例为例，单步训练提速约 7～9 倍，50 个 epoch 的完整训练总耗时（含编译）从约 2 小时 16 分钟缩短至约 19 分钟（提速 7.2 倍）。</li>
 <li>支持简单几何和复杂 STL 几何的采样与布尔运算。</li>
 <li>支持包括 Dirichlet、Neumann、Robin 以及自定义边界条件。</li>
 <li>支持物理机理驱动、数据驱动、数理融合三种问题求解方式。涵盖流体、结构、气象等领域 20+ 案例。</li>
