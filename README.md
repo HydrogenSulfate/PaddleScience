@@ -35,8 +35,8 @@ PaddleScience 是一个基于深度学习框架 PaddlePaddle 开发的科学计�
 ## ✨特性
 
 <!-- --8<-- [start:feature] -->
+- 支持 **[编译加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#28)**（实验性功能）：通过 `to_static=True full_graph=True` 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。
 - 支持 **[实验源码跟踪](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#112)，[一键启动并行实验](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#114)**，提高科研效率。
-- 支持 **[编译加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#28)**（实验性功能）：通过 `to_static=True full_graph=True` 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。以 [SPINN](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/spinn/) 案例为例，单步训练提速约 7～9 倍，50 个 epoch 的完整训练总耗时（含编译）从约 2 小时 16 分钟缩短至约 19 分钟（提速 7.2 倍）。
 - 支持简单几何和复杂 STL 几何的采样与布尔运算。
 - 支持包括 Dirichlet、Neumann、Robin 以及自定义边界条件。
 - 支持物理机理驱动、数据驱动、数理融合三种问题求解方式。涵盖流体、结构、气象等领域 20+ 案例。
