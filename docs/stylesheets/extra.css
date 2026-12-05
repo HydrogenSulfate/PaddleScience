@@ -16,14 +16,54 @@ html:has(meta[name="generator"][content^="zensical"]) [data-md-color-scheme="def
 html:has(meta[name="generator"][content^="zensical"]) .md-header {
   background-color: var(--md-primary-fg-color);
   color: var(--md-primary-bg-color);
+  /* drop Zensical's default backdrop blur, the header is opaque now */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  html:has(meta[name="generator"][content^="zensical"]) .md-header {
-    background-color: rgba(96, 103, 231, 0.68);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
-    backdrop-filter: saturate(180%) blur(14px);
-  }
+/* Compact header: title row 2.4rem -> 2rem, tabs row 2.4rem -> 1.8rem */
+html:has(meta[name="generator"][content^="zensical"]) .md-header__title {
+  height: 2rem;
+  line-height: 2rem;
+}
+
+/* the repository link icon is 2.4rem tall by default and keeps the row taller */
+html:has(meta[name="generator"][content^="zensical"]) .md-header__source,
+html:has(meta[name="generator"][content^="zensical"]) .md-source__icon {
+  height: 2rem;
+}
+
+html:has(meta[name="generator"][content^="zensical"]) .md-source__icon svg {
+  margin-top: 0.4rem;
+}
+
+html:has(meta[name="generator"][content^="zensical"]) .md-header__button {
+  margin: 0;
+}
+
+html:has(meta[name="generator"][content^="zensical"]) .md-header__option .md-header__button {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+html:has(meta[name="generator"][content^="zensical"]) .md-tabs__item {
+  height: 1.8rem;
+}
+
+/* tabs links use display: flex, whose auto height ignores the item height */
+html:has(meta[name="generator"][content^="zensical"]) .md-tabs__item > .md-tabs__link {
+  height: 100%;
+  margin-top: 0;
+  align-items: center;
+}
+
+/* keep sidebar and anchor-scroll offsets in sync with the reduced header height */
+html:has(meta[name="generator"][content^="zensical"]) .md-header--lifted ~ .md-container .md-sidebar {
+  top: 3.8rem;
+}
+
+html:has(meta[name="generator"][content^="zensical"]) .md-header--lifted ~ .md-container .md-typeset :target {
+  --md-scroll-margin: 4.8rem;
 }
 
 html:has(meta[name="generator"][content^="zensical"]) .md-header--shadow {
@@ -94,4 +134,86 @@ html:has(meta[name="generator"][content^="zensical"]) .md-nav__title[for="__draw
 .avatar:hover {
     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
     transform: translateY(-6px);
+}
+
+/* ------------------------------------------------------------------
+   Case tables on the home page (wrapped in .ps-case-tables in
+   docs/{zh,en}/index.md). Colours come from theme variables so the
+   light and dark schemes both stay readable.
+
+   Zensical wraps every table in `.md-typeset__scrollwrap` (which also
+   handles horizontal scrolling on narrow screens). It carries negative
+   side margins to bleed code blocks to the edges; cancel them here so the
+   table lines up with the surrounding text.
+
+   Column sizing: `table-layout: auto` sizes each column to its content
+   and gives the remaining space to the case-name column, so no column
+   has to wrap on wide screens. The theme's `min-width: 5rem` on `th`
+   is the reason the short columns used to be squeezed.
+   ------------------------------------------------------------------ */
+.md-typeset .ps-case-tables .md-typeset__scrollwrap {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.md-typeset .ps-case-tables table:not([class]) {
+  display: table;
+  table-layout: auto;
+  font-size: 0.7rem;
+  border: 1px solid var(--md-typeset-table-color);
+  border-radius: 0.3rem;
+}
+
+.md-typeset .ps-case-tables table:not([class]) th {
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  vertical-align: middle;
+}
+
+.md-typeset .ps-case-tables table:not([class]) td {
+  padding: 0.45rem 0.65rem;
+  vertical-align: top;
+}
+
+/* only the case-name column may wrap; the short columns stay on one line */
+.md-typeset .ps-case-tables table:not([class]) th:not(:nth-child(2)),
+.md-typeset .ps-case-tables table:not([class]) td:not(:nth-child(2)) {
+  white-space: nowrap;
+}
+
+.md-typeset .ps-case-tables table:not([class]) td:nth-child(2) {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+
+/* The English case tables have longer labels. Switch to a compact fixed
+   layout there so every column fits the article width without scrolling. */
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) {
+  table-layout: fixed;
+  font-size: 0.66rem;
+}
+
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th,
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) td {
+  white-space: normal;
+  padding-left: 0.45rem;
+  padding-right: 0.45rem;
+}
+
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(1) { width: 16%; }
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(2) { width: 25%; }
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(3) { width: 13%; }
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(4) { width: 13%; }
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(5) { width: 13%; }
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(6) { width: 8%; }
+html[lang="en"] .md-typeset .ps-case-tables table:not([class]) th:nth-child(7) { width: 12%; }
+
+.md-typeset .ps-case-tables table:not([class]) thead th {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-weight: 600;
+}
+
+.md-typeset .ps-case-tables table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--md-default-fg-color--lightest);
 }
