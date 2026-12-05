@@ -35,8 +35,8 @@ PaddleScience is a scientific computing toolkit built on the deep learning frame
 ## ✨Feature
 
 <!-- --8<-- [start:feature] -->
+- Supports **[graph compilation acceleration](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#28-graph-compilation)** (experimental): enable Paddle static graph and CINN compilation with a single setting (`to_static=True full_graph=True`) to speed up training.
 - Supports **[experiment source tracking](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#112-save-experiment-code-snapshot)** and **[one-click parallel experiment launching](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#114-automate-experiments)** to boost research productivity.
-- Supports **[graph compilation acceleration](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#28-graph-compilation)** (experimental): enable Paddle static graph and CINN compilation with a single setting (`to_static=True full_graph=True`). On the [SPINN](https://paddlescience-docs.readthedocs.io/en/latest/examples/spinn/) case, per-iteration training is about 7-9x faster, cutting total 50-epoch training time (including compilation) from ~2 h 16 min to ~19 min (**7.2x** faster end-to-end).
 - Supports sampling and Boolean operations on both primitive geometries and complex STL meshes.
 - Supports Dirichlet, Neumann, Robin, and custom boundary conditions.
 - Supports physics-driven, data-driven, and hybrid solving paradigms across 20+ cases in fluid dynamics, structural mechanics, meteorology, materials, and chemistry.
@@ -56,23 +56,11 @@ See the full interactive case catalog in the [PaddleScience Documentation](https
 <summary><b>Click to expand</b></summary>
 
 <!-- --8<-- [start:update] -->
-- **Graph Compilation Acceleration (Experimental)**: `Solver` now supports `to_static=True full_graph=True` for static graph and CINN full-graph compilation, delivering a **7.2x** end-to-end speedup on [SPINN](https://paddlescience-docs.readthedocs.io/en/latest/examples/spinn/) (see [Graph Compilation](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#28-graph-compilation)); added a CINN compiler accuracy & performance benchmark suite covering 57+ examples.
-- **Environment & Engineering Modernization**: Full support for **Python 3.10-3.12** (including the one-click `install_mesh.sh` PyMesh installer), modern `pyproject.toml` packaging, and `uv` environment management (see [Installation & Setup](https://paddlescience-docs.readthedocs.io/en/latest/install_setup/)); refactored deployment inference into the unified [`GeneralPredictor`](https://paddlescience-docs.readthedocs.io/en/latest/api/deploy/python_infer/); simplified `Solver` initialization across examples with the recommended `yaml + cfg` pattern (see [Build Solver](https://paddlescience-docs.readthedocs.io/en/latest/development/#211-build-solver)).
+- **Graph Compilation Acceleration (Experimental)**: `Solver` supports `to_static=True full_graph=True` for static graph and CINN full-graph compilation, delivering a **7.2x** end-to-end speedup on [SPINN](https://paddlescience-docs.readthedocs.io/en/latest/examples/spinn/) (see [Graph Compilation](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#28-graph-compilation)).
+- **Environment & Engineering Modernization**: Full support for **Python 3.10-3.12** (including the one-click `install_mesh.sh` PyMesh installer), modern `pyproject.toml` packaging, and `uv` environment management (see [Installation & Setup](https://paddlescience-docs.readthedocs.io/en/latest/install_setup/)).
 - **New Frontier Scientific Computing Examples**: Added native PaddlePaddle [Aurora](https://paddlescience-docs.readthedocs.io/en/latest/examples/aurora/) foundation atmospheric model (ERA5 & Solver workflows), [ClimaX](https://paddlescience-docs.readthedocs.io/en/latest/examples/climax/), [KMCast](https://paddlescience-docs.readthedocs.io/en/latest/examples/kmcast/), [Transolver](https://paddlescience-docs.readthedocs.io/en/latest/examples/transolver/) (car aerodynamics), [MeteoFormer](https://paddlescience-docs.readthedocs.io/en/latest/examples/meteoformer/), [ClimateFormer](https://paddlescience-docs.readthedocs.io/en/latest/examples/climateformer/), [Preformer](https://paddlescience-docs.readthedocs.io/en/latest/examples/preformer/), [UTAE](https://paddlescience-docs.readthedocs.io/en/latest/examples/UTAE/), [xrdmatch](https://paddlescience-docs.readthedocs.io/en/latest/examples/xrdmatch/), [CNN_UTS](https://paddlescience-docs.readthedocs.io/en/latest/examples/CNN_UTS/), [TADF](https://paddlescience-docs.readthedocs.io/en/latest/examples/tadf/), and more.
 - **Documentation Upgrade**: Added full English documentation support and [DeepWiki](https://deepwiki.com/PaddlePaddle/PaddleScience) integration.
 - [MetaX](https://www.metax-tech.com/) and [Tecorigin](http://www.tecorigin.com/cn/index.html) completed phase-1 adaptation with PaddleScience; see [Multi-Hardware Support](https://paddlescience-docs.readthedocs.io/en/latest/multi_device/).
-- The PaddleScience-based ADR solver paper [Physics-informed neural networks for advection–diffusion–Langmuir adsorption processes](https://doi.org/10.1063/5.0221924) was accepted by *Physics of Fluids* 2024.
-- Added Paddle/PyTorch code links for [IJCAI 2024: Rapid Drag Prediction for Arbitrary 3D Vehicle Geometries](https://competition.atomgit.com/competitionInfo?id=7f3f276465e9e845fd3a811d2d6925b5) (Tracks A, B, and C).
-- Added SPINN (Helmholtz3D): [helmholtz3d](https://paddlescience-docs.readthedocs.io/en/latest/examples/spinn/).
-- Added CVit (Advection & Navier-Stokes): [CVit (Navier-Stokes)](https://paddlescience-docs.readthedocs.io/en/latest/examples/ns_cvit/), [CVit (Advection)](https://paddlescience-docs.readthedocs.io/en/latest/examples/adv_cvit/).
-- Added PirateNet (Allen-Cahn & Navier-Stokes): [Allen-Cahn](https://paddlescience-docs.readthedocs.io/en/latest/examples/allen_cahn/), [LDC2D (Re3200)](https://paddlescience-docs.readthedocs.io/en/latest/examples/ldc2d_steady/).
-- The PaddleScience-based thermal simulation paper [A fast general thermal simulation model based on MultiBranch Physics-Informed deep operator neural network](https://doi.org/10.1063/5.0194245) was accepted by *Physics of Fluids* 2024.
-- Added the multi-task optimization algorithm [Relobralo](https://paddlescience-docs.readthedocs.io/en/latest/api/loss/mtl/#ppsci.loss.mtl.Relobralo).
-- Added examples for bubble dynamics ([Bubble](https://paddlescience-docs.readthedocs.io/en/latest/examples/bubble/)), airfoil optimization ([DeepCFD](https://paddlescience-docs.readthedocs.io/en/latest/examples/deepcfd/)), heat conduction ([HeatPINN](https://paddlescience-docs.readthedocs.io/en/latest/examples/heat_pinn/)), precipitation nowcasting ([NowcastNet (inference)](https://paddlescience-docs.readthedocs.io/en/latest/examples/nowcastnet/)), topology optimization ([TopOpt](https://paddlescience-docs.readthedocs.io/en/latest/examples/topopt/)), and linear elasticity ([Biharmonic2D](https://paddlescience-docs.readthedocs.io/en/latest/examples/biharmonic2d/)).
-- Added examples for 2D blood vessel flow ([LabelFree-DNN-Surrogate](https://paddlescience-docs.readthedocs.io/en/latest/examples/labelfree_DNN_surrogate/#4)), air shock wave ([ShockWave](https://paddlescience-docs.readthedocs.io/en/latest/examples/shock_wave/)), denoising ([DUCNN](https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/DU_CNN)), wind power forecasting ([Deep Spatial Temporal](https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/Deep-Spatio-Temporal)), domain decomposition ([XPINNs](https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/XPINNs)), integral equations ([Volterra Equation](https://paddlescience-docs.readthedocs.io/en/latest/examples/volterra_ide/)), and fractional PDEs ([Fractional Poisson 2D](https://github.com/PaddlePaddle/PaddleScience/blob/develop/examples/fpde/fractional_poisson_2d.py)).
-- Added [SymPy](https://docs.sympy.org/dev/tutorials/intro-tutorial/intro.html)-based symbolic computation in `Equation`, supporting hybrid use with Python functions ([#507](https://github.com/PaddlePaddle/PaddleScience/pull/507), [#505](https://github.com/PaddlePaddle/PaddleScience/pull/505)).
-- Added SDF derivative computation in `Geometry`, `InteriorConstraint`, and `InitialConstraint` ([#539](https://github.com/PaddlePaddle/PaddleScience/pull/539)).
-- Added the Multi-Task Learning (`ppsci.loss.mtl`) module to improve multi-loss optimization (e.g., PINNs); see the [Multi-Task Learning Guide](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#25-multi-task-learning) ([#493](https://github.com/PaddlePaddle/PaddleScience/pull/493), [#492](https://github.com/PaddlePaddle/PaddleScience/pull/492)).
 <!-- --8<-- [end:update] -->
 </details>
 
@@ -102,7 +90,6 @@ If you see `PaddlePaddle is installed successfully! Let's start deep learning wi
     python3 -m pip install --user uv # On Windows: py -m pip install --user uv
     uv venv --python 3.10 .venv
     source .venv/bin/activate # On Windows: .venv\Scripts\Activate.ps1
-    uv pip install setuptools # PaddlePaddle imports setuptools, which uv venv omits by default
     ```
 
     **Choose any one of the following three installation methods.**
@@ -201,24 +188,6 @@ In addition to PaddleScience, PaddlePaddle supports a wide range of scientific c
 <!-- --8<-- [start:support] -->
 If you have questions or suggestions while using PaddleScience, please start a topic in [**Discussions**](https://github.com/PaddlePaddle/PaddleScience/discussions/new?category=general) or open an [**Issue**](https://github.com/PaddlePaddle/PaddleScience/issues/new/choose). Our maintainers will be glad to help.
 <!-- --8<-- [end:support] -->
-
-## 👫Contribution
-
-<!-- --8<-- [start:contribution] -->
-PaddleScience welcomes and relies on developers and users from the open-source community, and regularly hosts community contribution events.
-
-> When developing with PaddleScience, please refer to the [**PaddleScience Development & Contribution Guide**](https://paddlescience-docs.readthedocs.io/en/latest/development/) to improve development efficiency and code quality.
-
-- 🎁Happy Open Source
-
-    Aimed at encouraging developers to join the PaddlePaddle scientific computing community by fixing bugs or contributing features. Beginners with basic programming skills are welcome to participate via the [PaddleScience Community Contribution Form](https://github.com/PaddlePaddle/PaddleScience/issues/379).
-<!-- --8<-- [end:contribution] -->
-
-## 🎯Collaboration
-
-<!-- --8<-- [start:collaboration] -->
-As an open-source project, PaddleScience welcomes partners across academia and industry to co-build a leading AI for Science ecosystem on PaddlePaddle, fostering an active community that bridges research and industrial applications. Learn more about the [PaddlePaddle AI for Science Co-creation Program](https://aistudio.baidu.com/activitydetail/1502019365).
-<!-- --8<-- [end:collaboration] -->
 
 ## ❤️Thanks
 

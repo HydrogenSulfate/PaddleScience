@@ -176,7 +176,6 @@ nav:
     - 复现指南: reproduction.md
   - 学术成果: academic.md
   - 技术稿件: technical_doc.md
-  - 共创计划: cooperation.md
   - 实训社区: https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15
 
 # Configuration
@@ -270,7 +269,6 @@ plugins:
             复现指南: Reproducibility Guide
             学术成果: Publications
             技术稿件: Technical Reports
-            共创计划: Collaboration
             实训社区: Practice Community
   - glightbox
   - autorefs:

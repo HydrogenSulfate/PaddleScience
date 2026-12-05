@@ -202,7 +202,6 @@ python -c "import paddle; paddle.utils.run_check()"
     python3 -m pip install --user uv # Windows 使用 py -m pip install --user uv
     uv venv --python 3.10 .venv
     source .venv/bin/activate # Windows 使用 .venv\Scripts\Activate.ps1
-    uv pip install setuptools # PaddlePaddle 在 import 时依赖 setuptools，而 uv 创建的虚拟环境默认不包含它
     ```
 
     **从以下三种安装方式中，任选一种均可安装。**
@@ -301,26 +300,6 @@ python -c "import paddle; paddle.utils.run_check()"
 <!-- --8<-- [start:support] -->
 如在使用过程中遇到问题或想提出开发建议，欢迎在 [**Discussion**](https://github.com/PaddlePaddle/PaddleScience/discussions/new?category=general) 中提出，或者在 [**Issue**](https://github.com/PaddlePaddle/PaddleScience/issues/new/choose) 页面新建 issue，会有专业的研发人员进行解答。
 <!-- --8<-- [end:support] -->
-
-## 👫开源共建
-
-<!-- --8<-- [start:contribution] -->
-PaddleScience 项目欢迎并依赖开发人员和开源社区中的用户，会不定期推出开源活动。
-
-> 在开源活动中如需使用 PaddleScience 进行开发，可参考 [**PaddleScience 开发与贡献指南**](https://paddlescience-docs.readthedocs.io/zh-cn/latest//development/) 以提升开发效率和质量。
-
-- 🎁快乐开源
-
-    旨在鼓励更多的开发者参与到飞桨科学计算社区的开源建设中，帮助社区修复 bug 或贡献 feature，加入开源、共建飞桨。了解编程基本知识的入门用户即可参与，活动进行中：
-    [PaddleScience 快乐开源活动表单](https://github.com/PaddlePaddle/PaddleScience/issues/379)
-<!-- --8<-- [end:contribution] -->
-
-## 🎯共创计划
-
-<!-- --8<-- [start:collaboration] -->
-PaddleScience 作为一个开源项目，欢迎来各行各业的伙伴携手共建基于飞桨的 AI for Science 领域顶尖开源项目, 打造活跃的前瞻性的 AI for Science 开源社区，建立产学研闭环，推动科研创新与产业赋能。点击了解 [飞桨AI for Science共创计划](https://aistudio.baidu.com/activitydetail/1502019365)。
-<!-- --8<-- [end:collaboration] -->
-
 
 ## ❤️致谢
 

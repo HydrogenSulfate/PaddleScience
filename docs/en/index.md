@@ -217,18 +217,6 @@
 ./README_en.md:support
 --8<--
 
-## 👫Contribution
-
---8<--
-./README_en.md:contribution
---8<--
-
-## 🎯Collaboration
-
---8<--
-./README_en.md:collaboration
---8<--
-
 ## ❤️Thanks
 
 --8<--
