@@ -72,13 +72,9 @@
 
 ## 📝Case List
 
-<style>
-    table  th{
-        background: #C1E6FE;
-    }
-</style>
-
 === "Mathematics"
+
+    <div class="ps-case-tables" markdown="1">
 
     | Problem Type | Case Name | Optimization Method | Model Type | Training Method | Dataset | References |
     |-----|---------|-----|---------|----|---------|---------|
@@ -100,7 +96,11 @@
     | Symbolic Regression | [Transformer4SR](./examples/transformer4sr.md) | Data-driven | Transformer | Supervised Learning | - | [Paper](https://arxiv.org/abs/2312.04070)|
     | Operator Learning | [Latent Neural Operator LNO](./examples/latent_no.md) | Data-driven | Transformer | Supervised Learning | - | [Paper](https://arxiv.org/abs/2406.03923)|
 
+    </div>
+
 === "Engineering Science"
+
+    <div class="ps-case-tables" markdown="1">
 
     | Problem Type | Case Name | Optimization Method | Model Type | Training Method | Dataset | References |
     |-----|---------|-----|---------|----|---------|---------|
@@ -142,7 +142,11 @@
     | Thermal Simulation | [2D Thermal Simulation](./examples/heat_pinn.md) | Physics-driven | PINN | Unsupervised Learning | - | [Paper](https://arxiv.org/abs/1711.10561)|
     | Thermal Simulation | [2D Chip Thermal Simulation](./examples/chip_heat.md) | Physics-driven | PI-DeepONet | Unsupervised Learning | - | [Paper](https://doi.org/10.1063/5.0194245)|
 
+    </div>
+
 === "Materials Science"
+
+    <div class="ps-case-tables" markdown="1">
 
     | Problem Type | Case Name | Optimization Method | Model Type | Training Method | Dataset | References |
     |-----|---------|-----|---------|----|---------|---------|
@@ -150,7 +154,11 @@
     | Crystal Material Property Prediction | [CGCNN](./examples/cgcnn.md) | Data-driven | GNN | Supervised Learning | [MP](https://next-gen.materialsproject.org/) / [Perovskite](https://cmr.fysik.dtu.dk/cubic_perovskites/cubic_perovskites.html) / [C2DB](https://cmr.fysik.dtu.dk/c2db/c2db.html) / [test](https://paddle-org.bj.bcebos.com/paddlescience/datasets/cgcnn/cgcnn-test.zip) | [Paper](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.120.145301) |
     | 2D Material Generation and Database | [ML2DDB](./examples/ml2ddb.md) | Data-driven | GNN/Diffusion | Supervised Learning | Coming Soon | [Paper](https://arxiv.org/pdf/2507.00584) |
 
+    </div>
+
 === "Earth Sciences"
+
+    <div class="ps-case-tables" markdown="1">
 
     | Problem Type | Case Name | Optimization Method | Model Type | Training Method | Dataset | References |
     |-----|---------|-----|---------|----|---------|---------|
@@ -176,12 +184,18 @@
     | Generative Model | [Gradient Penalty Application in Image Generation](./examples/wgan_gp.md) | Data-driven | WGAN GP | Supervised Learning | [Data1](https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz)<br>[Data2](http://www.iro.umontreal.ca/~lisa/deep/data/mnist/mnist.pkl.gz) | [Paper](https://github.com/igul222/improved_wgan_training) |
     | Remote Sensing Image Segmentation | [UTAE Remote Sensing Time Series Semantic/Panoptic Segmentation](./examples/UTAE.md) | Data-driven | UTAE | Supervised Learning | [PASTIS](https://zenodo.org/records/5012942) | [Paper](https://arxiv.org/abs/2107.07933) |
 
+    </div>
+
 === "Chemical Sciences"
+
+    <div class="ps-case-tables" markdown="1">
 
     | Problem Type | Case Name | Optimization Method | Model Type | Training Method | Dataset | References |
     |-----|---------|-----|---------|----|---------|---------|
     | Chemical Molecule Generation | [Moflow](./examples/moflow.md) | Data-driven | moflow | Supervised Learning | qm9/ zinc250k | [MoFlow: An Invertible Flow Model for Generating Molecular Graphs](https://arxiv.org/abs/2006.10137v1) |
     | Chemical Reaction Prediction | [IFM](./examples/ifm.md) | Data-driven | IFM-MLP | Supervised Learning | tox21/sider/hiv/bace/bbbp | [Understanding the Limitations of Deep Models for Molecular property prediction: Insights and Solutions](https://openreview.net/pdf?id=NLFqlDeuzt) |
+
+    </div>
 
 ## 🚀Quick Installation
 

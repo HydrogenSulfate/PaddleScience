@@ -40,43 +40,25 @@
 
 推荐使用 [uv](https://docs.astral.sh/uv/) 管理 Python 和项目虚拟环境。uv 可以自动下载所需的 Python 版本，并在项目目录中创建轻量的 `.venv`，无需额外的环境管理器。
 
-1. 使用系统 Python 自带的 pip 安装 uv。
+使用系统 Python 自带的 pip 安装 uv，然后在 PaddleScience 项目根目录创建 Python 3.10 虚拟环境并激活。如果本机没有 Python 3.10，uv 会自动下载。
 
-    === "Linux / macOS"
+=== "Linux / macOS"
 
-        ``` sh
-        python3 -m pip install --user uv
-        ```
+    ``` sh
+    python3 -m pip install --user uv
+    cd PaddleScience
+    uv venv --python 3.10 .venv
+    source .venv/bin/activate
+    ```
 
-    === "Windows PowerShell"
+=== "Windows PowerShell"
 
-        ``` powershell
-        py -m pip install --user uv
-        ```
-
-2. 在 PaddleScience 项目根目录创建 Python 3.10 虚拟环境并激活。如果本机没有 Python 3.10，uv 会自动下载。
-
-    === "Linux / macOS"
-
-        ``` sh
-        cd PaddleScience
-        uv venv --python 3.10 .venv
-        source .venv/bin/activate
-        uv pip install setuptools
-        ```
-
-    === "Windows PowerShell"
-
-        ``` powershell
-        cd PaddleScience
-        uv venv --python 3.10 .venv
-        .venv\Scripts\Activate.ps1
-        uv pip install setuptools
-        ```
-
-    !!! note
-
-        PaddlePaddle 在 import 时依赖 `setuptools`，而 uv 创建的虚拟环境默认不包含它，因此需要在这里手动安装。
+    ``` powershell
+    py -m pip install --user uv
+    cd PaddleScience
+    uv venv --python 3.10 .venv
+    .venv\Scripts\Activate.ps1
+    ```
 
 后续安装 Python 包时，使用 `uv pip install` 将依赖安装到当前 `.venv` 中。
 

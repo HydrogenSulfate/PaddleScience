@@ -40,43 +40,25 @@
 
 We recommend [uv](https://docs.astral.sh/uv/) for managing Python and the project virtual environment. uv can download the required Python version and create a lightweight `.venv` in the project directory without an additional environment manager.
 
-1. Install uv with the system Python's pip.
+Install uv with the system Python's pip, then create and activate a Python 3.10 virtual environment from the PaddleScience project root. uv downloads Python 3.10 automatically when it is not installed.
 
-    === "Linux / macOS"
+=== "Linux / macOS"
 
-        ``` sh
-        python3 -m pip install --user uv
-        ```
+    ``` sh
+    python3 -m pip install --user uv
+    cd PaddleScience
+    uv venv --python 3.10 .venv
+    source .venv/bin/activate
+    ```
 
-    === "Windows PowerShell"
+=== "Windows PowerShell"
 
-        ``` powershell
-        py -m pip install --user uv
-        ```
-
-2. Create and activate a Python 3.10 virtual environment from the PaddleScience project root. uv downloads Python 3.10 automatically when it is not installed.
-
-    === "Linux / macOS"
-
-        ``` sh
-        cd PaddleScience
-        uv venv --python 3.10 .venv
-        source .venv/bin/activate
-        uv pip install setuptools
-        ```
-
-    === "Windows PowerShell"
-
-        ``` powershell
-        cd PaddleScience
-        uv venv --python 3.10 .venv
-        .venv\Scripts\Activate.ps1
-        uv pip install setuptools
-        ```
-
-    !!! note
-
-        PaddlePaddle imports `setuptools` at import time, but virtual environments created by uv do not include it, so install it manually here.
+    ``` powershell
+    py -m pip install --user uv
+    cd PaddleScience
+    uv venv --python 3.10 .venv
+    .venv\Scripts\Activate.ps1
+    ```
 
 Use `uv pip install` to install subsequent Python packages into the active `.venv`.
 
