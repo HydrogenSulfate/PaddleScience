@@ -217,18 +217,6 @@
 ./README.md:support
 --8<--
 
-## 👫开源共建
-
---8<--
-./README.md:contribution
---8<--
-
-## 🎯共创计划
-
---8<--
-./README.md:collaboration
---8<--
-
 ## ❤️致谢
 
 --8<--
