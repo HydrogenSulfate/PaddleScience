@@ -419,22 +419,6 @@
   
   
     <li class="md-tabs__item">
-      <a href="./cooperation/" class="md-tabs__link">
-        
-  
-  Collaboration
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
       <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-tabs__link">
         
   
@@ -687,28 +671,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         💬Support
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#contribution" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        👫Contribution
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#collaboration" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎯Collaboration
       </span>
     </span>
   </a>
@@ -5248,32 +5210,6 @@
   
   
     <li class="md-nav__item">
-      <a href="./cooperation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Collaboration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-nav__link">
         
   
@@ -5404,28 +5340,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         💬Support
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#contribution" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        👫Contribution
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#collaboration" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        🎯Collaboration
       </span>
     </span>
   </a>
@@ -5575,8 +5489,8 @@
 </blockquote>
 <h2 id="feature">✨Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">graph compilation acceleration</a></strong> (experimental): enable Paddle static graph and CINN compilation with a single setting (<code>to_static=True full_graph=True</code>) to speed up training.</li>
 <li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#112-save-experiment-code-snapshot">experiment source tracking</a></strong> and <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#114-automate-experiments">one-click parallel experiment launching</a></strong> to boost research productivity.</li>
-<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">graph compilation acceleration</a></strong> (experimental): enable Paddle static graph and CINN compilation with a single setting (<code>to_static=True full_graph=True</code>). On the <a href="/PaddleScience/en/fix_legacy_bugs/examples/spinn/">SPINN</a> case, per-iteration training is about 7-9x faster, cutting total 50-epoch training time (including compilation) from ~2 h 16 min to ~19 min (<strong>7.2x</strong> faster end-to-end).</li>
 <li>Supports sampling and Boolean operations on both primitive geometries and complex STL meshes.</li>
 <li>Supports Dirichlet, Neumann, Robin, and custom boundary conditions.</li>
 <li>Supports physics-driven, data-driven, and hybrid solving paradigms across 20+ cases in fluid dynamics, structural mechanics, meteorology, materials, and chemistry.</li>
@@ -5587,15 +5501,10 @@
 </ul>
 <p><a class="glightbox" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/overview/panorama.png" data-type="image"><img src="https://paddle-org.bj.bcebos.com/paddlescience/docs/overview/panorama.png" alt="panorama" width="100%" height="auto"></a></p>
 <h2 id="case-list">📝Case List<a class="headerlink" href="#case-list" title="Permanent link">&para;</a></h2>
-<style>
-    table  th{
-        background: #C1E6FE;
-    }
-</style>
-
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Mathematics</label><label for="__tabbed_1_2">Engineering Science</label><label for="__tabbed_1_3">Materials Science</label><label for="__tabbed_1_4">Earth Sciences</label><label for="__tabbed_1_5">Chemical Sciences</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
+<div class="ps-case-tables" markdown="1">
 <table>
 <thead>
 <tr>
@@ -5765,7 +5674,9 @@
 </tbody>
 </table>
 </div>
+</div>
 <div class="tabbed-block">
+<div class="ps-case-tables" markdown="1">
 <table>
 <thead>
 <tr>
@@ -6115,7 +6026,9 @@
 </tbody>
 </table>
 </div>
+</div>
 <div class="tabbed-block">
+<div class="ps-case-tables" markdown="1">
 <table>
 <thead>
 <tr>
@@ -6159,7 +6072,9 @@
 </tbody>
 </table>
 </div>
+</div>
 <div class="tabbed-block">
+<div class="ps-case-tables" markdown="1">
 <table>
 <thead>
 <tr>
@@ -6365,7 +6280,9 @@
 </tbody>
 </table>
 </div>
+</div>
 <div class="tabbed-block">
+<div class="ps-case-tables" markdown="1">
 <table>
 <thead>
 <tr>
@@ -6402,6 +6319,7 @@
 </div>
 </div>
 </div>
+</div>
 <h2 id="quick-installation">🚀Quick Installation<a class="headerlink" href="#quick-installation" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Method 1: Source Code Installation [Recommended]</label><label for="__tabbed_2_2">Method 2: PyPI Installation (uv)</label></div>
 <div class="tabbed-content">
@@ -6428,23 +6346,11 @@
 <p><strong>Complete Installation Guide</strong>: <a href="./install_setup/">Installation and Setup</a></p>
 <h2 id="recent-updates">🕘Recent Updates<a class="headerlink" href="#recent-updates" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Graph Compilation Acceleration (Experimental)</strong>: <code>Solver</code> now supports <code>to_static=True full_graph=True</code> for static graph and CINN full-graph compilation, delivering a <strong>7.2x</strong> end-to-end speedup on <a href="/PaddleScience/en/fix_legacy_bugs/examples/spinn/">SPINN</a> (see <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">Graph Compilation</a>); added a CINN compiler accuracy &amp; performance benchmark suite covering 57+ examples.</li>
-<li><strong>Environment &amp; Engineering Modernization</strong>: Full support for <strong>Python 3.10-3.12</strong> (including the one-click <code>install_mesh.sh</code> PyMesh installer), modern <code>pyproject.toml</code> packaging, and <code>uv</code> environment management (see <a href="/PaddleScience/en/fix_legacy_bugs/install_setup/">Installation &amp; Setup</a>); refactored deployment inference into the unified <a href="/PaddleScience/en/fix_legacy_bugs/api/deploy/python_infer/"><code>GeneralPredictor</code></a>; simplified <code>Solver</code> initialization across examples with the recommended <code>yaml + cfg</code> pattern (see <a href="/PaddleScience/en/fix_legacy_bugs/development/#211-build-solver">Build Solver</a>).</li>
+<li><strong>Graph Compilation Acceleration (Experimental)</strong>: <code>Solver</code> supports <code>to_static=True full_graph=True</code> for static graph and CINN full-graph compilation, delivering a <strong>7.2x</strong> end-to-end speedup on <a href="/PaddleScience/en/fix_legacy_bugs/examples/spinn/">SPINN</a> (see <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">Graph Compilation</a>).</li>
+<li><strong>Environment &amp; Engineering Modernization</strong>: Full support for <strong>Python 3.10-3.12</strong> (including the one-click <code>install_mesh.sh</code> PyMesh installer), modern <code>pyproject.toml</code> packaging, and <code>uv</code> environment management (see <a href="/PaddleScience/en/fix_legacy_bugs/install_setup/">Installation &amp; Setup</a>).</li>
 <li><strong>New Frontier Scientific Computing Examples</strong>: Added native PaddlePaddle <a href="/PaddleScience/en/fix_legacy_bugs/examples/aurora/">Aurora</a> foundation atmospheric model (ERA5 &amp; Solver workflows), <a href="/PaddleScience/en/fix_legacy_bugs/examples/climax/">ClimaX</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/kmcast/">KMCast</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/transolver/">Transolver</a> (car aerodynamics), <a href="/PaddleScience/en/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/preformer/">Preformer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/UTAE/">UTAE</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/tadf/">TADF</a>, and more.</li>
 <li><strong>Documentation Upgrade</strong>: Added full English documentation support and <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> integration.</li>
 <li><a href="https://www.metax-tech.com/">MetaX</a> and <a href="http://www.tecorigin.com/cn/index.html">Tecorigin</a> completed phase-1 adaptation with PaddleScience; see <a href="/PaddleScience/en/fix_legacy_bugs/multi_device/">Multi-Hardware Support</a>.</li>
-<li>The PaddleScience-based ADR solver paper <a href="https://doi.org/10.1063/5.0221924">Physics-informed neural networks for advection–diffusion–Langmuir adsorption processes</a> was accepted by <em>Physics of Fluids</em> 2024.</li>
-<li>Added Paddle/PyTorch code links for <a href="https://competition.atomgit.com/competitionInfo?id=7f3f276465e9e845fd3a811d2d6925b5">IJCAI 2024: Rapid Drag Prediction for Arbitrary 3D Vehicle Geometries</a> (Tracks A, B, and C).</li>
-<li>Added SPINN (Helmholtz3D): <a href="/PaddleScience/en/fix_legacy_bugs/examples/spinn/">helmholtz3d</a>.</li>
-<li>Added CVit (Advection &amp; Navier-Stokes): <a href="/PaddleScience/en/fix_legacy_bugs/examples/ns_cvit/">CVit (Navier-Stokes)</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/adv_cvit/">CVit (Advection)</a>.</li>
-<li>Added PirateNet (Allen-Cahn &amp; Navier-Stokes): <a href="/PaddleScience/en/fix_legacy_bugs/examples/allen_cahn/">Allen-Cahn</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/ldc2d_steady/">LDC2D (Re3200)</a>.</li>
-<li>The PaddleScience-based thermal simulation paper <a href="https://doi.org/10.1063/5.0194245">A fast general thermal simulation model based on MultiBranch Physics-Informed deep operator neural network</a> was accepted by <em>Physics of Fluids</em> 2024.</li>
-<li>Added the multi-task optimization algorithm <a href="/PaddleScience/en/fix_legacy_bugs/api/loss/mtl/#ppsci.loss.mtl.Relobralo">Relobralo</a>.</li>
-<li>Added examples for bubble dynamics (<a href="/PaddleScience/en/fix_legacy_bugs/examples/bubble/">Bubble</a>), airfoil optimization (<a href="/PaddleScience/en/fix_legacy_bugs/examples/deepcfd/">DeepCFD</a>), heat conduction (<a href="/PaddleScience/en/fix_legacy_bugs/examples/heat_pinn/">HeatPINN</a>), precipitation nowcasting (<a href="/PaddleScience/en/fix_legacy_bugs/examples/nowcastnet/">NowcastNet (inference)</a>), topology optimization (<a href="/PaddleScience/en/fix_legacy_bugs/examples/topopt/">TopOpt</a>), and linear elasticity (<a href="/PaddleScience/en/fix_legacy_bugs/examples/biharmonic2d/">Biharmonic2D</a>).</li>
-<li>Added examples for 2D blood vessel flow (<a href="/PaddleScience/en/fix_legacy_bugs/examples/labelfree_DNN_surrogate/#4">LabelFree-DNN-Surrogate</a>), air shock wave (<a href="/PaddleScience/en/fix_legacy_bugs/examples/shock_wave/">ShockWave</a>), denoising (<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/DU_CNN">DUCNN</a>), wind power forecasting (<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/Deep-Spatio-Temporal">Deep Spatial Temporal</a>), domain decomposition (<a href="https://github.com/PaddlePaddle/PaddleScience/tree/develop/jointContribution/XPINNs">XPINNs</a>), integral equations (<a href="/PaddleScience/en/fix_legacy_bugs/examples/volterra_ide/">Volterra Equation</a>), and fractional PDEs (<a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/examples/fpde/fractional_poisson_2d.py">Fractional Poisson 2D</a>).</li>
-<li>Added <a href="https://docs.sympy.org/dev/tutorials/intro-tutorial/intro.html">SymPy</a>-based symbolic computation in <code>Equation</code>, supporting hybrid use with Python functions (<a href="https://github.com/PaddlePaddle/PaddleScience/pull/507">#507</a>, <a href="https://github.com/PaddlePaddle/PaddleScience/pull/505">#505</a>).</li>
-<li>Added SDF derivative computation in <code>Geometry</code>, <code>InteriorConstraint</code>, and <code>InitialConstraint</code> (<a href="https://github.com/PaddlePaddle/PaddleScience/pull/539">#539</a>).</li>
-<li>Added the Multi-Task Learning (<code>ppsci.loss.mtl</code>) module to improve multi-loss optimization (e.g., PINNs); see the <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#25-multi-task-learning">Multi-Task Learning Guide</a> (<a href="https://github.com/PaddlePaddle/PaddleScience/pull/493">#493</a>, <a href="https://github.com/PaddlePaddle/PaddleScience/pull/492">#492</a>).</li>
 </ul>
 <h2 id="ecosystem-tools">🎈Ecosystem Tools<a class="headerlink" href="#ecosystem-tools" title="Permanent link">&para;</a></h2>
 <p>In addition to PaddleScience, PaddlePaddle supports a wide range of scientific computing toolkits and foundational libraries:</p>
@@ -6526,19 +6432,6 @@
 </table>
 <h2 id="support">💬Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h2>
 <p>If you have questions or suggestions while using PaddleScience, please start a topic in <a href="https://github.com/PaddlePaddle/PaddleScience/discussions/new?category=general"><strong>Discussions</strong></a> or open an <a href="https://github.com/PaddlePaddle/PaddleScience/issues/new/choose"><strong>Issue</strong></a>. Our maintainers will be glad to help.</p>
-<h2 id="contribution">👫Contribution<a class="headerlink" href="#contribution" title="Permanent link">&para;</a></h2>
-<p>PaddleScience welcomes and relies on developers and users from the open-source community, and regularly hosts community contribution events.</p>
-<blockquote>
-<p>When developing with PaddleScience, please refer to the <a href="/PaddleScience/en/fix_legacy_bugs/development/"><strong>PaddleScience Development &amp; Contribution Guide</strong></a> to improve development efficiency and code quality.</p>
-</blockquote>
-<ul>
-<li>
-<p>🎁Happy Open Source</p>
-<p>Aimed at encouraging developers to join the PaddlePaddle scientific computing community by fixing bugs or contributing features. Beginners with basic programming skills are welcome to participate via the <a href="https://github.com/PaddlePaddle/PaddleScience/issues/379">PaddleScience Community Contribution Form</a>.</p>
-</li>
-</ul>
-<h2 id="collaboration">🎯Collaboration<a class="headerlink" href="#collaboration" title="Permanent link">&para;</a></h2>
-<p>As an open-source project, PaddleScience welcomes partners across academia and industry to co-build a leading AI for Science ecosystem on PaddlePaddle, fostering an active community that bridges research and industrial applications. Learn more about the <a href="https://aistudio.baidu.com/activitydetail/1502019365">PaddlePaddle AI for Science Co-creation Program</a>.</p>
 <h2 id="thanks">❤️Thanks<a class="headerlink" href="#thanks" title="Permanent link">&para;</a></h2>
 <ul>
 <li>

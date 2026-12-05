@@ -425,22 +425,6 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../cooperation/" class="md-tabs__link">
-        
-  
-  Collaboration
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
       <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-tabs__link">
         
   
@@ -5487,32 +5471,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../cooperation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Collaboration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-nav__link">
         
   
@@ -7255,18 +7213,18 @@ R^2 = 1 - \frac{\sum_{i=1}^m \left( C_d^{(i)} - \hat{C}_d^{(i)} \right)^2}{\sum_
 </span><span id="__span-23-146"><a id="__codelineno-23-146" name="__codelineno-23-146"></a><span class="sd">            instead of generating them from STL files.</span>
 </span><span id="__span-23-147"><a id="__codelineno-23-147" name="__codelineno-23-147"></a>
 </span><span id="__span-23-148"><a id="__codelineno-23-148" name="__codelineno-23-148"></a><span class="sd">    Examples:</span>
-</span><span id="__span-23-149"><a id="__codelineno-23-149" name="__codelineno-23-149"></a><span class="sd">    &gt;&gt;&gt; import ppsci</span>
-</span><span id="__span-23-150"><a id="__codelineno-23-150" name="__codelineno-23-150"></a><span class="sd">    &gt;&gt;&gt; dataset = ppsci.data.dataset.DrivAerNetPlusPlusDataset(</span>
-</span><span id="__span-23-151"><a id="__codelineno-23-151" name="__codelineno-23-151"></a><span class="sd">    ...     input_keys=("vertices",),</span>
-</span><span id="__span-23-152"><a id="__codelineno-23-152" name="__codelineno-23-152"></a><span class="sd">    ...     label_keys=("cd_value",),</span>
-</span><span id="__span-23-153"><a id="__codelineno-23-153" name="__codelineno-23-153"></a><span class="sd">    ...     weight_keys=("weight_keys",),</span>
-</span><span id="__span-23-154"><a id="__codelineno-23-154" name="__codelineno-23-154"></a><span class="sd">    ...     subset_dir="/path/to/subset_dir",</span>
-</span><span id="__span-23-155"><a id="__codelineno-23-155" name="__codelineno-23-155"></a><span class="sd">    ...     ids_file="train_ids.txt",</span>
-</span><span id="__span-23-156"><a id="__codelineno-23-156" name="__codelineno-23-156"></a><span class="sd">    ...     root_dir="/path/to/DrivAerNetPlusPlusDataset",</span>
-</span><span id="__span-23-157"><a id="__codelineno-23-157" name="__codelineno-23-157"></a><span class="sd">    ...     csv_file="/path/to/aero_metadata.csv",</span>
-</span><span id="__span-23-158"><a id="__codelineno-23-158" name="__codelineno-23-158"></a><span class="sd">    ...     num_points=1024,</span>
-</span><span id="__span-23-159"><a id="__codelineno-23-159" name="__codelineno-23-159"></a><span class="sd">    ...     transform=None,</span>
-</span><span id="__span-23-160"><a id="__codelineno-23-160" name="__codelineno-23-160"></a><span class="sd">    ... )  # doctest: +SKIP</span>
+</span><span id="__span-23-149"><a id="__codelineno-23-149" name="__codelineno-23-149"></a><span class="sd">        &gt;&gt;&gt; import ppsci</span>
+</span><span id="__span-23-150"><a id="__codelineno-23-150" name="__codelineno-23-150"></a><span class="sd">        &gt;&gt;&gt; dataset = ppsci.data.dataset.DrivAerNetPlusPlusDataset(</span>
+</span><span id="__span-23-151"><a id="__codelineno-23-151" name="__codelineno-23-151"></a><span class="sd">        ...     input_keys=("vertices",),</span>
+</span><span id="__span-23-152"><a id="__codelineno-23-152" name="__codelineno-23-152"></a><span class="sd">        ...     label_keys=("cd_value",),</span>
+</span><span id="__span-23-153"><a id="__codelineno-23-153" name="__codelineno-23-153"></a><span class="sd">        ...     weight_keys=("weight_keys",),</span>
+</span><span id="__span-23-154"><a id="__codelineno-23-154" name="__codelineno-23-154"></a><span class="sd">        ...     subset_dir="/path/to/subset_dir",</span>
+</span><span id="__span-23-155"><a id="__codelineno-23-155" name="__codelineno-23-155"></a><span class="sd">        ...     ids_file="train_ids.txt",</span>
+</span><span id="__span-23-156"><a id="__codelineno-23-156" name="__codelineno-23-156"></a><span class="sd">        ...     root_dir="/path/to/DrivAerNetPlusPlusDataset",</span>
+</span><span id="__span-23-157"><a id="__codelineno-23-157" name="__codelineno-23-157"></a><span class="sd">        ...     csv_file="/path/to/aero_metadata.csv",</span>
+</span><span id="__span-23-158"><a id="__codelineno-23-158" name="__codelineno-23-158"></a><span class="sd">        ...     num_points=1024,</span>
+</span><span id="__span-23-159"><a id="__codelineno-23-159" name="__codelineno-23-159"></a><span class="sd">        ...     transform=None,</span>
+</span><span id="__span-23-160"><a id="__codelineno-23-160" name="__codelineno-23-160"></a><span class="sd">        ... )  # doctest: +SKIP</span>
 </span><span id="__span-23-161"><a id="__codelineno-23-161" name="__codelineno-23-161"></a><span class="sd">    """</span>
 </span><span id="__span-23-162"><a id="__codelineno-23-162" name="__codelineno-23-162"></a>
 </span><span id="__span-23-163"><a id="__codelineno-23-163" name="__codelineno-23-163"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>

@@ -425,22 +425,6 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../cooperation/" class="md-tabs__link">
-        
-  
-  共创计划
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
       <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-tabs__link">
         
   
@@ -5317,32 +5301,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../cooperation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  共创计划
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-nav__link">
         
   
@@ -5978,40 +5936,40 @@ A_2 &amp;= (Z_{A_2}|B - T_Θ(Z_{A_1|B}|B)) / \text{Sigmoid}(S_Θ(Z_{A_1|B}|B))
 <span class="normal"><a href="#__codelineno-3-424">424</a></span>
 <span class="normal"><a href="#__codelineno-3-425">425</a></span>
 <span class="normal"><a href="#__codelineno-3-426">426</a></span>
-<span class="normal"><a href="#__codelineno-3-427">427</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-394"><a id="__codelineno-3-394" name="__codelineno-3-394"></a>                <span class="n">fail_count</span> <span class="o">+=</span> <span class="mi">1</span>
-</span><span id="__span-3-395"><a id="__codelineno-3-395" name="__codelineno-3-395"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"parse(), type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">args</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-3-396"><a id="__codelineno-3-396" name="__codelineno-3-396"></a>                <span class="k">continue</span>
-</span><span id="__span-3-397"><a id="__codelineno-3-397" name="__codelineno-3-397"></a>            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="normal"><a href="#__codelineno-3-427">427</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-394"><a id="__codelineno-3-394" name="__codelineno-3-394"></a>                <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">molgraph</span><span class="o">.</span><span class="n">get_input_features</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+</span><span id="__span-3-395"><a id="__codelineno-3-395" name="__codelineno-3-395"></a>
+</span><span id="__span-3-396"><a id="__codelineno-3-396" name="__codelineno-3-396"></a>            <span class="k">except</span> <span class="n">MolGraphError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="__span-3-397"><a id="__codelineno-3-397" name="__codelineno-3-397"></a>                <span class="n">fail_count</span> <span class="o">+=</span> <span class="mi">1</span>
 </span><span id="__span-3-398"><a id="__codelineno-3-398" name="__codelineno-3-398"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"parse(), type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">args</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-3-399"><a id="__codelineno-3-399" name="__codelineno-3-399"></a>                <span class="n">fail_count</span> <span class="o">+=</span> <span class="mi">1</span>
-</span><span id="__span-3-400"><a id="__codelineno-3-400" name="__codelineno-3-400"></a>                <span class="k">continue</span>
-</span><span id="__span-3-401"><a id="__codelineno-3-401" name="__codelineno-3-401"></a>            <span class="c1"># raw_data = misc.convert_to_dict(np.array([nodes, edges]), self.input_keys)</span>
-</span><span id="__span-3-402"><a id="__codelineno-3-402" name="__codelineno-3-402"></a>
-</span><span id="__span-3-403"><a id="__codelineno-3-403" name="__codelineno-3-403"></a>            <span class="n">all_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
-</span><span id="__span-3-404"><a id="__codelineno-3-404" name="__codelineno-3-404"></a>            <span class="n">all_edges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span>
-</span><span id="__span-3-405"><a id="__codelineno-3-405" name="__codelineno-3-405"></a>            <span class="c1"># inputs.append(raw_data)</span>
-</span><span id="__span-3-406"><a id="__codelineno-3-406" name="__codelineno-3-406"></a>
-</span><span id="__span-3-407"><a id="__codelineno-3-407" name="__codelineno-3-407"></a>            <span class="n">success_count</span> <span class="o">+=</span> <span class="mi">1</span>
-</span><span id="__span-3-408"><a id="__codelineno-3-408" name="__codelineno-3-408"></a>
-</span><span id="__span-3-409"><a id="__codelineno-3-409" name="__codelineno-3-409"></a>        <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-</span><span id="__span-3-410"><a id="__codelineno-3-410" name="__codelineno-3-410"></a>            <span class="p">[</span><span class="o">*</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">label_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="k">for</span> <span class="n">label_col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">label_keys</span><span class="p">)]</span>
-</span><span id="__span-3-411"><a id="__codelineno-3-411" name="__codelineno-3-411"></a>        <span class="p">)</span><span class="o">.</span><span class="n">T</span>
-</span><span id="__span-3-412"><a id="__codelineno-3-412" name="__codelineno-3-412"></a>        <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">all_nodes</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">all_edges</span><span class="p">)],</span> <span class="n">labels</span>
-</span><span id="__span-3-413"><a id="__codelineno-3-413" name="__codelineno-3-413"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span>
-</span><span id="__span-3-414"><a id="__codelineno-3-414" name="__codelineno-3-414"></a>            <span class="sa">f</span><span class="s2">"Preprocess finished. FAIL </span><span class="si">{</span><span class="n">fail_count</span><span class="si">}</span><span class="s2">, "</span>
-</span><span id="__span-3-415"><a id="__codelineno-3-415" name="__codelineno-3-415"></a>            <span class="sa">f</span><span class="s2">"SUCCESS </span><span class="si">{</span><span class="n">success_count</span><span class="si">}</span><span class="s2">, TOTAL </span><span class="si">{</span><span class="n">total_count</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-3-416"><a id="__codelineno-3-416" name="__codelineno-3-416"></a>        <span class="p">)</span>
-</span><span id="__span-3-417"><a id="__codelineno-3-417" name="__codelineno-3-417"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="__span-3-418"><a id="__codelineno-3-418" name="__codelineno-3-418"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
-</span><span id="__span-3-419"><a id="__codelineno-3-419" name="__codelineno-3-419"></a>
-</span><span id="__span-3-420"><a id="__codelineno-3-420" name="__codelineno-3-420"></a>    <span class="k">return</span> <span class="n">result</span>
-</span><span id="__span-3-421"><a id="__codelineno-3-421" name="__codelineno-3-421"></a>
-</span><span id="__span-3-422"><a id="__codelineno-3-422" name="__codelineno-3-422"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform_func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_dict</span><span class="p">,</span> <span class="n">label_dict</span><span class="p">):</span>
-</span><span id="__span-3-423"><a id="__codelineno-3-423" name="__codelineno-3-423"></a>    <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="__span-3-424"><a id="__codelineno-3-424" name="__codelineno-3-424"></a>    <span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">data_dict</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
-</span><span id="__span-3-425"><a id="__codelineno-3-425" name="__codelineno-3-425"></a>    <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">):</span>
-</span><span id="__span-3-426"><a id="__codelineno-3-426" name="__codelineno-3-426"></a>        <span class="n">input_item</span> <span class="o">=</span> <span class="p">[</span><span class="n">value</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
-</span><span id="__span-3-427"><a id="__codelineno-3-427" name="__codelineno-3-427"></a>        <span class="n">label_item</span> <span class="o">=</span> <span class="p">[</span><span class="n">value</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">label_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+</span><span id="__span-3-399"><a id="__codelineno-3-399" name="__codelineno-3-399"></a>                <span class="k">continue</span>
+</span><span id="__span-3-400"><a id="__codelineno-3-400" name="__codelineno-3-400"></a>            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="__span-3-401"><a id="__codelineno-3-401" name="__codelineno-3-401"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"parse(), type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">args</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-3-402"><a id="__codelineno-3-402" name="__codelineno-3-402"></a>                <span class="n">fail_count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-3-403"><a id="__codelineno-3-403" name="__codelineno-3-403"></a>                <span class="k">continue</span>
+</span><span id="__span-3-404"><a id="__codelineno-3-404" name="__codelineno-3-404"></a>            <span class="c1"># raw_data = misc.convert_to_dict(np.array([nodes, edges]), self.input_keys)</span>
+</span><span id="__span-3-405"><a id="__codelineno-3-405" name="__codelineno-3-405"></a>
+</span><span id="__span-3-406"><a id="__codelineno-3-406" name="__codelineno-3-406"></a>            <span class="n">all_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+</span><span id="__span-3-407"><a id="__codelineno-3-407" name="__codelineno-3-407"></a>            <span class="n">all_edges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span>
+</span><span id="__span-3-408"><a id="__codelineno-3-408" name="__codelineno-3-408"></a>            <span class="c1"># inputs.append(raw_data)</span>
+</span><span id="__span-3-409"><a id="__codelineno-3-409" name="__codelineno-3-409"></a>
+</span><span id="__span-3-410"><a id="__codelineno-3-410" name="__codelineno-3-410"></a>            <span class="n">success_count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-3-411"><a id="__codelineno-3-411" name="__codelineno-3-411"></a>
+</span><span id="__span-3-412"><a id="__codelineno-3-412" name="__codelineno-3-412"></a>        <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+</span><span id="__span-3-413"><a id="__codelineno-3-413" name="__codelineno-3-413"></a>            <span class="p">[</span><span class="o">*</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">label_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="k">for</span> <span class="n">label_col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">label_keys</span><span class="p">)]</span>
+</span><span id="__span-3-414"><a id="__codelineno-3-414" name="__codelineno-3-414"></a>        <span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</span><span id="__span-3-415"><a id="__codelineno-3-415" name="__codelineno-3-415"></a>        <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">all_nodes</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">all_edges</span><span class="p">)],</span> <span class="n">labels</span>
+</span><span id="__span-3-416"><a id="__codelineno-3-416" name="__codelineno-3-416"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span>
+</span><span id="__span-3-417"><a id="__codelineno-3-417" name="__codelineno-3-417"></a>            <span class="sa">f</span><span class="s2">"Preprocess finished. FAIL </span><span class="si">{</span><span class="n">fail_count</span><span class="si">}</span><span class="s2">, "</span>
+</span><span id="__span-3-418"><a id="__codelineno-3-418" name="__codelineno-3-418"></a>            <span class="sa">f</span><span class="s2">"SUCCESS </span><span class="si">{</span><span class="n">success_count</span><span class="si">}</span><span class="s2">, TOTAL </span><span class="si">{</span><span class="n">total_count</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-3-419"><a id="__codelineno-3-419" name="__codelineno-3-419"></a>        <span class="p">)</span>
+</span><span id="__span-3-420"><a id="__codelineno-3-420" name="__codelineno-3-420"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-3-421"><a id="__codelineno-3-421" name="__codelineno-3-421"></a>        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</span><span id="__span-3-422"><a id="__codelineno-3-422" name="__codelineno-3-422"></a>
+</span><span id="__span-3-423"><a id="__codelineno-3-423" name="__codelineno-3-423"></a>    <span class="k">return</span> <span class="n">result</span>
+</span><span id="__span-3-424"><a id="__codelineno-3-424" name="__codelineno-3-424"></a>
+</span><span id="__span-3-425"><a id="__codelineno-3-425" name="__codelineno-3-425"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform_func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_dict</span><span class="p">,</span> <span class="n">label_dict</span><span class="p">):</span>
+</span><span id="__span-3-426"><a id="__codelineno-3-426" name="__codelineno-3-426"></a>    <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-3-427"><a id="__codelineno-3-427" name="__codelineno-3-427"></a>    <span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">data_dict</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
 </span></code></pre></div></td></tr></table></div>
 <p>训练数据采用集合标签进行选择，将数据集分成训练数据和测试数据，其中qm9和zinc250k数据集处理一致，对于其特征和原子结构的处理选择上有些差异。</p>
 <h3 id="32">3.2 约束构建<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
