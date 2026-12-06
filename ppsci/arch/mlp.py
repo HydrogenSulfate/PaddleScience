@@ -25,6 +25,7 @@ import paddle.nn as nn
 
 from ppsci.arch import activation as act_mod
 from ppsci.arch import base
+from ppsci.autodiff import jet
 from ppsci.utils import initializer
 
 
@@ -134,6 +135,37 @@ class FourierEmbedding(nn.Layer):
             axis=-1,
         )
         return y
+
+
+def _jet_io_matched(model: base.Arch, first_layer: nn.Layer) -> bool:
+    """Whether `model` takes one column per input key and gives one column per output
+    key, which is assumed by `jet.seed` and `jet.extract`.
+
+    Args:
+        model (base.Arch): MLP or PirateNet.
+        first_layer (nn.Layer): Layer applied on the concatenated inputs.
+    """
+    # weight of Linear, WeightNormLinear, RandomWeightFactorization and
+    # FourierEmbedding all have shape [in_features, ...]
+    in_shape, out_shape = _weight_shape(first_layer), _weight_shape(model.last_fc)
+    num_inputs = len(model.input_keys) + (len(model.periods) if model.periods else 0)
+    return (
+        len(in_shape) == 2
+        and len(out_shape) == 2
+        and in_shape[0] == num_inputs
+        and out_shape[1] == len(model.output_keys)
+    )
+
+
+def _weight_shape(layer: nn.Layer) -> Tuple[int, ...]:
+    # NOTE: avoid looping over attribute names, which fails under to_static
+    if hasattr(layer, "weight"):
+        return tuple(layer.weight.shape)
+    if hasattr(layer, "weight_v"):
+        return tuple(layer.weight_v.shape)
+    if hasattr(layer, "kernel"):
+        return tuple(layer.kernel.shape)
+    return ()
 
 
 class MLP(base.Arch):
@@ -302,6 +334,59 @@ class MLP(base.Arch):
         y = self.last_fc(y)
 
         return y
+
+    def jet_supported(self) -> bool:
+        """Whether `forward_jet` gives the same result as `forward`."""
+        if type(self).forward is not MLP.forward:
+            return False
+        if type(self).forward_tensor is not MLP.forward_tensor:
+            return False
+        if self._input_transform is not None or self._output_transform is not None:
+            return False
+        first = self.fourier_emb if self.fourier else self.linears[0]
+        if not _jet_io_matched(self, first):
+            return False
+        for act in self.acts:
+            if not jet.is_supported_activation(act):
+                return False
+        return True
+
+    def forward_jet(
+        self, x: Dict[str, paddle.Tensor], derivatives: Dict[str, int]
+    ) -> Dict[str, paddle.Tensor]:
+        """Compute outputs and their pure derivatives in one Taylor-mode forward pass.
+
+        Args:
+            x (Dict[str, paddle.Tensor]): Input dict.
+            derivatives (Dict[str, int]): Highest derivative order of each input
+                key, e.g. {"x": 4} for "u__x", ..., "u__x__x__x__x".
+
+        Returns:
+            Dict[str, paddle.Tensor]: Outputs and derivatives named like
+                "u", "u__x", "u__x__x".
+        """
+        if not self.jet_supported():
+            raise NotImplementedError(
+                "forward_jet does not support transforms, overridden forward or "
+                "given activation."
+            )
+        x, dirs = jet.seed(x, derivatives)
+        if self.periods:
+            x = jet.period_embedding(x, self.period_emb)
+        y = jet.concat([x[key] for key in self.input_keys], axis=-1)
+        if self.fourier:
+            y = jet.fourier_embedding(y, self.fourier_emb)
+
+        skip = None
+        for i, linear in enumerate(self.linears):
+            y = jet.linear(y, linear)
+            if self.skip_connection and i % 2 == 0:
+                if skip is not None:
+                    y = jet.add(y, skip)
+                skip = y
+            y = jet.activation(y, self.acts[i])
+        y = jet.linear(y, self.last_fc)
+        return jet.extract(y, self.output_keys, dirs)
 
     def forward(self, x):
         if self._input_transform is not None:
@@ -628,6 +713,16 @@ class PirateNetBlock(nn.Layer):
         out = self.alpha * h + (1 - self.alpha) * x
         return out
 
+    def forward_jet(self, x: jet.Jet, u: jet.Jet, v: jet.Jet) -> jet.Jet:
+        # f * u + (1 - f) * v == v + f * (u - v)
+        u_v = jet.sub(u, v)
+        f = jet.activation(jet.linear(x, self.linear1), self.act1)
+        z1 = jet.add(v, jet.mul(f, u_v))
+        g = jet.activation(jet.linear(z1, self.linear2), self.act2)
+        z2 = jet.add(v, jet.mul(g, u_v))
+        h = jet.activation(jet.linear(z2, self.linear3), self.act3)
+        return jet.add(jet.scale(h, self.alpha), jet.scale(x, 1 - self.alpha))
+
 
 class PirateNet(base.Arch):
     r"""PirateNet.
@@ -811,6 +906,61 @@ class PirateNet(base.Arch):
 
         y = self.last_fc(y)
         return y
+
+    def jet_supported(self) -> bool:
+        """Whether `forward_jet` gives the same result as `forward`."""
+        if type(self).forward is not PirateNet.forward:
+            return False
+        if type(self).forward_tensor is not PirateNet.forward_tensor:
+            return False
+        if self._input_transform is not None or self._output_transform is not None:
+            return False
+        if not _jet_io_matched(
+            self, self.fourier_emb if self.fourier else self.linear_emb
+        ):
+            return False
+        acts = [self.embed_u[1], self.embed_v[1]]
+        for block in self.blocks:
+            acts += [block.act1, block.act2, block.act3]
+        for act in acts:
+            if not jet.is_supported_activation(act):
+                return False
+        return True
+
+    def forward_jet(
+        self, x: Dict[str, paddle.Tensor], derivatives: Dict[str, int]
+    ) -> Dict[str, paddle.Tensor]:
+        """Compute outputs and their pure derivatives in one Taylor-mode forward pass.
+
+        Args:
+            x (Dict[str, paddle.Tensor]): Input dict.
+            derivatives (Dict[str, int]): Highest derivative order of each input
+                key, e.g. {"t": 1, "x": 2} for "u__t", "u__x" and "u__x__x".
+
+        Returns:
+            Dict[str, paddle.Tensor]: Outputs and derivatives named like
+                "u", "u__t", "u__x__x".
+        """
+        if not self.jet_supported():
+            raise NotImplementedError(
+                "forward_jet does not support transforms, overridden forward or "
+                "given activation."
+            )
+        x, dirs = jet.seed(x, derivatives)
+        if self.periods:
+            x = jet.period_embedding(x, self.period_emb)
+        y = jet.concat([x[key] for key in self.input_keys], axis=-1)
+        if self.fourier:
+            y = jet.fourier_embedding(y, self.fourier_emb)
+        else:
+            y = jet.linear(y, self.linear_emb)
+
+        u = jet.activation(jet.linear(y, self.embed_u[0]), self.embed_u[1])
+        v = jet.activation(jet.linear(y, self.embed_v[0]), self.embed_v[1])
+        for block in self.blocks:
+            y = block.forward_jet(y, u, v)
+        y = jet.linear(y, self.last_fc)
+        return jet.extract(y, self.output_keys, dirs)
 
     def forward(self, x):
         if self._input_transform is not None:

@@ -309,6 +309,7 @@ class SolverConfig(BaseModel):
     to_static: bool = False
     full_graph: bool = False
     prim: bool = False
+    use_jet: bool = False
     log_level: Literal["debug", "info", "warning", "error"] = "info"
     trace: bool = False
 
@@ -362,6 +363,7 @@ _EXCLUDE_KEYS_DEFAULT = [
     "to_static",
     "full_graph",
     "prim",
+    "use_jet",
     "log_level",
     "trace",
     "TRAIN.save_freq",
