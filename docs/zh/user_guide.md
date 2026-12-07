@@ -1313,6 +1313,42 @@ python example.py to_static=False
     - 当前 Paddle/CINN 的个别算子组合仍可能存在编译器缺陷，需要回退到 `full_graph=False` 并向 Paddle 反馈；
     - 自定义多阶段训练脚本可能自行修改 `to_static` 或 optimizer 配置，应以对应案例文档和代码为准。
 
+#### 2.8.1 结合 jet 前向微分（实验性）
+
+!!! warning "实验性功能"
+
+    `use_jet` 是实验性功能，默认关闭。开启后请先对比几百步的 loss 和最终指标，确认与默认的反向微分一致后再长时间训练。
+
+PINN 的高阶导数默认通过多次嵌套 `paddle.grad` 计算，每求一阶都要在上一阶的反向图上再做一次反向，阶数越高，计算图越大。PaddleScience 实验性地支持了基于 jet（Taylor-mode）的前向微分：模型输出对输入坐标的各阶纯导数（如 `u__x__x__x__x`）可以在一次前向中全部算出，对参数的梯度仍走反向。它和 `to_static + full_graph` 编译优化可以同时开启：
+
+``` sh
+python example.py {++to_static=True full_graph=True use_jet=True++}
+```
+
+`use_jet` 的作用范围：
+
+- 只对写成 sympy 表达式的方程生效，用 Python 函数写的约束（如 `lambda` 里直接调用 `jacobian`、`hessian`）仍走反向。
+- 目前 `MLP` 和 `PirateNet` 支持 jet，激活函数限于 tanh、sigmoid、sin、cos、siren、identity。模型不支持时，会打印提示并自动退回反向微分。
+- 只在方程的最高阶纯导数不低于 3 阶时才会启用；一、二阶导数用反向微分通常更快。混合偏导（如 $u_{xxyy}$）仍由反向微分在 jet 的输出上继续求导。
+
+下表是 [Euler Beam](./examples/euler_beam.md)（四阶）和 [Biharmonic2D](./examples/biharmonic2d.md)（二维四阶）两个案例在三种模式下的对比。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914。Euler Beam 训练 2000 个 epoch 并关闭训练中评估，每种模式跑 3 次；Biharmonic2D 只统计默认配置中 1000 个 epoch 的 Adam 阶段，不含之后的 L-BFGS 阶段，每种模式跑 2 次。单步耗时取日志中稳定后 `batch_cost` 的中位数，峰值显存为训练期间的 `max_memory_allocated`。动态图的单步耗时对主进程所在的 CPU 核比较敏感，测试时把进程固定在了 GPU 所在 NUMA 节点的空闲核上。
+
+| 案例 | 模式 | 单步耗时 | 相对动态图加速 | 峰值显存 | 相对动态图变化 | 首个 iter 耗时（含编译） |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Euler Beam | 动态图（默认） | 24.85 ms | 1.00x | 1.64 MiB | — | 0.7 s |
+| Euler Beam | `to_static=True full_graph=True` | 4.54 ms | 5.47x | 1.57 MiB | -4% | 73 s |
+| Euler Beam | `to_static=True full_graph=True use_jet=True` | 3.24 ms | **7.67x** | 0.56 MiB | **-66%** | 63 s |
+| Biharmonic2D | 动态图（默认） | 146.3 ms | 1.00x | 561 MiB | — | 0.9 s |
+| Biharmonic2D | `to_static=True full_graph=True` | 32.2 ms | 4.55x | 540 MiB | -4% | 178 s |
+| Biharmonic2D | `to_static=True full_graph=True use_jet=True` | 26.1 ms | **5.61x** | 717 MiB | +28% | 266 s |
+
+从中可以看到：
+
+- **jet 与编译优化叠加后，提速进一步扩大。** Euler Beam 从仅编译时的 5.47 倍提高到 7.67 倍，Biharmonic2D 从 4.55 倍提高到 5.61 倍。
+- **显存的变化与方程形式有关。** Euler Beam 只有一个方向的四阶纯导数，jet 省去了嵌套反向保存的多层计算图，峰值显存降低 66%。Biharmonic2D 需要 x、y 两个方向的四阶导数，jet 每一层要同时携带 9 路数据（值，加上两个方向各 4 阶的 Taylor 系数），混合偏导 $u_{xxyy}$ 还要在 jet 的输出上再反向求导两次，峰值显存因此增加了 28%。
+- **编译耗时与模式有关。** Euler Beam 开启 jet 后编译更快（63 s 对 73 s）；Biharmonic2D 的 jet 计算图更大，编译从 178 s 增加到 266 s。Biharmonic2D 的 Adam 阶段只有 1000 个 iter，编译耗时没有被完全摊薄，开启 jet 后这一阶段的总耗时（297 s）反而高于仅编译（215 s）和动态图（155 s）。迭代数越多，单步提速带来的收益越大。
+- **训练结果一致。** 在相同初始化下，Biharmonic2D 三种模式 1000 个 iter 后的 loss 完全相同（0.01913）。Euler Beam 按默认配置完整训练 10000 个 epoch（每种模式 1 次），动态图、仅编译、编译加 jet 的最终 L2Rel 分别为 0.00182、0.00200、0.00593；三者每 1000 个 epoch 评估一次的 L2Rel 在训练中都有较大波动（例如动态图在第 4000 个 epoch 为 0.106，第 6000 个 epoch 为 0.00084），最终值的差别在这个波动范围之内。
+
 ## 3. 使用 Nsight 进行性能分析
 
 Nsight是NVIDIA面向开发者提供的开发工具套件，能提供深入的跟踪、调试、评测和分析，以优化跨 NVIDIA GPU和CPU的复杂计算应用程序。详细文档可参考：[Nsight Systems Document](https://docs.nvidia.com/nsight-systems/index.html)
