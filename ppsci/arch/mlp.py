@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import Dict
 from typing import Optional
+from typing import Sequence
 from typing import Tuple
 from typing import Union
 
@@ -352,25 +353,29 @@ class MLP(base.Arch):
         return True
 
     def forward_jet(
-        self, x: Dict[str, paddle.Tensor], derivatives: Dict[str, int]
+        self,
+        x: Dict[str, paddle.Tensor],
+        derivatives: Union[Dict[str, int], Sequence[Tuple[str, ...]], jet.Plan],
     ) -> Dict[str, paddle.Tensor]:
-        """Compute outputs and their pure derivatives in one Taylor-mode forward pass.
+        """Compute outputs and their derivatives in one Taylor-mode forward pass.
 
         Args:
             x (Dict[str, paddle.Tensor]): Input dict.
-            derivatives (Dict[str, int]): Highest derivative order of each input
-                key, e.g. {"x": 4} for "u__x", ..., "u__x__x__x__x".
+            derivatives (Union[Dict[str, int], Sequence[Tuple[str, ...]], jet.Plan]):
+                Highest pure order of each input key, e.g. {"x": 4} for "u__x", ...,
+                "u__x__x__x__x"; or derivatives as tuples of input keys, e.g.
+                [("x", "x", "y", "y")] for "u__x__x__y__y", see `jet.make_plan`.
 
         Returns:
             Dict[str, paddle.Tensor]: Outputs and derivatives named like
-                "u", "u__x", "u__x__x".
+                "u", "u__x", "u__x__x__y__y".
         """
         if not self.jet_supported():
             raise NotImplementedError(
                 "forward_jet does not support transforms, overridden forward or "
                 "given activation."
             )
-        x, dirs = jet.seed(x, derivatives)
+        x, plan = jet.seed(x, derivatives)
         if self.periods:
             x = jet.period_embedding(x, self.period_emb)
         y = jet.concat([x[key] for key in self.input_keys], axis=-1)
@@ -386,7 +391,7 @@ class MLP(base.Arch):
                 skip = y
             y = jet.activation(y, self.acts[i])
         y = jet.linear(y, self.last_fc)
-        return jet.extract(y, self.output_keys, dirs)
+        return jet.extract(y, self.output_keys, plan)
 
     def forward(self, x):
         if self._input_transform is not None:
@@ -928,14 +933,18 @@ class PirateNet(base.Arch):
         return True
 
     def forward_jet(
-        self, x: Dict[str, paddle.Tensor], derivatives: Dict[str, int]
+        self,
+        x: Dict[str, paddle.Tensor],
+        derivatives: Union[Dict[str, int], Sequence[Tuple[str, ...]], jet.Plan],
     ) -> Dict[str, paddle.Tensor]:
-        """Compute outputs and their pure derivatives in one Taylor-mode forward pass.
+        """Compute outputs and their derivatives in one Taylor-mode forward pass.
 
         Args:
             x (Dict[str, paddle.Tensor]): Input dict.
-            derivatives (Dict[str, int]): Highest derivative order of each input
-                key, e.g. {"t": 1, "x": 2} for "u__t", "u__x" and "u__x__x".
+            derivatives (Union[Dict[str, int], Sequence[Tuple[str, ...]], jet.Plan]):
+                Highest pure order of each input key, e.g. {"t": 1, "x": 2} for
+                "u__t", "u__x" and "u__x__x"; or derivatives as tuples of input
+                keys, e.g. [("x", "x", "y", "y")], see `jet.make_plan`.
 
         Returns:
             Dict[str, paddle.Tensor]: Outputs and derivatives named like
@@ -946,7 +955,7 @@ class PirateNet(base.Arch):
                 "forward_jet does not support transforms, overridden forward or "
                 "given activation."
             )
-        x, dirs = jet.seed(x, derivatives)
+        x, plan = jet.seed(x, derivatives)
         if self.periods:
             x = jet.period_embedding(x, self.period_emb)
         y = jet.concat([x[key] for key in self.input_keys], axis=-1)
@@ -960,7 +969,7 @@ class PirateNet(base.Arch):
         for block in self.blocks:
             y = block.forward_jet(y, u, v)
         y = jet.linear(y, self.last_fc)
-        return jet.extract(y, self.output_keys, dirs)
+        return jet.extract(y, self.output_keys, plan)
 
     def forward(self, x):
         if self._input_transform is not None:

@@ -16,14 +16,17 @@
 Taylor-mode(jet) forward differentiation.
 
 A `Jet` carries a tensor together with its normalized Taylor coefficients along
-several input directions, so pure derivatives such as `u__t`, `u__x__x` and
-`u__x__x__x__x` can be computed in one forward pass instead of nested
-`paddle.grad` calls. Gradients w.r.t. parameters are still computed by ordinary
-reverse mode on the returned tensors.
+several input directions, so derivatives such as `u__t`, `u__x__x__x__x` and the
+mixed `u__x__x__y__y` can be computed in one forward pass instead of nested
+`paddle.grad` calls. Pure derivatives use the coordinate axes; mixed ones are read
+from jets along a few more directions, see `Plan`. Gradients w.r.t. parameters are
+still computed by ordinary reverse mode on the returned tensors.
 """
 
 from __future__ import annotations
 
+import functools
+import itertools
 import math
 from typing import Dict
 from typing import List
@@ -32,10 +35,13 @@ from typing import Sequence
 from typing import Tuple
 from typing import Union
 
+import numpy as np
 import paddle
 
 __all__ = [
     "Jet",
+    "Plan",
+    "make_plan",
     "seed",
     "extract",
     "linear",
@@ -88,76 +94,256 @@ class Jet:
 JetLike = Union[Jet, "paddle.Tensor", float]
 
 
+class Plan:
+    """Directions to propagate jets along, and how to read derivatives from them.
+
+    A pure derivative such as `u__x__x` is read from the jet along the coordinate
+    axis of `x`. For a mixed one of order k such as `u__x__x__y__y`, the k-th
+    normalized Taylor coefficient along a unit direction v is the sum of
+    v^a / a! * d^a u over all multi-indices a with |a| = k, so the derivatives of
+    order k are solved from the coefficients along enough directions. For the
+    involved variables, the directions are {g / |g| : g_1 + ... + g_m = K}, which
+    gives a solvable linear system and contains the coordinate axes. Use
+    `make_plan` to build a plan.
+
+    Args:
+        directions (List[Dict[str, float]]): Unit direction of each jet over input
+            keys, sorted by descending order.
+        orders (List[int]): Highest Taylor order carried along each direction.
+        reads (List[Tuple[str, int, Tuple[Tuple[int, float], ...]]]): Name suffix of
+            each derivative(e.g. "__x__x__y__y"), its order k and the (direction
+            index, weight) pairs. The derivative is the weighted sum of the k-th
+            normalized Taylor coefficients along those directions.
+    """
+
+    def __init__(
+        self,
+        directions: List[Dict[str, float]],
+        orders: List[int],
+        reads: List[Tuple[str, int, Tuple[Tuple[int, float], ...]]],
+    ):
+        self.directions = directions
+        self.orders = orders
+        self.reads = reads
+        self.sizes = tuple(
+            [1] + [sum(o >= k for o in orders) for k in range(1, max(orders) + 1)]
+        )
+
+    @property
+    def suffixes(self) -> List[str]:
+        """Name suffixes of all derivatives given by `extract`."""
+        return [suffix for suffix, _, _ in self.reads]
+
+    def __repr__(self):
+        return (
+            f"{self.__class__.__name__}(directions: {len(self.directions)}, "
+            f"orders: {self.orders})"
+        )
+
+
+def _multi_indices(m: int, k: int) -> List[Tuple[int, ...]]:
+    """All tuples of m non-negative integers summing to k, in a fixed order."""
+    out = []
+    for combo in itertools.combinations_with_replacement(range(m), k):
+        counts = [0] * m
+        for i in combo:
+            counts[i] += 1
+        out.append(tuple(counts))
+    return out
+
+
+def _monomial(
+    direction: Dict[str, float], names: Sequence[str], counts: Sequence[int]
+) -> float:
+    """v^a / a! of a direction v and a multi-index a over `names`."""
+    value = 1.0
+    for name, c in zip(names, counts):
+        value *= direction.get(name, 0.0) ** c / math.factorial(c)
+    return value
+
+
+def _suffix(names: Sequence[str], counts: Sequence[int]) -> str:
+    """Name suffix of a derivative, e.g. "__x__x__y" for counts (2, 1) of (x, y)."""
+    return "".join(f"__{name}" * c for name, c in zip(names, counts))
+
+
+@functools.lru_cache(maxsize=None)
+def _make_plan_cached(
+    pure: Tuple[Tuple[str, int], ...], mixed: Tuple[Tuple[Tuple[str, ...], int], ...]
+) -> Plan:
+    directions: List[Dict[str, float]] = []
+    orders: List[int] = []
+    index: Dict[Tuple[Tuple[str, float], ...], int] = {}
+
+    def add(direction: Dict[str, float], order: int) -> int:
+        direction = {n: v for n, v in direction.items() if v != 0.0}
+        key = tuple(sorted((n, round(v, 12)) for n, v in direction.items()))
+        if key not in index:
+            index[key] = len(directions)
+            directions.append(direction)
+            orders.append(order)
+        i = index[key]
+        orders[i] = max(orders[i], order)
+        return i
+
+    axis: Dict[str, int] = {}
+    for name, order in pure:
+        axis[name] = add({name: 1.0}, order)
+
+    # (suffix, order, ((direction index, weight), ...)) of every mixed derivative
+    mixed_reads = []
+    for names, order in mixed:
+        m = len(names)
+        # directions g / |g| over all g >= 0 with g_1 + ... + g_m = order
+        group = []
+        for g in _multi_indices(m, order):
+            norm = math.sqrt(sum(c * c for c in g))
+            group.append(add({n: c / norm for n, c in zip(names, g)}, order))
+        for name in names:
+            axis[name] = add({name: 1.0}, order)
+        for k in range(2, order + 1):
+            alphas = _multi_indices(m, k)
+            # the k-th coefficient along v is sum_a v^a / a! * d^a u
+            mat = np.array(
+                [[_monomial(directions[d], names, a) for a in alphas] for d in group]
+            )
+            inv = np.linalg.pinv(mat)
+            for row, a in enumerate(alphas):
+                if sum(c > 0 for c in a) < 2:
+                    continue  # pure ones are read from the coordinate axes
+                weights = tuple(
+                    (d, float(w)) for d, w in zip(group, inv[row]) if abs(w) > 1e-12
+                )
+                mixed_reads.append((_suffix(names, a), k, weights))
+
+    # pure derivatives up to the order carried along each axis, d^k u = k! * c_k
+    reads = []
+    for name, i in sorted(axis.items()):
+        for k in range(1, orders[i] + 1):
+            reads.append((f"__{name}" * k, k, ((i, float(math.factorial(k))),)))
+    seen = {suffix for suffix, _, _ in reads}
+    for suffix, k, weights in mixed_reads:
+        if suffix not in seen:
+            seen.add(suffix)
+            reads.append((suffix, k, weights))
+
+    # directions sorted by descending order, as required by `Jet`
+    perm = sorted(range(len(directions)), key=lambda i: -orders[i])
+    new_index = {old: new for new, old in enumerate(perm)}
+    return Plan(
+        [directions[i] for i in perm],
+        [orders[i] for i in perm],
+        [
+            (suffix, k, tuple((new_index[d], w) for d, w in weights))
+            for suffix, k, weights in reads
+        ],
+    )
+
+
+def make_plan(derivatives: Union[Dict[str, int], Sequence[Tuple[str, ...]]]) -> Plan:
+    """Build a `Plan` for the requested derivatives.
+
+    Args:
+        derivatives (Union[Dict[str, int], Sequence[Tuple[str, ...]]]): Either the
+            highest pure order of each input key, e.g. {"t": 1, "x": 2}, or the
+            derivatives themselves as tuples of input keys in the order of
+            `ppsci.lambdify` names, e.g. [("t",), ("x", "x", "y", "y")] for
+            `u__t` and `u__x__x__y__y`.
+
+    Returns:
+        Plan: Directions and reads. A mixed derivative of order K over variables
+            (x_1, ..., x_m) also gives all mixed ones of order 2..K over the same
+            variables, and the pure ones up to order K along their axes.
+    """
+    if isinstance(derivatives, dict):
+        items = [(name,) * order for name, order in derivatives.items()]
+    else:
+        items = [tuple(item) for item in derivatives]
+    pure: Dict[str, int] = {}
+    mixed: Dict[Tuple[str, ...], int] = {}
+    for item in items:
+        if len(item) == 0:
+            continue
+        if len(set(item)) == 1:
+            pure[item[0]] = max(pure.get(item[0], 0), len(item))
+        else:
+            # keep the order of first appearance, which is the order used in names
+            names = tuple(dict.fromkeys(item))
+            mixed[names] = max(mixed.get(names, 0), len(item))
+    if not pure and not mixed:
+        raise ValueError("No derivative is given to make a jet plan.")
+    return _make_plan_cached(
+        tuple(sorted(pure.items(), key=lambda kv: (-kv[1], kv[0]))),
+        tuple(sorted(mixed.items())),
+    )
+
+
 def seed(
-    inputs: Dict[str, "paddle.Tensor"], directions: Dict[str, int]
-) -> Tuple[Dict[str, Jet], List[Tuple[str, int]]]:
-    """Build input jets for taking pure derivatives w.r.t. given input variables.
+    inputs: Dict[str, "paddle.Tensor"],
+    directions: Union[Dict[str, int], Sequence[Tuple[str, ...]], Plan],
+) -> Tuple[Dict[str, Jet], Plan]:
+    """Build input jets along the directions of a `Plan`.
 
     Args:
         inputs (Dict[str, paddle.Tensor]): Input tensors with shape [N, 1].
-        directions (Dict[str, int]): Highest derivative order of each input
-            variable, e.g. {"t": 1, "x": 2} for `u__t` and `u__x__x`.
+        directions (Union[Dict[str, int], Sequence[Tuple[str, ...]], Plan]): The
+            derivatives to take, e.g. {"t": 1, "x": 2} for `u__t` and `u__x__x`,
+            or [("x", "x", "y", "y")] for `u__x__x__y__y`, see `make_plan`.
 
     Returns:
-        Tuple[Dict[str, Jet], List[Tuple[str, int]]]: Input jets and the sorted
-            directions which should be passed to `extract`.
+        Tuple[Dict[str, Jet], Plan]: Input jets and the plan which should be
+            passed to `extract`.
     """
-    dirs = sorted(directions.items(), key=lambda item: -item[1])
-    for name, order in dirs:
-        if name not in inputs:
-            raise KeyError(f"Direction '{name}' is not in inputs {tuple(inputs)}.")
-        if order < 1:
-            raise ValueError(f"Order of direction '{name}' should >= 1, got {order}.")
-    max_order = dirs[0][1]
-    sizes = tuple([1] + [sum(o >= k for _, o in dirs) for k in range(1, max_order + 1)])
+    plan = directions if isinstance(directions, Plan) else make_plan(directions)
+    for direction in plan.directions:
+        for name in direction:
+            if name not in inputs:
+                raise KeyError(f"Direction '{name}' is not in inputs {tuple(inputs)}.")
+    sizes = plan.sizes
 
     jets = {}
     for key, x in inputs.items():
         zero = paddle.zeros_like(x)
         coeffs = [x]
-        # d(input)/d(direction) is 1 for its own direction, 0 otherwise
-        coeffs.append(
-            paddle.stack(
-                [
-                    paddle.ones_like(x) if name == key else zero
-                    for name, _ in dirs[: sizes[1]]
-                ]
-            )
-        )
-        for k in range(2, max_order + 1):
+        # d(input)/d(direction) is the component of the direction on this input
+        first = []
+        for direction in plan.directions[: sizes[1]]:
+            c = direction.get(key, 0.0)
+            first.append(zero if c == 0.0 else paddle.full_like(x, c))
+        coeffs.append(paddle.stack(first))
+        for k in range(2, len(sizes)):
             coeffs.append(paddle.stack([zero] * sizes[k]))
         # NOTE: seeds follow x.stop_gradient. A matmul input mixing grad and no-grad
         # parts breaks the double backward in Paddle, which runs when a reverse-mode
-        # derivative(e.g. a mixed one like u__x__y) is taken on jet outputs
+        # derivative is taken on jet outputs
         for c in coeffs[1:]:
             c.stop_gradient = x.stop_gradient
         jets[key] = Jet(coeffs, sizes)
-    return jets, dirs
+    return jets, plan
 
 
-def extract(
-    jet: Jet, keys: Sequence[str], dirs: List[Tuple[str, int]]
-) -> Dict[str, "paddle.Tensor"]:
-    """Convert output jet into named tensors, e.g. {"u": ..., "u__x__x": ...}.
+def extract(jet: Jet, keys: Sequence[str], plan: Plan) -> Dict[str, "paddle.Tensor"]:
+    """Convert output jet into named tensors, e.g. {"u": ..., "u__x__x__y__y": ...}.
 
     Args:
         jet (Jet): Output jet with F == len(keys).
         keys (Sequence[str]): Output names of each feature column.
-        dirs (List[Tuple[str, int]]): Sorted directions returned by `seed`.
+        plan (Plan): Plan returned by `seed`.
 
     Returns:
-        Dict[str, paddle.Tensor]: Value and all pure derivatives up to the order
-            of each direction, named in the same way as `ppsci.lambdify`.
+        Dict[str, paddle.Tensor]: Value and all derivatives of the plan, named in
+            the same way as `ppsci.lambdify`.
     """
     out = {}
     for i, key in enumerate(keys):
         out[key] = jet.coeffs[0][:, i : i + 1]
-        for d, (name, order) in enumerate(dirs):
-            for k in range(1, order + 1):
-                coeff = jet.coeffs[k][d][:, i : i + 1]
-                out[key + f"__{name}" * k] = (
-                    coeff if k == 1 else coeff * float(math.factorial(k))
-                )
+    for suffix, k, weights in plan.reads:
+        value = None
+        for d, w in weights:
+            term = jet.coeffs[k][d] if w == 1.0 else jet.coeffs[k][d] * w
+            value = term if value is None else value + term
+        for i, key in enumerate(keys):
+            out[key + suffix] = value[:, i : i + 1]
     return out
 
 

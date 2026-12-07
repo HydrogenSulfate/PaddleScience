@@ -230,9 +230,9 @@ def test_lambdify_jet_to_static():
     assert float((out - ref).abs().max()) <= 1e-4 * (float(ref.abs().max()) + 1e-6)
 
 
-def test_lambdify_jet_with_mixed_derivative():
-    """Pure derivatives come from jet, the mixed one u__x__x__y__y is taken by
-    reverse mode on jet outputs, and parameter gradients still match."""
+def test_lambdify_jet_with_mixed_derivative(monkeypatch):
+    """With jet, pure derivatives and the mixed one u__x__x__y__y are all computed
+    in the forward pass without paddle.grad, and parameter gradients still match."""
     paddle.seed(2023)
     model = ppsci.arch.MLP(("x", "y"), ("u",), 3, 16)
     expr = ppsci.equation.Biharmonic(dim=2, q=1.0, D=1.0).equations["biharmonic"]
@@ -245,8 +245,17 @@ def test_lambdify_jet_with_mixed_derivative():
     for use_jet in (False, True):
         func = ppsci.lambdify(expr, model, fuse_derivative=True, use_jet=use_jet)
         assert any(isinstance(n, JetNode) for n in func.callable_nodes) == use_jet
+        num_grads = []
+        grad = paddle.grad
+        monkeypatch.setattr(
+            paddle,
+            "grad",
+            lambda *args, **kwargs: num_grads.append(1) or grad(*args, **kwargs),
+        )
         out = func({**data})
+        monkeypatch.undo()
         ppsci.autodiff.clear()
+        assert (len(num_grads) == 0) == use_jet
         outs.append(out)
         grads.append(paddle.grad((out**2).mean(), params, allow_unused=True))
     assert float((outs[1] - outs[0]).abs().max()) <= 1e-4 * float(outs[0].abs().max())

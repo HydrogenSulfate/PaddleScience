@@ -146,9 +146,65 @@ def test_jet_unsupported_model(model):
 
 
 def test_jet_seed_sorted_directions():
-    jets, dirs = jet.seed(_inputs("tx"), {"t": 1, "x": 3})
-    assert dirs == [("x", 3), ("t", 1)]
+    jets, plan = jet.seed(_inputs("tx"), {"t": 1, "x": 3})
+    assert plan.directions == [{"x": 1.0}, {"t": 1.0}]
+    assert plan.orders == [3, 1]
     assert jets["x"].sizes == (1, 2, 1, 1)
+
+
+def _reverse_mixed(model, inputs, items):
+    out = model(inputs)
+    ref = dict(out)
+    for key in model.output_keys:
+        for item in items:
+            d = out[key]
+            for name in item:
+                d = paddle.grad(d, inputs[name], create_graph=True)[0]
+            ref[key + "".join(f"__{name}" for name in item)] = d
+    return ref
+
+
+@pytest.mark.parametrize(
+    "keys, items",
+    [
+        # biharmonic in 2D: 5 directions give all derivatives up to order 4
+        ("xy", [("x",) * 4, ("y",) * 4, ("x", "x", "y", "y")]),
+        # time + mixed 3rd order, e.g. a KdV-like term with a cross term
+        ("tx", [("t",), ("t", "x", "x")]),
+        # 3D: mixed 2nd order derivatives over 3 variables
+        ("xyz", [("x", "y"), ("x", "z"), ("y", "z")]),
+    ],
+)
+def test_jet_mixed_derivatives(keys, items):
+    model = arch.MLP(tuple(keys), ("u", "v"), 3, 16)
+    inputs = _inputs(keys)
+    out = model.forward_jet(inputs, items)
+    ref = _reverse_mixed(model, inputs, items)
+    for key, value in ref.items():
+        scale = float(value.abs().max()) + 1e-6
+        err = float((out[key] - value).abs().max())
+        assert err <= 1e-4 * scale, f"{key}: err={err}, scale={scale}"
+    # parameter gradients flow through mixed derivatives as well
+    params = [p for p in model.parameters() if not p.stop_gradient]
+    loss_ref = sum((v**2).mean() for v in ref.values())
+    loss_out = sum((out[k] ** 2).mean() for k in ref)
+    g_ref = paddle.grad(loss_ref, params, allow_unused=True)
+    g_out = paddle.grad(loss_out, params, allow_unused=True)
+    for a, b in zip(g_ref, g_out):
+        if a is not None:
+            assert float((a - b).abs().max()) <= 1e-4 * (float(a.abs().max()) + 1e-6)
+
+
+def test_jet_plan_directions():
+    # pure derivatives only use the coordinate axes
+    assert len(jet.make_plan({"t": 1, "x": 4}).directions) == 2
+    # a mixed derivative of order K over m variables uses C(K + m - 1, m - 1)
+    # directions, which include the coordinate axes
+    plan = jet.make_plan([("x", "x", "y", "y")])
+    assert len(plan.directions) == 5
+    assert {"x": 1.0} in plan.directions and {"y": 1.0} in plan.directions
+    assert "__x__x__y__y" in plan.suffixes and "__x__x__x__x" in plan.suffixes
+    assert len(jet.make_plan([("x", "y"), ("y", "z"), ("x", "z")]).directions) == 6
 
 
 if __name__ == "__main__":

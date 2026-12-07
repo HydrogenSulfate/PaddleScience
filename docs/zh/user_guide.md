@@ -1319,7 +1319,7 @@ python example.py to_static=False
 
     `use_jet` 是实验性功能，默认关闭。开启后请先对比几百步的 loss 和最终指标，确认与默认的反向微分一致后再长时间训练。
 
-PINN 的高阶导数默认通过多次嵌套 `paddle.grad` 计算，每求一阶都要在上一阶的反向图上再做一次反向，阶数越高，计算图越大。PaddleScience 实验性地支持了基于 jet（Taylor-mode）的前向微分：模型输出对输入坐标的各阶纯导数（如 `u__x__x__x__x`）可以在一次前向中全部算出，对参数的梯度仍走反向。它和 `to_static + full_graph` 编译优化可以同时开启：
+PINN 的高阶导数默认通过多次嵌套 `paddle.grad` 计算，每求一阶都要在上一阶的反向图上再做一次反向，阶数越高，计算图越大。PaddleScience 实验性地支持了基于 jet（Taylor-mode）的前向微分：模型输出对输入坐标的各阶导数，包括纯导数（如 `u__x__x__x__x`）和混合偏导（如 `u__x__x__y__y`），可以在一次前向中全部算出，对参数的梯度仍走反向。它和 `to_static + full_graph` 编译优化可以同时开启：
 
 ``` sh
 python example.py {++to_static=True full_graph=True use_jet=True++}
@@ -1329,7 +1329,7 @@ python example.py {++to_static=True full_graph=True use_jet=True++}
 
 - 只对写成 sympy 表达式的方程生效，用 Python 函数写的约束（如 `lambda` 里直接调用 `jacobian`、`hessian`）仍走反向。
 - 目前 `MLP` 和 `PirateNet` 支持 jet，激活函数限于 tanh、sigmoid、sin、cos、siren、identity。模型不支持时，会打印提示并自动退回反向微分。
-- 只在方程的最高阶纯导数不低于 3 阶时才会启用；一、二阶导数用反向微分通常更快。混合偏导（如 $u_{xxyy}$）仍由反向微分在 jet 的输出上继续求导。
+- 只在方程的最高阶导数不低于 3 阶时才会启用；一、二阶导数用反向微分通常更快。混合偏导不需要额外处理：开启后，`lambdify` 会为涉及混合偏导的变量选一组求导方向，沿每个方向各做一次 jet，再把各方向的 Taylor 系数加权组合，得到 $u_{xxyy}$ 这类混合偏导。
 
 下表是 [Euler Beam](./examples/euler_beam.md)（四阶）和 [Biharmonic2D](./examples/biharmonic2d.md)（二维四阶）两个案例在三种模式下的对比。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914。Euler Beam 训练 2000 个 epoch 并关闭训练中评估，每种模式跑 3 次；Biharmonic2D 只统计默认配置中 1000 个 epoch 的 Adam 阶段，不含之后的 L-BFGS 阶段，每种模式跑 2 次。单步耗时取日志中稳定后 `batch_cost` 的中位数，峰值显存为训练期间的 `max_memory_allocated`。动态图的单步耗时对主进程所在的 CPU 核比较敏感，测试时把进程固定在了 GPU 所在 NUMA 节点的空闲核上。
 
@@ -1338,27 +1338,27 @@ python example.py {++to_static=True full_graph=True use_jet=True++}
 | Euler Beam | 动态图（默认） | 24.85 ms | 1.00x | 1.64 MiB | — | 0.7 s |
 | Euler Beam | `to_static=True full_graph=True` | 4.54 ms | 5.47x | 1.57 MiB | -4% | 73 s |
 | Euler Beam | `to_static=True full_graph=True use_jet=True` | 3.24 ms | **7.67x** | 0.56 MiB | **-66%** | 63 s |
-| Biharmonic2D | 动态图（默认） | 146.3 ms | 1.00x | 561 MiB | — | 0.9 s |
-| Biharmonic2D | `to_static=True full_graph=True` | 32.2 ms | 4.55x | 540 MiB | -4% | 178 s |
-| Biharmonic2D | `to_static=True full_graph=True use_jet=True` | 26.1 ms | **5.61x** | 717 MiB | +28% | 266 s |
+| Biharmonic2D | 动态图（默认） | 147.3 ms | 1.00x | 561 MiB | — | 1.0 s |
+| Biharmonic2D | `to_static=True full_graph=True` | 33.9 ms | 4.35x | 540 MiB | -4% | 176 s |
+| Biharmonic2D | `to_static=True full_graph=True use_jet=True` | 22.1 ms | **6.66x** | 248 MiB | **-56%** | 93 s |
 
 从中可以看到：
 
-- **jet 与编译优化叠加后，提速进一步扩大。** Euler Beam 从仅编译时的 5.47 倍提高到 7.67 倍，Biharmonic2D 从 4.55 倍提高到 5.61 倍。
-- **显存的变化与方程形式有关。** Euler Beam 只有一个方向的四阶纯导数，jet 省去了嵌套反向保存的多层计算图，峰值显存降低 66%。Biharmonic2D 需要 x、y 两个方向的四阶导数，jet 每一层要同时携带 9 路数据（值，加上两个方向各 4 阶的 Taylor 系数），混合偏导 $u_{xxyy}$ 还要在 jet 的输出上再反向求导两次，峰值显存因此增加了 28%。
-- **编译耗时与模式有关。** Euler Beam 开启 jet 后编译更快（63 s 对 73 s）；Biharmonic2D 的 jet 计算图更大，编译从 178 s 增加到 266 s。Biharmonic2D 的 Adam 阶段只有 1000 个 iter，编译耗时没有被完全摊薄，开启 jet 后这一阶段的总耗时（297 s）反而高于仅编译（215 s）和动态图（155 s）。迭代数越多，单步提速带来的收益越大。
-- **训练结果一致。** 在相同初始化下，Biharmonic2D 三种模式 1000 个 iter 后的 loss 完全相同（0.01913），每 100 个 epoch 保存一次的检查点验证误差也几乎重合。Euler Beam 按默认配置完整训练 10000 个 epoch（每种模式 1 次，每 1000 个 epoch 评估一次），动态图、仅编译、编译加 jet 的最佳 L2Rel 分别为 0.00084、0.00142、0.00031，最终 L2Rel 分别为 0.00182、0.00200、0.00593。训练过程中 L2Rel 波动较大（例如动态图在第 4000 个 epoch 为 0.106，第 6000 个 epoch 为 0.00084），三种模式的差别在这个波动范围之内。
+- **jet 与编译优化叠加后，提速进一步扩大。** Euler Beam 从仅编译时的 5.47 倍提高到 7.67 倍，Biharmonic2D 从 4.35 倍提高到 6.66 倍。即使在动态图下，Biharmonic2D 开启 jet 也能把单步耗时从 147.3 ms 降到 72.2 ms。
+- **显存的变化与方程形式有关。** Euler Beam 只有一个方向的四阶纯导数，jet 省去了嵌套反向保存的多层计算图，峰值显存降低 66%。Biharmonic2D 需要 x、y 两个方向上的四阶导数和混合偏导 $u_{xxyy}$，jet 每层要同时携带 5 个求导方向、4 阶 Taylor 系数的多路数据，但这些导数在同一次前向里算完，不再需要反向模式在 jet 输出上再求导，峰值显存因此降低了 56%。
+- **编译耗时与模式有关。** Euler Beam 开启 jet 后编译更快（63 s 对 73 s）；Biharmonic2D 的混合偏导改由 jet 一次算完后，计算图变小，编译从 176 s 缩短到 93 s。Biharmonic2D 的 Adam 阶段只有 1000 个 iter，按总耗时计，动态图为 156 s，仅编译为 215 s（其中编译 176 s），编译加 jet 为 120 s（其中编译 93 s）——即使编译耗时还没有被完全摊薄，编译加 jet 也已经是三者中最快的。迭代数越多，单步提速带来的收益越大。
+- **训练结果一致。** 在相同初始化下，Biharmonic2D 三种模式 1000 个 iter 后的 loss 完全相同（0.01913），每 100 个 epoch 保存一次的检查点验证误差也几乎重合（第 1000 个 epoch 的 L2Rel 分别为 1.189611、1.189591、1.189596）。Euler Beam 按默认配置完整训练 10000 个 epoch（每种模式 1 次，每 1000 个 epoch 评估一次），动态图、仅编译、编译加 jet 的最佳 L2Rel 分别为 0.00084、0.00142、0.00031，最终 L2Rel 分别为 0.00182、0.00200、0.00593。训练过程中 L2Rel 波动较大（例如动态图在第 4000 个 epoch 为 0.106，第 6000 个 epoch 为 0.00084），三种模式的差别在这个波动范围之内。
 
-下面两张图把验证误差画在了墙钟时间上，横轴含编译耗时。Euler Beam 画的是"到当前为止的最佳验证误差"，三种模式完成 10000 个 epoch 分别用时 4 分 55 秒、2 分 34 秒和 2 分 06 秒，编译加 jet 端到端比动态图快 2.3 倍。Biharmonic2D 三条曲线的形状相同，只是起点被编译耗时推后，这一阶段的编译耗时还没有被摊薄。
+下面两张图把验证误差画在了从第一个 iter 结束算起的训练时间上，即不含编译耗时；三条曲线从同一起点出发，斜率即可直接比较训练速度，各模式的编译耗时标注在图中。Euler Beam 画的是"到当前为止的最佳验证误差"，三种模式完成 10000 个 epoch 的训练阶段分别用时 4 分 55 秒、1 分 20 秒和 1 分 03 秒，训练本身快 4.7 倍；把编译耗时算进去，端到端则快 2.3 倍。Biharmonic2D 三条曲线完全重合，因为三种模式的数值结果相同，只是沿时间轴被压缩或拉伸；这一阶段的编译耗时还没有被摊薄。
 
 <figure markdown>
   ![Euler Beam validation error vs. training time](../images/overview/euler_beam_jet_speedup.png){ loading=lazy }
-  <figcaption>Euler Beam 到当前为止的最佳验证误差随训练时间的变化（默认配置 10000 个 epoch，每 1000 个 epoch 评估一次，横轴含编译耗时）</figcaption>
+  <figcaption>Euler Beam 到当前为止的最佳验证误差随训练时间的变化（默认配置 10000 个 epoch，每 1000 个 epoch 评估一次，横轴不含编译耗时）</figcaption>
 </figure>
 
 <figure markdown>
   ![Biharmonic2D validation error vs. training time](../images/overview/biharmonic2d_jet_speedup.png){ loading=lazy }
-  <figcaption>Biharmonic2D 在 Adam 阶段（1000 个 epoch）的验证误差随训练时间的变化（每 100 个 epoch 保存一次检查点并评估，横轴含编译耗时）</figcaption>
+  <figcaption>Biharmonic2D 在 Adam 阶段（1000 个 epoch）的验证误差随训练时间的变化（每 100 个 epoch 保存一次检查点并评估，横轴不含编译耗时）</figcaption>
 </figure>
 
 jet 前向微分的原理、适用范围和更多实测数据，可参考 `examples/forward_reverse_ad.md`。

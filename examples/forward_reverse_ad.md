@@ -208,24 +208,62 @@ use_jet: true
 
 ### 4.2 开启后做了什么
 
-1. **找出可以用 jet 的导数。** `lambdify` 构建时收集方程里"模型输出对模型输入的纯导数"，例如 `u__x__x__x__x`、`u__t`。
-2. **插入 `JetNode`。** 在节点序列最前面加一个 `JetNode`，它调用 `model.forward_jet`，一次前向就算出模型输出和所有需要的纯导数，写进 `data_dict`。后面的 `DerivativeNode`、`FusedDerivativeNode` 先查缓存，命中就不再调用 `paddle.grad`。
-3. **剩下的导数照常走反向。** 混合偏导（如 $u_{xxyy}$）不在 jet 的范围内，由反向模式在 jet 的输出上继续求导，相当于"前向 + 反向"混合。例如二维 Biharmonic 方程里，$u_{xxxx}$、$u_{yyyy}$ 由 jet 算，$u_{xxyy}$ 在 jet 给出的 $u_{xx}$ 上再反向求两次导。
+1. **找出可以用 jet 的导数。** `lambdify` 构建时收集方程里"模型输出对模型输入的导数"，包括纯导数（如 `u__x__x__x__x`、`u__t`）和混合偏导（如 `u__x__x__y__y`）。
+2. **规划求导方向。** 纯导数沿坐标轴传播；出现混合偏导时，再沿几个斜方向传播，然后用线性组合把混合偏导读出来，见 4.3 节。
+3. **插入 `JetNode`。** 在节点序列最前面加一个 `JetNode`，它调用 `model.forward_jet`，一次前向就算出模型输出和所有需要的导数，写进 `data_dict`。后面的 `DerivativeNode`、`FusedDerivativeNode` 先查缓存，命中就不再调用 `paddle.grad`。
 4. **省掉一次模型前向。** 训练、评估、可视化时，`ExpressionSolver` 原本会先单独调用一次 `model(...)`。如果这个约束的表达式里有该模型的 `JetNode`，就直接用 `JetNode` 算出的输出，不再重复前向。约束是 Python 函数（如 `lambda out: out["u"]`）或者没有开 `use_jet` 时，仍然照常调用模型。
 
-开启后，日志里会打印实际使用 jet 的导数，例如：
+jet 算不了的导数（例如 `(nu*u__x).diff(x)` 这类复合表达式的导数，或者不支持 jet 的模型的导数）照常走反向。
+
+开启后，日志里会打印实际使用 jet 的导数和方向数，例如二维 Biharmonic 方程：
 
 ```text
-ppsci MESSAGE: Use jet for derivatives of MLP: {'x': 4}
+ppsci MESSAGE: Use jet for derivatives of MLP: ['x__x__x__x', 'x__x__y__y', 'y__y__y__y'], 5 direction(s)
 ```
 
-### 4.3 什么时候会自动退回反向模式
+### 4.3 混合偏导：沿多个方向求导
+
+Taylor-mode 一次只沿一个方向 $v$ 求导。沿 $v$ 的 $k$ 阶 Taylor 系数，是所有 $k$ 阶偏导的加权和：
+
+$$
+c_k(v) = \frac{1}{k!}\frac{d^k}{dt^k} u(x + t v)\Big|_{t=0} = \sum_{|\alpha| = k} \frac{v^\alpha}{\alpha!}\, \partial^\alpha u
+$$
+
+其中 $\alpha$ 是多重指标，例如二维 4 阶的 $\alpha = (2, 2)$ 对应 $u_{xxyy}$，$v^\alpha / \alpha! = \frac{v_x^2}{2!}\frac{v_y^2}{2!}$。沿坐标轴 $v = e_x$ 时，只剩下纯导数 $u_{xxxx}/4!$，这就是第 3 节的情况。
+
+要得到混合偏导，就多取几个方向。二维 $k$ 阶偏导共有 $k+1$ 个，取 $k+1$ 个互不平行的方向就能列出一个 $(k+1) \times (k+1)$ 的线性方程组，解出每个偏导。系数矩阵只依赖方向，在构建期解好，运行时只是把各方向的 Taylor 系数做一次加权求和。
+
+PaddleScience 对 $m$ 个变量、最高 $K$ 阶的混合偏导，取方向 $\{g / |g| : g_1 + \dots + g_m = K,\ g_i \ge 0\}$，共 $\binom{K+m-1}{m-1}$ 个。这组方向有三个好处：
+
+- 包含坐标轴，所以纯导数仍然直接从坐标轴方向读出；
+- 对每个 $k \le K$，方程组都可解，所以 $2 \sim K$ 阶的所有混合偏导一次全部得到；
+- 系数矩阵的条件数小：二维 4 阶时最大约为 10，fp32 下的误差和纯导数处在同一量级。
+
+例如二维 Biharmonic 方程 $u_{xxxx} + 2u_{xxyy} + u_{yyyy}$ 用 5 个方向：$e_x$、$e_y$，以及 $(3,1)$、$(1,1)$、$(1,3)$ 归一化后的三个斜方向。所有方向的 Taylor 系数堆叠在一起，每个线性层仍然只做一次矩阵乘。
+
+**和 Forward Laplacian 的关系。** 只需要 Laplacian $\Delta u = \sum_i u_{x_i x_i}$ 时，可以沿 $D$ 个坐标轴各做一个二阶 jet，再把二阶系数相加。由于二阶系数在线性层、tanh 等规则里都是线性出现的（tanh 的规则是 $y_2 = \tanh'(z_0)\,z_2 + \tfrac{1}{2}\tanh''(z_0)\,z_1^2$，后一项只用到一阶系数），这 $D$ 路二阶系数可以在每一层提前合成一路，得到的就是 Forward Laplacian（Li et al., 2023）的规则 $\Delta y = \tanh'(z)\,\Delta z + \tanh''(z)\,|\nabla z|^2$。所以 Forward Laplacian 是"多方向 jet + 最高阶提前求和"的特例：每层携带 $D+2$ 路数据，而不是 $2D+1$ 路。
+
+在 4 层隐藏层的 tanh MLP 上实测 Laplacian 残差的训练一步（A100，动态图），表中是每步耗时 / 峰值显存：
+
+| 维度 $D$ | 隐藏层宽度 | 配点数 | 反向 | 多方向 jet | Forward Laplacian |
+|---|---|---|---|---|---|
+| 2 | 20 | 8000 | 6.73 ms / 29 MiB | 5.48 ms / 41 MiB | 4.80 ms / 36 MiB |
+| 3 | 64 | 8000 | 9.29 ms / 114 MiB | 4.68 ms / 185 MiB | 4.15 ms / 138 MiB |
+| 10 | 64 | 4096 | 23.98 ms / 166 MiB | 4.81 ms / 287 MiB | 4.22 ms / 156 MiB |
+| 30 | 128 | 2048 | 67.85 ms / 472 MiB | 12.02 ms / 838 MiB | 6.15 ms / 402 MiB |
+
+- 2～10 维时，Forward Laplacian 比多方向 jet 快 13%～14%；30 维时快 1.95 倍，峰值显存不到多方向 jet 的一半。
+- 多方向 jet 每一行都比反向快，但峰值显存更高：每层要同时保存多路 Taylor 系数和 tanh 递推的中间张量，供最后对参数反向时使用。
+
+PaddleScience 的 PINN 案例大多是 1～3 维，所以目前统一使用多方向 jet，它能处理任意混合偏导及其线性组合；高维问题再考虑 Forward Laplacian 这类针对单个算子的专用规则。
+
+### 4.4 什么时候会自动退回反向模式
 
 `use_jet=true` 只是允许使用 jet。下面这些情况会自动退回反向模式，结果和不开启时一致，程序不会因此报错：
 
 | 情况 | 日志提示 |
 |---|---|
-| 模型的最高阶纯导数小于 3（一、二阶时反向更快，见第 3 节） | `Skip jet for MLP as its highest derivative order(2) < 3, reverse mode is used.` |
+| 模型的最高阶导数小于 3（一、二阶时反向通常更快，见第 3 节） | `Skip jet for MLP as its highest derivative order(2) < 3, reverse mode is used.` |
 | 模型没有实现 `forward_jet`，例如 `ModifiedMLP` | `ModifiedMLP does not support jet, its derivatives are still computed by reverse mode.` |
 | 模型用了 jet 不支持的配置 | 同上 |
 
@@ -238,11 +276,11 @@ ppsci MESSAGE: Use jet for derivatives of MLP: {'x': 4}
 
 另外，在 `Solver` 里，只有写成 sympy 表达式的方程才会经过 `lambdify`。用 Python 函数写的约束（例如 `euler_beam.py` 里边界条件的 `lambda`，内部直接调用 `jacobian`、`hessian`）不受 `use_jet` 影响，仍用反向模式。
 
-### 4.4 实测效果
+### 4.5 实测效果
 
-以下数据在 A100 单卡上用案例脚本测得，每组跑 3 次取中位数，统计 Solver 日志里的每步耗时 `batch_cost`。动态图下 jet 的耗时容易受同机其他任务影响，所以动态图数据是一次只跑一个任务测得的。峰值显存统计的是 `Solver.train()` 期间的 `max_memory_allocated`。
+以下数据在 A100 单卡上用案例脚本测得，统计 Solver 日志里的每步耗时 `batch_cost`（中位数）。动态图下的耗时容易受同机其他任务和主进程所在 CPU 核的影响，所以每次只跑一个任务，并把进程固定在 GPU 所在 NUMA 节点的空闲核上。峰值显存统计的是 `Solver.train()` 期间的 `max_memory_allocated`。
 
-**euler_beam（四阶，100 个配点）：**
+**euler_beam（四阶，100 个配点）：** 每组跑 3 次。
 
 | | 反向 | `use_jet=true` |
 |---|---|---|
@@ -252,6 +290,20 @@ ppsci MESSAGE: Use jet for derivatives of MLP: {'x': 4}
 | CINN 峰值显存 | 1.57 MiB | 0.56 MiB |
 
 训练 1000 个 epoch 后，两种方式的 loss 和 L2Rel 处在同一水平。这个案例只有 PDE 约束走 jet，边界条件里的三阶导仍是反向。
+
+**biharmonic2d（二维四阶，含混合偏导 $u_{xxyy}$，8000 个内部配点）：** 统计默认配置中 1000 个 epoch 的 Adam 阶段（不含之后的 L-BFGS 阶段），每组跑 2 次。
+
+| | 反向 | `use_jet=true` |
+|---|---|---|
+| 动态图每步耗时 | 147.3 ms | 72.2 ms（快 2.04 倍） |
+| to_static + CINN 每步耗时 | 33.9 ms | 22.1 ms（快 1.53 倍） |
+| 动态图峰值显存 | 561 MiB | 249 MiB（低 56%） |
+| CINN 峰值显存 | 540 MiB | 248 MiB（低 54%） |
+| CINN 首个 iter 耗时（含编译） | 176 s | 93 s |
+
+1000 个 epoch 后四组的 loss 完全相同（0.01913）。这个案例的 9 个约束里，只有内部点的 PDE 残差走 jet，8 个边界约束是 Python 函数，仍然走反向。单看 PDE 残差这一项，训练一步从 86.0 ms 降到 15.4 ms（动态图），从 10.6 ms 降到 2.0 ms（CINN）。
+
+混合偏导改用多方向 jet 之前，$u_{xxyy}$ 要在 jet 的输出上再反向求两次导。按同样的方法测得，那时 to_static + CINN 下开启 `use_jet` 只快 1.23 倍，峰值显存反而比反向高 33%，首个 iter 耗时从 178 s 增加到 266 s；单看 PDE 残差这一项，动态图下开启 `use_jet` 反而慢 10%。
 
 **allen_cahn_causal（二阶）：** 最高只有二阶导，开启 `use_jet` 后会自动退回反向，耗时和显存与不开启时相同。为了验证阈值的合理性，我们把阈值临时改成 1，强制使用 jet：
 
@@ -266,11 +318,11 @@ ppsci MESSAGE: Use jet for derivatives of MLP: {'x': 4}
 
 **多输出、多方向的二阶方程，jet 仍可能更快。** 二维非定常 NS（`examples/cylinder/2d_unsteady` 的网络和方程，28 万配点）需要 u、v、p 对 t、x、y 的一阶导和对 x、y 的二阶导。我们通过 `lambdify` 强制使用 jet、并跳过多余的模型前向，在动态图下测得训练一步从 106.5 ms 降到 76.7 ms，峰值显存从 12159 MiB 降到 10680 MiB，残差相对误差 5e-6。
 原因是反向模式要调用 7 次 `paddle.grad`，而 jet 的六路数据共享同一次矩阵乘。
-这类方程目前仍会按阈值走反向；如果你的方程也是多输出、多方向，可以按 4.5 节的方法自己测一下。
+这类方程目前仍会按阈值走反向；如果你的方程也是多输出、多方向，可以像 allen_cahn_causal 那样，临时把 `ppsci/utils/symbolic.py` 里的阈值 `_JET_MIN_ORDER` 改成 1，自己测一下。
 
-### 4.5 建议
+### 4.6 建议
 
-- **三阶及以上导数（梁、板、KdV、Kuramoto–Sivashinsky 等）建议开启。** 先对比几百步的 loss 和最终指标，确认和反向一致后再长时间训练。
+- **三阶及以上导数（梁、板、KdV、Kuramoto–Sivashinsky 等）建议开启。** 含混合偏导的高阶方程（如二维 Biharmonic）同样适用。先对比几百步的 loss 和最终指标，确认和反向一致后再长时间训练。
 - **一、二阶方程不用开启**，开了也会自动退回反向。
 - **sin、sigmoid 激活的高阶方程只能用 jet。** Paddle 没有 `sin`、`cos`、`sigmoid` 的四阶反向算子（报错 `sin_triple_grad doesn't have any grad op`）。训练时还要在导数上再对参数反向一次，所以用嵌套反向时，三阶导数方程就训练不了。jet 只用到这些算子的一阶反向，所以可以训练。
 - **训练轨迹可能不完全相同。** jet 和反向的数值结果只差 fp32 舍入误差（相对误差 1e-7 量级），但这类误差会在训练中累积。在 allen_cahn_causal 上强制使用 jet 时，同一个 seed 下我们观察到过一次训练落入更差的区域，换一个 seed 则和反向一致。
@@ -304,9 +356,9 @@ Paddle 里真正的前向模式是 `paddle.incubate.autograd.forward_grad`，它
 
 | 位置 | 内容 |
 |---|---|
-| `ppsci/autodiff/jet.py` | `Jet` 数据结构和各种层的系数传播规则：线性层（含 `WeightNormLinear`、`RandomWeightFactorization`）、加减乘、拼接、tanh / sigmoid / sin / cos 激活、周期嵌入、Fourier 嵌入 |
+| `ppsci/autodiff/jet.py` | `Jet` 数据结构和各种层的系数传播规则：线性层（含 `WeightNormLinear`、`RandomWeightFactorization`）、加减乘、拼接、tanh / sigmoid / sin / cos 激活、周期嵌入、Fourier 嵌入；`Plan`、`make_plan` 负责选取求导方向，并给出从各方向 Taylor 系数读出混合偏导的权重 |
 | `ppsci/arch/mlp.py` | `MLP`、`PirateNet` 的 `forward_jet` 和 `jet_supported` |
-| `ppsci/utils/symbolic.py` | `JetNode`，以及 `lambdify(use_jet=...)` 里收集导数、插入 `JetNode` 的逻辑 |
+| `ppsci/utils/symbolic.py` | `JetNode`，以及 `lambdify(use_jet=...)` 里收集纯导数和混合偏导、插入 `JetNode` 的逻辑 |
 | `ppsci/utils/expression.py` | 有 `JetNode` 时跳过多余的模型前向 |
 | `ppsci/solver/solver.py`、`ppsci/utils/config.py` | `use_jet` 配置项 |
 
@@ -316,15 +368,15 @@ Paddle 里真正的前向模式是 `paddle.incubate.autograd.forward_grad`，它
 
 要让自定义模型使用 jet，需要实现两个方法：
 
-- `forward_jet(x_dict, derivatives)`：输入形如 `{"t": 1, "x": 2}` 的最高阶数，返回模型输出和各阶纯导数，键名与 `lambdify` 的命名一致，例如 `u`、`u__t`、`u__x__x`。可以参考 `MLP.forward_jet`，用 `jet.seed` 构造输入，用 `jet.linear`、`jet.activation` 等规则逐层传播，最后用 `jet.extract` 取出结果。
+- `forward_jet(x_dict, derivatives)`：`derivatives` 可以是形如 `{"t": 1, "x": 2}` 的各变量最高阶数，也可以是形如 `[("x", "x", "y", "y")]` 的导数列表，或者 `jet.make_plan` 生成的 `Plan`。返回模型输出和各个导数，键名与 `lambdify` 的命名一致，例如 `u`、`u__t`、`u__x__x__y__y`。可以参考 `MLP.forward_jet`，用 `jet.seed` 构造输入，用 `jet.linear`、`jet.activation` 等规则逐层传播，最后用 `jet.extract` 取出结果。模型内部只需要处理 `Jet`，不用关心方向和混合偏导，这些都由 `seed` 和 `extract` 完成。
 - `jet_supported()`：返回当前配置下 `forward_jet` 的结果是否与 `forward` 一致。返回 False 时会退回反向模式，所以对不确定的配置应返回 False。
 
 ### 6.3 尚未支持的部分
 
-- **混合偏导。** 混合偏导现在由反向模式在 jet 的输出上继续求导，没有用前向。二阶混合偏导可以由 $x$、$y$、$x+y$ 三个方向的二阶导数组合得出：$u_{xy} = \frac{1}{2}\left(\partial^2_{x+y} u - \partial^2_x u - \partial^2_y u\right)$。更高阶的混合偏导要用多元 Taylor 系数或更多方向组合，规则会复杂很多。
+- **混合偏导的方向数。** $m$ 个变量、$K$ 阶的方向数是 $\binom{K+m-1}{m-1}$，三维 4 阶时为 15 个，高维时增长很快。如果方程只需要偏导的某个固定组合（如 $\Delta^2 u$），可以只取恰好满足这个组合的方向（二维 $\Delta^2$ 只要 3 个方向），或者像 Forward Laplacian 那样把最高阶提前求和。
 - **更多激活函数。** silu、gelu、stan 等需要逐阶写出导数，或者实现一个通用的 Faà di Bruno 公式。
 - **输入、输出变换。** 需要为变换函数本身写传播规则。
-- **按代价自动选择。** 现在只按最高阶数选择是否使用 jet。第 4.4 节的 NS 例子说明，多输出、多方向的二阶方程也可能受益，更准确的判断需要综合考虑阶数、方向数和输出个数。
+- **按代价自动选择。** 现在只按最高阶数选择是否使用 jet。第 4.5 节的 NS 例子说明，多输出、多方向的二阶方程也可能受益，更准确的判断需要综合考虑阶数、方向数和输出个数。
 - **数值稳定性。** Taylor 系数带 $1/k!$ 归一化，阶数高、输入范围大时，需要检查 fp32 和 AMP 下的误差。
 
 ## 参考资料
