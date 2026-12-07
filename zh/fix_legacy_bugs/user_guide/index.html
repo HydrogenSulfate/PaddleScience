@@ -5210,7 +5210,7 @@
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.3 自动混合精度训练
+        2.3 编译加速⭐
       </span>
     </span>
   </a>
@@ -5218,10 +5218,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
+  <a href="#24-jet" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.4 梯度累加
+        2.4 jet 前向微分
       </span>
     </span>
   </a>
@@ -5232,7 +5232,7 @@
   <a href="#25" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.5 多任务学习
+        2.5 自动混合精度训练
       </span>
     </span>
   </a>
@@ -5243,7 +5243,7 @@
   <a href="#26" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.6 模型平均
+        2.6 梯度累加
       </span>
     </span>
   </a>
@@ -5251,10 +5251,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#27-callback" class="md-nav__link">
+  <a href="#27" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.7 回调函数(callback)
+        2.7 多任务学习
       </span>
     </span>
   </a>
@@ -5265,27 +5265,21 @@
   <a href="#28" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.8 编译加速⭐
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2.8 编译加速⭐">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#281-jet" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2.8.1 结合 jet 前向微分（实验性）
+        2.8 模型平均
       </span>
     </span>
   </a>
   
 </li>
         
-      </ul>
-    </nav>
+          <li class="md-nav__item">
+  <a href="#29-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.9 回调函数(callback)
+      </span>
+    </span>
+  </a>
   
 </li>
         
@@ -5810,7 +5804,7 @@
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.3 自动混合精度训练
+        2.3 编译加速⭐
       </span>
     </span>
   </a>
@@ -5818,10 +5812,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
+  <a href="#24-jet" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.4 梯度累加
+        2.4 jet 前向微分
       </span>
     </span>
   </a>
@@ -5832,7 +5826,7 @@
   <a href="#25" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.5 多任务学习
+        2.5 自动混合精度训练
       </span>
     </span>
   </a>
@@ -5843,7 +5837,7 @@
   <a href="#26" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.6 模型平均
+        2.6 梯度累加
       </span>
     </span>
   </a>
@@ -5851,10 +5845,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#27-callback" class="md-nav__link">
+  <a href="#27" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.7 回调函数(callback)
+        2.7 多任务学习
       </span>
     </span>
   </a>
@@ -5865,27 +5859,21 @@
   <a href="#28" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.8 编译加速⭐
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2.8 编译加速⭐">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#281-jet" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2.8.1 结合 jet 前向微分（实验性）
+        2.8 模型平均
       </span>
     </span>
   </a>
   
 </li>
         
-      </ul>
-    </nav>
+          <li class="md-nav__item">
+  <a href="#29-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.9 回调函数(callback)
+      </span>
+    </span>
+  </a>
   
 </li>
         
@@ -7035,160 +7023,17 @@
 
 TODO -->
 
-<h3 id="23">2.3 自动混合精度训练<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
-<p>接下来介绍如何正确使用 PaddleScience 的自动混合精度功能。自动混合精度的原理可以参考：<a href="https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/performance_improving/amp_cn.html#amp">Paddle-使用指南-性能调优-自动混合精度训练（AMP）</a>。</p>
-<p>若想在训练中启用自动混合精度，则可以选择下面的几种方式之一。<code>O1</code> 为自动混合精度，<code>O2</code> 为更激进的纯 fp16 训练模式，一般推荐使用 <code>O1</code>。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_12_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以通过命令行指定 <code>use_amp</code>、<code>amp_level</code> 再执行训练/评估命令即可，免去修改案例代码。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_amp<span class="o">=</span>True<span class="w"> </span><span class="nv">amp_level</span><span class="o">=</span>O1</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>实例化 <code>Solver</code> 时加上 2 个参数: <code>use_amp=True</code>, <code>amp_level="O1"</code>(或<code>amp_level="O2"</code>)。如代码中高亮行所示，通过指定 <code>use_amp=True</code>，开启自动混合精度功能，接着再设置 <code>amp_level="O1"</code>，指定混合精度所用的模式。</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="c1"># initialize solver</span>
-</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-62-3"><a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-62-4"><a id="__codelineno-62-4" name="__codelineno-62-4" href="#__codelineno-62-4"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-62-5"><a id="__codelineno-62-5" name="__codelineno-62-5" href="#__codelineno-62-5"></a><span class="hll">    <span class="n">use_amp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-62-6"><a id="__codelineno-62-6" name="__codelineno-62-6" href="#__codelineno-62-6"></a><span class="hll">    <span class="n">amp_level</span><span class="o">=</span><span class="s2">"O1"</span><span class="p">,</span> <span class="c1"># or amp_level="O2"</span>
-</span></span><span id="__span-62-7"><a id="__codelineno-62-7" name="__codelineno-62-7" href="#__codelineno-62-7"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<h3 id="24">2.4 梯度累加<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
-<p>接下来介绍如何正确使用 PaddleScience 的梯度累加功能。梯度累加的原理可以参考：<a href="https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/performance_improving/amp_cn.html#dongtaituxiashiyongtiduleijia">Paddle-使用指南-性能调优-自动混合精度训练（AMP）-动态图下使用梯度累加</a>。</p>
-<p>实例化 <code>Solver</code> 时指定 <code>update_freq</code> 参数为大于 1 的正整数即可。如代码中高亮行所示，<code>update_freq</code> 可以设置为 2 或者更大的整数，推荐使用 2、4、8，此时对于训练任务来说，全局 <code>batch size</code> 等价于 <code>update_freq * batch size</code>。梯度累加方法在大多数场景中能够让间接地扩大每个 batch 内的样本数量，从而让每个 batch 分布更接近真实数据分布，提升训练任务的性能。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_13_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.update_freq</code> 再执行即可，免去修改案例代码。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.update_freq<span class="o">=</span><span class="m">2</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="c1"># initialize solver</span>
-</span><span id="__span-64-2"><a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-64-3"><a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-64-4"><a id="__codelineno-64-4" name="__codelineno-64-4" href="#__codelineno-64-4"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-64-5"><a id="__codelineno-64-5" name="__codelineno-64-5" href="#__codelineno-64-5"></a><span class="hll">    <span class="n">update_freq</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="c1"># or 4, 8</span>
-</span></span><span id="__span-64-6"><a id="__codelineno-64-6" name="__codelineno-64-6" href="#__codelineno-64-6"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<h3 id="25">2.5 多任务学习<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
-<p>在机理驱动、数理融合场景中，往往会同时优化多个损失项，如控制方程残差损失、（初）边值条件损失等。在训练过程中这些损失项对参数的梯度方向可能会互相冲突，阻碍训练精度收敛，而这正是多任务学习方法能解决的问题。因此 PaddleScience 在多任务学习模块中引入了几种常见的算法，其主要通过对不同任务的权重或产生的梯度进行调整，从而缓解该问题，最终提升模型收敛精度。下面以 <a href=".././api/loss/mtl/#ppsci.loss.mtl.Relobralo"><code>Relobralo</code></a> 算法进行举例，使用方式如下：</p>
-<ol>
-<li>
-<p>实例化一个多任务学习方法的对象</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ppsci.loss</span><span class="w"> </span><span class="kn">import</span> <span class="n">mtl</span>
-</span><span id="__span-65-2"><a id="__codelineno-65-2" name="__codelineno-65-2" href="#__codelineno-65-2"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-65-3"><a id="__codelineno-65-3" name="__codelineno-65-3" href="#__codelineno-65-3"></a><span class="hll"><span class="n">num_losses</span> <span class="o">=</span> <span class="mi">2</span> <span class="c1"># number of losses to be optimized</span>
-</span></span><span id="__span-65-4"><a id="__codelineno-65-4" name="__codelineno-65-4" href="#__codelineno-65-4"></a><span class="n">loss_aggregator</span> <span class="o">=</span> <span class="n">mtl</span><span class="o">.</span><span class="n">Relobralo</span><span class="p">(</span><span class="n">num_losses</span><span class="p">)</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>将该对象作为 <code>Solver</code> 的实例化参数之一传入</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-66-2"><a id="__codelineno-66-2" name="__codelineno-66-2" href="#__codelineno-66-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-66-3"><a id="__codelineno-66-3" name="__codelineno-66-3" href="#__codelineno-66-3"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-66-4"><a id="__codelineno-66-4" name="__codelineno-66-4" href="#__codelineno-66-4"></a><span class="hll">    <span class="n">loss_aggregator</span><span class="o">=</span><span class="n">loss_aggregator</span><span class="p">,</span>
-</span></span><span id="__span-66-5"><a id="__codelineno-66-5" name="__codelineno-66-5" href="#__codelineno-66-5"></a><span class="p">)</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>启动训练，训练过程中 <code>loss_aggregator</code> 会自动对获取到的多个损失项应用对应的多任务学习方法进行优化</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-</span></code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">影响说明</p>
-<p>个别多任务学习方法（如weight based method）可能会改变<strong>训练过程</strong>中损失函数的计算方式，但仅限于影响训练过程，模型<strong>评估过程</strong>的损失计算方式保持不变。</p>
-</div>
-</li>
-</ol>
-<h3 id="26">2.6 模型平均<a class="headerlink" href="#26" title="Permanent link">&para;</a></h3>
-<p>模型平均是一种成本较低的模型集成方法，主要原理是将训练过程中的多个模型权重快照进行加权平均，这一“平均模型”相比单个 epoch 训练得到的模型可能具有更好的泛化性。</p>
-<p>PaddleScience 内置了两种模型平均方法：<a href=".././api/utils/ema/#ppsci.utils.ema.StochasticWeightAverage">Stochastic weight averaging(SWA)</a> 和 <a href=".././api/utils/ema/#ppsci.utils.ema.ExponentialMovingAverage">Exponential moving average(EMA)</a>，若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.swa</code> 或 <code>TRAIN.ema</code> 相关的几个必要参数，再执行即可。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">EMA</label><label for="__tabbed_14_2">SWA</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a>python<span class="w"> </span>example.py<span class="w"> </span>TRAIN.epochs<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (1)</span>
-</span><span id="__span-68-2"><a id="__codelineno-68-2" name="__codelineno-68-2" href="#__codelineno-68-2"></a><span class="w">   </span>TRAIN.ema.use_ema<span class="o">=</span>True<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (2)</span>
-</span><span id="__span-68-3"><a id="__codelineno-68-3" name="__codelineno-68-3" href="#__codelineno-68-3"></a><span class="w">   </span>TRAIN.ema.decay<span class="o">=</span><span class="m">0</span>.99<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (3)</span>
-</span><span id="__span-68-4"><a id="__codelineno-68-4" name="__codelineno-68-4" href="#__codelineno-68-4"></a><span class="w">   </span>TRAIN.ema.avg_freq<span class="o">=</span><span class="m">1</span><span class="w">  </span><span class="c1"># (4)</span>
-</span></code></pre></div>
-<ol>
-<li>假设训练轮数为 100</li>
-<li>开启 EMA 功能</li>
-<li>设置指数平均衰减系数为 0.99</li>
-<li>设置平均间隔为 1 个 epoch</li>
-</ol>
-</div>
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>python<span class="w"> </span>example.py<span class="w"> </span>TRAIN.epochs<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (1)</span>
-</span><span id="__span-69-2"><a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a><span class="w">   </span>TRAIN.swa.use_swa<span class="o">=</span>True<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (2)</span>
-</span><span id="__span-69-3"><a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a><span class="w">   </span>TRAIN.swa.avg_freq<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (3)</span>
-</span><span id="__span-69-4"><a id="__codelineno-69-4" name="__codelineno-69-4" href="#__codelineno-69-4"></a><span class="w">   </span>TRAIN.swa.avg_range<span class="o">=[</span><span class="m">75</span>,100<span class="o">]</span><span class="w">  </span><span class="c1"># (4)</span>
-</span></code></pre></div>
-<ol>
-<li>假设训练轮数为 100</li>
-<li>开启 SWA 功能</li>
-<li>设置平均间隔为 1 个 epoch</li>
-<li>设置平均的起始和终止 epoch 为 75 至 100</li>
-</ol>
-</div>
-</div>
-</div>
-<h3 id="27-callback">2.7 回调函数(callback)<a class="headerlink" href="#27-callback" title="Permanent link">&para;</a></h3>
-<p>在深度学习模型的训练过程中，能够在特定的时机执行自定义逻辑是非常有用的。PaddleScience 的 <code>Solver</code> 类提供了一种相对灵活的机制，允许用户在<strong>训练的不同阶段</strong>注册和调用回调函数。</p>
-<p>具体地，我们提供了如下四种注册回调函数的接口：</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_epoch_begin</span> <span class="c1"># 在每个 epoch 开始时调用</span>
-</span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_epoch_end</span> <span class="c1"># 在每个 epoch 结束时调用</span>
-</span><span id="__span-70-3"><a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_iter_begin</span> <span class="c1"># 在每个 iteration 开始时调用</span>
-</span><span id="__span-70-4"><a id="__codelineno-70-4" name="__codelineno-70-4" href="#__codelineno-70-4"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_iter_end</span> <span class="c1"># 在每个 iteration 结束时调用</span>
-</span></code></pre></div>
-<p>它们在训练过程中的调用时机如下示例所示：</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="k">for</span> <span class="n">epoch_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_epochs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-</span><span id="__span-71-2"><a id="__codelineno-71-2" name="__codelineno-71-2" href="#__codelineno-71-2"></a>    <span class="c1"># train one epoch...</span>
-</span><span id="__span-71-3"><a id="__codelineno-71-3" name="__codelineno-71-3" href="#__codelineno-71-3"></a><span class="hll">    <span class="n">_invoke_callbacks_on_epoch_begin</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_epoch_begin 注册的回调函数</span>
-</span></span><span id="__span-71-4"><a id="__codelineno-71-4" name="__codelineno-71-4" href="#__codelineno-71-4"></a>
-</span><span id="__span-71-5"><a id="__codelineno-71-5" name="__codelineno-71-5" href="#__codelineno-71-5"></a>    <span class="k">for</span> <span class="n">iter_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_iters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-71-6"><a id="__codelineno-71-6" name="__codelineno-71-6" href="#__codelineno-71-6"></a><span class="hll">        <span class="n">_invoke_callbacks_on_iter_begin</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_iter_begin 注册的回调函数</span>
-</span></span><span id="__span-71-7"><a id="__codelineno-71-7" name="__codelineno-71-7" href="#__codelineno-71-7"></a>        <span class="c1"># train one iteration...</span>
-</span><span id="__span-71-8"><a id="__codelineno-71-8" name="__codelineno-71-8" href="#__codelineno-71-8"></a><span class="hll">        <span class="n">_invoke_callbacks_on_iter_end</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_iter_end 注册的回调函数</span>
-</span></span><span id="__span-71-9"><a id="__codelineno-71-9" name="__codelineno-71-9" href="#__codelineno-71-9"></a>
-</span><span id="__span-71-10"><a id="__codelineno-71-10" name="__codelineno-71-10" href="#__codelineno-71-10"></a><span class="hll">    <span class="n">_invoke_callbacks_on_epoch_end</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_epoch_end 注册的回调函数</span>
-</span></span></code></pre></div>
-<p>以 <code>examples/fsi/viv.py</code> 为例，假设希望在训练时，每隔 100 个 epoch 打印出方程中的可学习参数 <code>k1</code>, <code>k2</code>，那么可以按照如下示例代码，添加回调函数：</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="c1"># initialize solver</span>
-</span><span id="__span-72-2"><a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-72-3"><a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a>    <span class="n">model</span><span class="p">,</span>
-</span><span id="__span-72-4"><a id="__codelineno-72-4" name="__codelineno-72-4" href="#__codelineno-72-4"></a>    <span class="n">constraint</span><span class="p">,</span>
-</span><span id="__span-72-5"><a id="__codelineno-72-5" name="__codelineno-72-5" href="#__codelineno-72-5"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
-</span><span id="__span-72-6"><a id="__codelineno-72-6" name="__codelineno-72-6" href="#__codelineno-72-6"></a>    <span class="n">equation</span><span class="o">=</span><span class="n">equation</span><span class="p">,</span>
-</span><span id="__span-72-7"><a id="__codelineno-72-7" name="__codelineno-72-7" href="#__codelineno-72-7"></a>    <span class="n">validator</span><span class="o">=</span><span class="n">validator</span><span class="p">,</span>
-</span><span id="__span-72-8"><a id="__codelineno-72-8" name="__codelineno-72-8" href="#__codelineno-72-8"></a>    <span class="n">visualizer</span><span class="o">=</span><span class="n">visualizer</span><span class="p">,</span>
-</span><span id="__span-72-9"><a id="__codelineno-72-9" name="__codelineno-72-9" href="#__codelineno-72-9"></a>    <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
-</span><span id="__span-72-10"><a id="__codelineno-72-10" name="__codelineno-72-10" href="#__codelineno-72-10"></a><span class="p">)</span>
-</span><span id="__span-72-11"><a id="__codelineno-72-11" name="__codelineno-72-11" href="#__codelineno-72-11"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">show_learnable_params</span><span class="p">(</span><span class="n">slv</span><span class="p">):</span>
-</span></span><span id="__span-72-12"><a id="__codelineno-72-12" name="__codelineno-72-12" href="#__codelineno-72-12"></a><span class="hll">    <span class="k">if</span> <span class="n">slv</span><span class="o">.</span><span class="n">global_step</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-</span></span><span id="__span-72-13"><a id="__codelineno-72-13" name="__codelineno-72-13" href="#__codelineno-72-13"></a><span class="hll">        <span class="n">ppsci</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k1</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k2</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span></span><span id="__span-72-14"><a id="__codelineno-72-14" name="__codelineno-72-14" href="#__codelineno-72-14"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">register_callback_on_iter_begin</span><span class="p">(</span><span class="n">show_learnable_params</span><span class="p">)</span>
-</span></span></code></pre></div>
-<h3 id="28">2.8 编译加速⭐<a class="headerlink" href="#28" title="Permanent link">&para;</a></h3>
+<h3 id="23">2.3 编译加速⭐<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">实验性功能</p>
 <p>当前 <code>to_static + full_graph</code> 仍属于实验性功能。大多数通过 Hydra 接收 <code>cfg</code> 的案例已经可以直接在命令行切换，但不同模型、算子和 Paddle 版本的可编译能力并不完全一致。使用前应先与动态图结果比较 loss 和最终指标，并为回退到 <code>full_graph=False</code> 或 <code>to_static=False</code> 预留方案。</p>
 </div>
 <p>PaddleScience 的 <code>Solver</code> 支持通过配置开启 Paddle JIT 静态图和 CINN 编译：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True</ins>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True</ins>
 </span></code></pre></div>
 <p>也可以在 YAML 中固定配置：</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="nt">to_static</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a><span class="nt">full_graph</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="nt">to_static</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a><span class="nt">full_graph</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
 <p>两种整图模式的区别如下：</p>
 <table>
@@ -7223,8 +7068,8 @@ TODO -->
 </ul>
 <p>首次运行需要执行图转换和 CINN 编译，耗时可能显著高于一次普通迭代；后续相同配置和 shape 通常可以复用编译结果。若日志出现大量 pattern rewrite、shape 推断警告或 CINN fallback，应先确认结果正确，再评估实际加速效果。</p>
 <p>以 <a href=".././examples/spinn/">SPINN</a> 案例（Helmholtz3D）为例，在原有训练命令后追加两个参数即可开启：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="nb">cd</span><span class="w"> </span>examples/spinn
-</span><span id="__span-75-2"><a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a>python<span class="w"> </span>helmholtz3d.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True</ins>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="nb">cd</span><span class="w"> </span>examples/spinn
+</span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>python<span class="w"> </span>helmholtz3d.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True</ins>
 </span></code></pre></div>
 <p>下表是该案例按默认配置（50 个 epoch，共 50000 个 iter）训练时，两种模式的对比。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914：</p>
 <table>
@@ -7276,14 +7121,14 @@ TODO -->
 </ul>
 <p>加速幅度与模型结构和算子组成密切相关，其它案例的提升可能明显不同，应以实测为准。</p>
 <p>建议按以下顺序排查和回退：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="c1"># 1. 首次尝试完整静态图</span>
-</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True
-</span><span id="__span-76-3"><a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a>
-</span><span id="__span-76-4"><a id="__codelineno-76-4" name="__codelineno-76-4" href="#__codelineno-76-4"></a><span class="c1"># 2. 若遇到图打断、不支持算子或编译器错误，先关闭 full_graph</span>
-</span><span id="__span-76-5"><a id="__codelineno-76-5" name="__codelineno-76-5" href="#__codelineno-76-5"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>False
-</span><span id="__span-76-6"><a id="__codelineno-76-6" name="__codelineno-76-6" href="#__codelineno-76-6"></a>
-</span><span id="__span-76-7"><a id="__codelineno-76-7" name="__codelineno-76-7" href="#__codelineno-76-7"></a><span class="c1"># 3. 若 SOT/PIR 路径仍不兼容，再回退到动态图</span>
-</span><span id="__span-76-8"><a id="__codelineno-76-8" name="__codelineno-76-8" href="#__codelineno-76-8"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>False
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="c1"># 1. 首次尝试完整静态图</span>
+</span><span id="__span-64-2"><a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True
+</span><span id="__span-64-3"><a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a>
+</span><span id="__span-64-4"><a id="__codelineno-64-4" name="__codelineno-64-4" href="#__codelineno-64-4"></a><span class="c1"># 2. 若遇到图打断、不支持算子或编译器错误，先关闭 full_graph</span>
+</span><span id="__span-64-5"><a id="__codelineno-64-5" name="__codelineno-64-5" href="#__codelineno-64-5"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>False
+</span><span id="__span-64-6"><a id="__codelineno-64-6" name="__codelineno-64-6" href="#__codelineno-64-6"></a>
+</span><span id="__span-64-7"><a id="__codelineno-64-7" name="__codelineno-64-7" href="#__codelineno-64-7"></a><span class="c1"># 3. 若 SOT/PIR 路径仍不兼容，再回退到动态图</span>
+</span><span id="__span-64-8"><a id="__codelineno-64-8" name="__codelineno-64-8" href="#__codelineno-64-8"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>False
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -7296,13 +7141,17 @@ TODO -->
 <li>自定义多阶段训练脚本可能自行修改 <code>to_static</code> 或 optimizer 配置，应以对应案例文档和代码为准。</li>
 </ul>
 </div>
-<h4 id="281-jet">2.8.1 结合 jet 前向微分（实验性）<a class="headerlink" href="#281-jet" title="Permanent link">&para;</a></h4>
+<h3 id="24-jet">2.4 jet 前向微分<a class="headerlink" href="#24-jet" title="Permanent link">&para;</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">实验性功能</p>
 <p><code>use_jet</code> 是实验性功能，默认关闭。开启后请先对比几百步的 loss 和最终指标，确认与默认的反向微分一致后再长时间训练。</p>
 </div>
-<p>PINN 的高阶导数默认通过多次嵌套 <code>paddle.grad</code> 计算，每求一阶都要在上一阶的反向图上再做一次反向，阶数越高，计算图越大。PaddleScience 实验性地支持了基于 jet（Taylor-mode）的前向微分：模型输出对输入坐标的各阶导数，包括纯导数（如 <code>u__x__x__x__x</code>）和混合偏导（如 <code>u__x__x__y__y</code>），可以在一次前向中全部算出，对参数的梯度仍走反向。它和 <code>to_static + full_graph</code> 编译优化可以同时开启：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True<span class="w"> </span><span class="nv">use_jet</span><span class="o">=</span>True</ins>
+<p>PINN 的高阶导数默认通过多次嵌套 <code>paddle.grad</code> 计算，每求一阶都要在上一阶的反向图上再做一次反向，阶数越高，计算图越大。PaddleScience 实验性地支持了基于 jet（Taylor-mode）的前向微分：模型输出对输入坐标的各阶导数，包括纯导数（如 <code>u__x__x__x__x</code>）和混合偏导（如 <code>u__x__x__y__y</code>），可以在一次前向中全部算出，对参数的梯度仍走反向。</p>
+<p>它和 2.3 节的编译优化相互独立，单独开启即可：</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_jet<span class="o">=</span>True</ins>
+</span></code></pre></div>
+<p>两者也可以同时开启：</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True<span class="w"> </span><span class="nv">use_jet</span><span class="o">=</span>True</ins>
 </span></code></pre></div>
 <p><code>use_jet</code> 的作用范围：</p>
 <ul>
@@ -7310,7 +7159,7 @@ TODO -->
 <li>目前 <code>MLP</code> 和 <code>PirateNet</code> 支持 jet，激活函数限于 tanh、sigmoid、silu、sin、cos、siren、identity。模型不支持时，会打印提示并自动退回反向微分。</li>
 <li>只在方程的最高阶导数不低于 3 阶时才会启用；一、二阶导数用反向微分通常更快。混合偏导不需要额外处理：开启后，<code>lambdify</code> 会为涉及混合偏导的变量选一组求导方向，沿每个方向各做一次 jet，再把各方向的 Taylor 系数加权组合，得到 <span class="arithmatex">\(u_{xxyy}\)</span> 这类混合偏导。</li>
 </ul>
-<p>下表是 <a href=".././examples/euler_beam/">Euler Beam</a>（四阶）和 <a href=".././examples/biharmonic2d/">Biharmonic2D</a>（二维四阶）两个案例在三种模式下的对比。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914。Euler Beam 训练 2000 个 epoch 并关闭训练中评估，每种模式跑 3 次；Biharmonic2D 只统计默认配置中 1000 个 epoch 的 Adam 阶段，不含之后的 L-BFGS 阶段，每种模式跑 2 次。单步耗时取日志中稳定后 <code>batch_cost</code> 的中位数，峰值显存为训练期间的 <code>max_memory_allocated</code>。动态图的单步耗时对主进程所在的 CPU 核比较敏感，测试时把进程固定在了 GPU 所在 NUMA 节点的空闲核上。</p>
+<p>下表是 <a href=".././examples/euler_beam/">Euler Beam</a>（四阶）和 <a href=".././examples/biharmonic2d/">Biharmonic2D</a>（二维四阶）两个案例在三种模式下的对比，表格里的耗时和显存都是编译优化开启时的数字。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914。Euler Beam 训练 2000 个 epoch 并关闭训练中评估，每种模式跑 3 次；Biharmonic2D 只统计默认配置中 1000 个 epoch 的 Adam 阶段，不含之后的 L-BFGS 阶段，每种模式跑 2 次。单步耗时取日志中稳定后 <code>batch_cost</code> 的中位数，峰值显存为训练期间的 <code>max_memory_allocated</code>。动态图的单步耗时对主进程所在的 CPU 核比较敏感，测试时把进程固定在了 GPU 所在 NUMA 节点的空闲核上。</p>
 <table>
 <thead>
 <tr>
@@ -7404,7 +7253,155 @@ TODO -->
   </p>
 <figcaption>gPINN 1D Poisson 的验证误差随训练时间的变化（默认配置 20000 个 epoch，每 1000 个 epoch 评估一次，横轴不含编译耗时）</figcaption>
 </figure>
-<p>jet 前向微分的原理、适用范围和更多实测数据，可参考 <code>examples/forward_reverse_ad.md</code>。</p>
+<p><code>examples/gpinn/poisson_1d.py</code>（三阶）同样受益。这个案例原先把试探解 <span class="arithmatex">\(u = x + \tanh(x)\tanh(\pi - x)N(x)\)</span> 写成模型的输出变换，导致 jet 被判定为不支持；把试探解改写成 sympy 表达式传给方程后，方程对整个表达式求导，网络输出 <span class="arithmatex">\(N\)</span> 的导数阶数不变（<span class="arithmatex">\(\le 3\)</span>），jet 得以启用，案例的残差和验证误差与改写前一致。</p>
+<figure>
+<p><a class="glightbox" data-type="image" href="../images/overview/gpinn_jet_speedup.png"><img alt="gPINN validation error vs. training time" loading="lazy" src="../images/overview/gpinn_jet_speedup.png" /></a>
+  </p>
+<figcaption>gPINN 1D Poisson 的验证误差随训练时间的变化（默认配置 20000 个 epoch，每 1000 个 epoch 评估一次，横轴不含编译耗时）</figcaption>
+</figure>
+<h3 id="25">2.5 自动混合精度训练<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
+<p>接下来介绍如何正确使用 PaddleScience 的自动混合精度功能。自动混合精度的原理可以参考：<a href="https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/performance_improving/amp_cn.html#amp">Paddle-使用指南-性能调优-自动混合精度训练（AMP）</a>。</p>
+<p>若想在训练中启用自动混合精度，则可以选择下面的几种方式之一。<code>O1</code> 为自动混合精度，<code>O2</code> 为更激进的纯 fp16 训练模式，一般推荐使用 <code>O1</code>。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_12_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以通过命令行指定 <code>use_amp</code>、<code>amp_level</code> 再执行训练/评估命令即可，免去修改案例代码。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_amp<span class="o">=</span>True<span class="w"> </span><span class="nv">amp_level</span><span class="o">=</span>O1</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>实例化 <code>Solver</code> 时加上 2 个参数: <code>use_amp=True</code>, <code>amp_level="O1"</code>(或<code>amp_level="O2"</code>)。如代码中高亮行所示，通过指定 <code>use_amp=True</code>，开启自动混合精度功能，接着再设置 <code>amp_level="O1"</code>，指定混合精度所用的模式。</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="c1"># initialize solver</span>
+</span><span id="__span-68-2"><a id="__codelineno-68-2" name="__codelineno-68-2" href="#__codelineno-68-2"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-68-3"><a id="__codelineno-68-3" name="__codelineno-68-3" href="#__codelineno-68-3"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-68-4"><a id="__codelineno-68-4" name="__codelineno-68-4" href="#__codelineno-68-4"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-68-5"><a id="__codelineno-68-5" name="__codelineno-68-5" href="#__codelineno-68-5"></a><span class="hll">    <span class="n">use_amp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-68-6"><a id="__codelineno-68-6" name="__codelineno-68-6" href="#__codelineno-68-6"></a><span class="hll">    <span class="n">amp_level</span><span class="o">=</span><span class="s2">"O1"</span><span class="p">,</span> <span class="c1"># or amp_level="O2"</span>
+</span></span><span id="__span-68-7"><a id="__codelineno-68-7" name="__codelineno-68-7" href="#__codelineno-68-7"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="26">2.6 梯度累加<a class="headerlink" href="#26" title="Permanent link">&para;</a></h3>
+<p>接下来介绍如何正确使用 PaddleScience 的梯度累加功能。梯度累加的原理可以参考：<a href="https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/performance_improving/amp_cn.html#dongtaituxiashiyongtiduleijia">Paddle-使用指南-性能调优-自动混合精度训练（AMP）-动态图下使用梯度累加</a>。</p>
+<p>实例化 <code>Solver</code> 时指定 <code>update_freq</code> 参数为大于 1 的正整数即可。如代码中高亮行所示，<code>update_freq</code> 可以设置为 2 或者更大的整数，推荐使用 2、4、8，此时对于训练任务来说，全局 <code>batch size</code> 等价于 <code>update_freq * batch size</code>。梯度累加方法在大多数场景中能够让间接地扩大每个 batch 内的样本数量，从而让每个 batch 分布更接近真实数据分布，提升训练任务的性能。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_13_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.update_freq</code> 再执行即可，免去修改案例代码。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.update_freq<span class="o">=</span><span class="m">2</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="c1"># initialize solver</span>
+</span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-70-3"><a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-70-4"><a id="__codelineno-70-4" name="__codelineno-70-4" href="#__codelineno-70-4"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-70-5"><a id="__codelineno-70-5" name="__codelineno-70-5" href="#__codelineno-70-5"></a><span class="hll">    <span class="n">update_freq</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="c1"># or 4, 8</span>
+</span></span><span id="__span-70-6"><a id="__codelineno-70-6" name="__codelineno-70-6" href="#__codelineno-70-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="27">2.7 多任务学习<a class="headerlink" href="#27" title="Permanent link">&para;</a></h3>
+<p>在机理驱动、数理融合场景中，往往会同时优化多个损失项，如控制方程残差损失、（初）边值条件损失等。在训练过程中这些损失项对参数的梯度方向可能会互相冲突，阻碍训练精度收敛，而这正是多任务学习方法能解决的问题。因此 PaddleScience 在多任务学习模块中引入了几种常见的算法，其主要通过对不同任务的权重或产生的梯度进行调整，从而缓解该问题，最终提升模型收敛精度。下面以 <a href=".././api/loss/mtl/#ppsci.loss.mtl.Relobralo"><code>Relobralo</code></a> 算法进行举例，使用方式如下：</p>
+<ol>
+<li>
+<p>实例化一个多任务学习方法的对象</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ppsci.loss</span><span class="w"> </span><span class="kn">import</span> <span class="n">mtl</span>
+</span><span id="__span-71-2"><a id="__codelineno-71-2" name="__codelineno-71-2" href="#__codelineno-71-2"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-71-3"><a id="__codelineno-71-3" name="__codelineno-71-3" href="#__codelineno-71-3"></a><span class="hll"><span class="n">num_losses</span> <span class="o">=</span> <span class="mi">2</span> <span class="c1"># number of losses to be optimized</span>
+</span></span><span id="__span-71-4"><a id="__codelineno-71-4" name="__codelineno-71-4" href="#__codelineno-71-4"></a><span class="n">loss_aggregator</span> <span class="o">=</span> <span class="n">mtl</span><span class="o">.</span><span class="n">Relobralo</span><span class="p">(</span><span class="n">num_losses</span><span class="p">)</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>将该对象作为 <code>Solver</code> 的实例化参数之一传入</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-72-2"><a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-72-3"><a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-72-4"><a id="__codelineno-72-4" name="__codelineno-72-4" href="#__codelineno-72-4"></a><span class="hll">    <span class="n">loss_aggregator</span><span class="o">=</span><span class="n">loss_aggregator</span><span class="p">,</span>
+</span></span><span id="__span-72-5"><a id="__codelineno-72-5" name="__codelineno-72-5" href="#__codelineno-72-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>启动训练，训练过程中 <code>loss_aggregator</code> 会自动对获取到的多个损失项应用对应的多任务学习方法进行优化</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">影响说明</p>
+<p>个别多任务学习方法（如weight based method）可能会改变<strong>训练过程</strong>中损失函数的计算方式，但仅限于影响训练过程，模型<strong>评估过程</strong>的损失计算方式保持不变。</p>
+</div>
+</li>
+</ol>
+<h3 id="28">2.8 模型平均<a class="headerlink" href="#28" title="Permanent link">&para;</a></h3>
+<p>模型平均是一种成本较低的模型集成方法，主要原理是将训练过程中的多个模型权重快照进行加权平均，这一“平均模型”相比单个 epoch 训练得到的模型可能具有更好的泛化性。</p>
+<p>PaddleScience 内置了两种模型平均方法：<a href=".././api/utils/ema/#ppsci.utils.ema.StochasticWeightAverage">Stochastic weight averaging(SWA)</a> 和 <a href=".././api/utils/ema/#ppsci.utils.ema.ExponentialMovingAverage">Exponential moving average(EMA)</a>，若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.swa</code> 或 <code>TRAIN.ema</code> 相关的几个必要参数，再执行即可。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">EMA</label><label for="__tabbed_14_2">SWA</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a>python<span class="w"> </span>example.py<span class="w"> </span>TRAIN.epochs<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (1)</span>
+</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a><span class="w">   </span>TRAIN.ema.use_ema<span class="o">=</span>True<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (2)</span>
+</span><span id="__span-74-3"><a id="__codelineno-74-3" name="__codelineno-74-3" href="#__codelineno-74-3"></a><span class="w">   </span>TRAIN.ema.decay<span class="o">=</span><span class="m">0</span>.99<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (3)</span>
+</span><span id="__span-74-4"><a id="__codelineno-74-4" name="__codelineno-74-4" href="#__codelineno-74-4"></a><span class="w">   </span>TRAIN.ema.avg_freq<span class="o">=</span><span class="m">1</span><span class="w">  </span><span class="c1"># (4)</span>
+</span></code></pre></div>
+<ol>
+<li>假设训练轮数为 100</li>
+<li>开启 EMA 功能</li>
+<li>设置指数平均衰减系数为 0.99</li>
+<li>设置平均间隔为 1 个 epoch</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a>python<span class="w"> </span>example.py<span class="w"> </span>TRAIN.epochs<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (1)</span>
+</span><span id="__span-75-2"><a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="w">   </span>TRAIN.swa.use_swa<span class="o">=</span>True<span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (2)</span>
+</span><span id="__span-75-3"><a id="__codelineno-75-3" name="__codelineno-75-3" href="#__codelineno-75-3"></a><span class="w">   </span>TRAIN.swa.avg_freq<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\ </span><span class="w"> </span><span class="c1"># (3)</span>
+</span><span id="__span-75-4"><a id="__codelineno-75-4" name="__codelineno-75-4" href="#__codelineno-75-4"></a><span class="w">   </span>TRAIN.swa.avg_range<span class="o">=[</span><span class="m">75</span>,100<span class="o">]</span><span class="w">  </span><span class="c1"># (4)</span>
+</span></code></pre></div>
+<ol>
+<li>假设训练轮数为 100</li>
+<li>开启 SWA 功能</li>
+<li>设置平均间隔为 1 个 epoch</li>
+<li>设置平均的起始和终止 epoch 为 75 至 100</li>
+</ol>
+</div>
+</div>
+</div>
+<h3 id="29-callback">2.9 回调函数(callback)<a class="headerlink" href="#29-callback" title="Permanent link">&para;</a></h3>
+<p>在深度学习模型的训练过程中，能够在特定的时机执行自定义逻辑是非常有用的。PaddleScience 的 <code>Solver</code> 类提供了一种相对灵活的机制，允许用户在<strong>训练的不同阶段</strong>注册和调用回调函数。</p>
+<p>具体地，我们提供了如下四种注册回调函数的接口：</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_epoch_begin</span> <span class="c1"># 在每个 epoch 开始时调用</span>
+</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_epoch_end</span> <span class="c1"># 在每个 epoch 结束时调用</span>
+</span><span id="__span-76-3"><a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_iter_begin</span> <span class="c1"># 在每个 iteration 开始时调用</span>
+</span><span id="__span-76-4"><a id="__codelineno-76-4" name="__codelineno-76-4" href="#__codelineno-76-4"></a><span class="n">Solver</span><span class="o">.</span><span class="n">register_callback_on_iter_end</span> <span class="c1"># 在每个 iteration 结束时调用</span>
+</span></code></pre></div>
+<p>它们在训练过程中的调用时机如下示例所示：</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="k">for</span> <span class="n">epoch_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_epochs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="__span-77-2"><a id="__codelineno-77-2" name="__codelineno-77-2" href="#__codelineno-77-2"></a>    <span class="c1"># train one epoch...</span>
+</span><span id="__span-77-3"><a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a><span class="hll">    <span class="n">_invoke_callbacks_on_epoch_begin</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_epoch_begin 注册的回调函数</span>
+</span></span><span id="__span-77-4"><a id="__codelineno-77-4" name="__codelineno-77-4" href="#__codelineno-77-4"></a>
+</span><span id="__span-77-5"><a id="__codelineno-77-5" name="__codelineno-77-5" href="#__codelineno-77-5"></a>    <span class="k">for</span> <span class="n">iter_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_iters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-77-6"><a id="__codelineno-77-6" name="__codelineno-77-6" href="#__codelineno-77-6"></a><span class="hll">        <span class="n">_invoke_callbacks_on_iter_begin</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_iter_begin 注册的回调函数</span>
+</span></span><span id="__span-77-7"><a id="__codelineno-77-7" name="__codelineno-77-7" href="#__codelineno-77-7"></a>        <span class="c1"># train one iteration...</span>
+</span><span id="__span-77-8"><a id="__codelineno-77-8" name="__codelineno-77-8" href="#__codelineno-77-8"></a><span class="hll">        <span class="n">_invoke_callbacks_on_iter_end</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_iter_end 注册的回调函数</span>
+</span></span><span id="__span-77-9"><a id="__codelineno-77-9" name="__codelineno-77-9" href="#__codelineno-77-9"></a>
+</span><span id="__span-77-10"><a id="__codelineno-77-10" name="__codelineno-77-10" href="#__codelineno-77-10"></a><span class="hll">    <span class="n">_invoke_callbacks_on_epoch_end</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_epoch_end 注册的回调函数</span>
+</span></span></code></pre></div>
+<p>以 <code>examples/fsi/viv.py</code> 为例，假设希望在训练时，每隔 100 个 epoch 打印出方程中的可学习参数 <code>k1</code>, <code>k2</code>，那么可以按照如下示例代码，添加回调函数：</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="c1"># initialize solver</span>
+</span><span id="__span-78-2"><a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-78-3"><a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a>    <span class="n">model</span><span class="p">,</span>
+</span><span id="__span-78-4"><a id="__codelineno-78-4" name="__codelineno-78-4" href="#__codelineno-78-4"></a>    <span class="n">constraint</span><span class="p">,</span>
+</span><span id="__span-78-5"><a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
+</span><span id="__span-78-6"><a id="__codelineno-78-6" name="__codelineno-78-6" href="#__codelineno-78-6"></a>    <span class="n">equation</span><span class="o">=</span><span class="n">equation</span><span class="p">,</span>
+</span><span id="__span-78-7"><a id="__codelineno-78-7" name="__codelineno-78-7" href="#__codelineno-78-7"></a>    <span class="n">validator</span><span class="o">=</span><span class="n">validator</span><span class="p">,</span>
+</span><span id="__span-78-8"><a id="__codelineno-78-8" name="__codelineno-78-8" href="#__codelineno-78-8"></a>    <span class="n">visualizer</span><span class="o">=</span><span class="n">visualizer</span><span class="p">,</span>
+</span><span id="__span-78-9"><a id="__codelineno-78-9" name="__codelineno-78-9" href="#__codelineno-78-9"></a>    <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+</span><span id="__span-78-10"><a id="__codelineno-78-10" name="__codelineno-78-10" href="#__codelineno-78-10"></a><span class="p">)</span>
+</span><span id="__span-78-11"><a id="__codelineno-78-11" name="__codelineno-78-11" href="#__codelineno-78-11"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">show_learnable_params</span><span class="p">(</span><span class="n">slv</span><span class="p">):</span>
+</span></span><span id="__span-78-12"><a id="__codelineno-78-12" name="__codelineno-78-12" href="#__codelineno-78-12"></a><span class="hll">    <span class="k">if</span> <span class="n">slv</span><span class="o">.</span><span class="n">global_step</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span id="__span-78-13"><a id="__codelineno-78-13" name="__codelineno-78-13" href="#__codelineno-78-13"></a><span class="hll">        <span class="n">ppsci</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k1</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k2</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></span><span id="__span-78-14"><a id="__codelineno-78-14" name="__codelineno-78-14" href="#__codelineno-78-14"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">register_callback_on_iter_begin</span><span class="p">(</span><span class="n">show_learnable_params</span><span class="p">)</span>
+</span></span></code></pre></div>
 <h2 id="3-nsight">3. 使用 Nsight 进行性能分析<a class="headerlink" href="#3-nsight" title="Permanent link">&para;</a></h2>
 <p>Nsight是NVIDIA面向开发者提供的开发工具套件，能提供深入的跟踪、调试、评测和分析，以优化跨 NVIDIA GPU和CPU的复杂计算应用程序。详细文档可参考：<a href="https://docs.nvidia.com/nsight-systems/index.html">Nsight Systems Document</a></p>
 <p>PaddleScience 初步支持使用 Nsight 进行性能分析，以 linux 开发环境 + laplace2d 案例为例，按照如下步骤使用 nsight 工具生成性能分析报告并查看分析结果。</p>
@@ -7416,32 +7413,32 @@ TODO -->
 </li>
 <li>
 <p>用 nsys 命令运行程序，生成性能分析文件</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><mark class="critic">NVTX<span class="o">=</span><span class="m">1</span><span class="w"> </span>nsys<span class="w"> </span>profile<span class="w"> </span>-t<span class="w"> </span>cuda,nvtx<span class="w"> </span>--stats<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-o</mark><span class="w"> </span><ins class="critic">laplace2d</ins><span class="w"> </span>python<span class="w"> </span>laplace2d.py
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><mark class="critic">NVTX<span class="o">=</span><span class="m">1</span><span class="w"> </span>nsys<span class="w"> </span>profile<span class="w"> </span>-t<span class="w"> </span>cuda,nvtx<span class="w"> </span>--stats<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-o</mark><span class="w"> </span><ins class="critic">laplace2d</ins><span class="w"> </span>python<span class="w"> </span>laplace2d.py
 </span></code></pre></div>
 </li>
 <li>
 <p>查看分析结果</p>
 <p>程序结束后，在终端内会打印出性能分析数据（如下所示），同时在上述 <code>-o</code> 参数指定的相对文件路径生成 <code><ins class="critic">laplace2d</ins>.nsys-rep</code> 和 <code><ins class="critic">laplace2d</ins>.sqlite</code> 两个文件。</p>
 <p>在 windows 上使用 NVIDIA Nsight Systems 软件打开 <code>laplace2d.nsys-rep</code>，即可在图形化的界面上查看性能分析数据。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a>...
-</span><span id="__span-79-2"><a id="__codelineno-79-2" name="__codelineno-79-2" href="#__codelineno-79-2"></a>...
-</span><span id="__span-79-3"><a id="__codelineno-79-3" name="__codelineno-79-3" href="#__codelineno-79-3"></a>Only run 25 steps when 'NVTX' is set in environment for nsight analysis. Exit now ......
-</span><span id="__span-79-4"><a id="__codelineno-79-4" name="__codelineno-79-4" href="#__codelineno-79-4"></a>
-</span><span id="__span-79-5"><a id="__codelineno-79-5" name="__codelineno-79-5" href="#__codelineno-79-5"></a>Generating '/tmp/nsys-report-18e4.qdstrm'
-</span><span id="__span-79-6"><a id="__codelineno-79-6" name="__codelineno-79-6" href="#__codelineno-79-6"></a>[1/7] [========================100%] laplace2d.nsys-rep
-</span><span id="__span-79-7"><a id="__codelineno-79-7" name="__codelineno-79-7" href="#__codelineno-79-7"></a>[2/7] [========================100%] laplace2d.sqlite
-</span><span id="__span-79-8"><a id="__codelineno-79-8" name="__codelineno-79-8" href="#__codelineno-79-8"></a>[3/7] Executing 'nvtx_sum' stats report
-</span><span id="__span-79-9"><a id="__codelineno-79-9" name="__codelineno-79-9" href="#__codelineno-79-9"></a>
-</span><span id="__span-79-10"><a id="__codelineno-79-10" name="__codelineno-79-10" href="#__codelineno-79-10"></a>Time (%)  Total Time (ns)  Instances    Avg (ns)       Med (ns)      Min (ns)     Max (ns)     StdDev (ns)    Style                  Range
-</span><span id="__span-79-11"><a id="__codelineno-79-11" name="__codelineno-79-11" href="#__codelineno-79-11"></a>--------  ---------------  ---------  -------------  -------------  -----------  -----------  -------------  -------  ------------------------------------
-</span><span id="__span-79-12"><a id="__codelineno-79-12" name="__codelineno-79-12" href="#__codelineno-79-12"></a>    15.1      794,212,341         25   31,768,493.6    5,446,410.0    5,328,471  661,841,104  131,265,333.9  PushPop  Loss computation
-</span><span id="__span-79-13"><a id="__codelineno-79-13" name="__codelineno-79-13" href="#__codelineno-79-13"></a>    14.5      766,452,142         25   30,658,085.7    4,369,873.0    4,281,927  659,795,434  131,070,475.4  PushPop  Constraint EQ
-</span><span id="__span-79-14"><a id="__codelineno-79-14" name="__codelineno-79-14" href="#__codelineno-79-14"></a>    13.0      687,324,359      1,300      528,711.0       32,567.5       21,218  641,625,892   17,794,532.4  PushPop  matmul dygraph
-</span><span id="__span-79-15"><a id="__codelineno-79-15" name="__codelineno-79-15" href="#__codelineno-79-15"></a>    12.9      678,475,194          1  678,475,194.0  678,475,194.0  678,475,194  678,475,194            0.0  PushPop  Training iteration 1
-</span><span id="__span-79-16"><a id="__codelineno-79-16" name="__codelineno-79-16" href="#__codelineno-79-16"></a>    12.8      673,614,062      1,300      518,164.7       19,802.5       14,499  641,525,121   17,792,027.2  PushPop  matmul compute
-</span><span id="__span-79-17"><a id="__codelineno-79-17" name="__codelineno-79-17" href="#__codelineno-79-17"></a>    3.9      203,945,648         25    8,157,825.9    8,029,819.0    7,797,185    9,119,496      359,173.3  PushPop  Loss backward
-</span><span id="__span-79-18"><a id="__codelineno-79-18" name="__codelineno-79-18" href="#__codelineno-79-18"></a>    ...
-</span><span id="__span-79-19"><a id="__codelineno-79-19" name="__codelineno-79-19" href="#__codelineno-79-19"></a>    ...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a>...
+</span><span id="__span-80-2"><a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a>...
+</span><span id="__span-80-3"><a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a>Only run 25 steps when 'NVTX' is set in environment for nsight analysis. Exit now ......
+</span><span id="__span-80-4"><a id="__codelineno-80-4" name="__codelineno-80-4" href="#__codelineno-80-4"></a>
+</span><span id="__span-80-5"><a id="__codelineno-80-5" name="__codelineno-80-5" href="#__codelineno-80-5"></a>Generating '/tmp/nsys-report-18e4.qdstrm'
+</span><span id="__span-80-6"><a id="__codelineno-80-6" name="__codelineno-80-6" href="#__codelineno-80-6"></a>[1/7] [========================100%] laplace2d.nsys-rep
+</span><span id="__span-80-7"><a id="__codelineno-80-7" name="__codelineno-80-7" href="#__codelineno-80-7"></a>[2/7] [========================100%] laplace2d.sqlite
+</span><span id="__span-80-8"><a id="__codelineno-80-8" name="__codelineno-80-8" href="#__codelineno-80-8"></a>[3/7] Executing 'nvtx_sum' stats report
+</span><span id="__span-80-9"><a id="__codelineno-80-9" name="__codelineno-80-9" href="#__codelineno-80-9"></a>
+</span><span id="__span-80-10"><a id="__codelineno-80-10" name="__codelineno-80-10" href="#__codelineno-80-10"></a>Time (%)  Total Time (ns)  Instances    Avg (ns)       Med (ns)      Min (ns)     Max (ns)     StdDev (ns)    Style                  Range
+</span><span id="__span-80-11"><a id="__codelineno-80-11" name="__codelineno-80-11" href="#__codelineno-80-11"></a>--------  ---------------  ---------  -------------  -------------  -----------  -----------  -------------  -------  ------------------------------------
+</span><span id="__span-80-12"><a id="__codelineno-80-12" name="__codelineno-80-12" href="#__codelineno-80-12"></a>    15.1      794,212,341         25   31,768,493.6    5,446,410.0    5,328,471  661,841,104  131,265,333.9  PushPop  Loss computation
+</span><span id="__span-80-13"><a id="__codelineno-80-13" name="__codelineno-80-13" href="#__codelineno-80-13"></a>    14.5      766,452,142         25   30,658,085.7    4,369,873.0    4,281,927  659,795,434  131,070,475.4  PushPop  Constraint EQ
+</span><span id="__span-80-14"><a id="__codelineno-80-14" name="__codelineno-80-14" href="#__codelineno-80-14"></a>    13.0      687,324,359      1,300      528,711.0       32,567.5       21,218  641,625,892   17,794,532.4  PushPop  matmul dygraph
+</span><span id="__span-80-15"><a id="__codelineno-80-15" name="__codelineno-80-15" href="#__codelineno-80-15"></a>    12.9      678,475,194          1  678,475,194.0  678,475,194.0  678,475,194  678,475,194            0.0  PushPop  Training iteration 1
+</span><span id="__span-80-16"><a id="__codelineno-80-16" name="__codelineno-80-16" href="#__codelineno-80-16"></a>    12.8      673,614,062      1,300      518,164.7       19,802.5       14,499  641,525,121   17,792,027.2  PushPop  matmul compute
+</span><span id="__span-80-17"><a id="__codelineno-80-17" name="__codelineno-80-17" href="#__codelineno-80-17"></a>    3.9      203,945,648         25    8,157,825.9    8,029,819.0    7,797,185    9,119,496      359,173.3  PushPop  Loss backward
+</span><span id="__span-80-18"><a id="__codelineno-80-18" name="__codelineno-80-18" href="#__codelineno-80-18"></a>    ...
+</span><span id="__span-80-19"><a id="__codelineno-80-19" name="__codelineno-80-19" href="#__codelineno-80-19"></a>    ...
 </span></code></pre></div>
 </li>
 </ol>
