@@ -66,14 +66,14 @@ def _check(model, inputs, derivatives, rtol=1e-4):
     "activation, order",
     # Paddle has no 4th-order grad of sin/cos/sigmoid, so the nested reverse-mode
     # reference (plus the parameter gradient) is only available up to order 2
-    [("tanh", 4), ("sin", 2), ("sigmoid", 2), ("siren", 2)],
+    [("tanh", 4), ("sin", 2), ("sigmoid", 2), ("siren", 2), ("silu", 4)],
 )
 def test_mlp_jet_activations(activation, order):
     model = arch.MLP(("x",), ("u",), 3, 16, activation=activation)
     _check(model, _inputs("x"), {"x": order})
 
 
-@pytest.mark.parametrize("activation", ["sin", "sigmoid"])
+@pytest.mark.parametrize("activation", ["sin", "sigmoid", "silu"])
 def test_mlp_jet_high_order_beyond_reverse(activation):
     # jet only uses first-order grads of elementwise ops, so u__x__x__x__x and its
     # parameter gradient still work where nested paddle.grad is unavailable
@@ -82,6 +82,11 @@ def test_mlp_jet_high_order_beyond_reverse(activation):
     (out["u__x__x__x__x"] ** 2).mean().backward()
     assert bool(paddle.isfinite(out["u__x__x__x__x"]).all())
     assert model.last_fc.weight.grad is not None
+
+
+def test_mlp_jet_silu_multi_directions():
+    model = arch.MLP(("x", "y", "z"), ("u", "v", "w", "p"), 3, 16, activation="silu")
+    _check(model, _inputs("xyz"), {"x": 1, "y": 1, "z": 1})
 
 
 def test_mlp_jet_multi_directions():
@@ -125,7 +130,7 @@ def test_piratenet_jet(fourier):
 
 
 def test_jet_unsupported_activation():
-    model = arch.MLP(("x",), ("u",), 2, 8, activation="silu")
+    model = arch.MLP(("x",), ("u",), 2, 8, activation="gelu")
     with pytest.raises(NotImplementedError):
         model.forward_jet(_inputs("x"), {"x": 2})
 
@@ -133,7 +138,7 @@ def test_jet_unsupported_activation():
 @pytest.mark.parametrize(
     "model",
     [
-        arch.MLP(("x",), ("u",), 2, 8, activation="silu"),
+        arch.MLP(("x",), ("u",), 2, 8, activation="gelu"),
         arch.MLP(("x",), ("u",), 2, 8, input_dim=2),
         arch.MLP(("x",), ("u",), 2, 8, output_dim=2),
         arch.PirateNet(("x",), ("u",), 1, 8, output_dim=2),
@@ -141,8 +146,10 @@ def test_jet_unsupported_activation():
 )
 def test_jet_unsupported_model(model):
     # input/output columns of these models do not match input/output keys
-    assert not model.jet_supported()
-    assert arch.MLP(("x",), ("u",), 2, 8).jet_supported()
+    supported, reason = model.jet_supported()
+    assert not supported
+    assert reason, "an unsupported model should say why"
+    assert arch.MLP(("x",), ("u",), 2, 8).jet_supported()[0]
 
 
 def test_jet_seed_sorted_directions():

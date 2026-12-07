@@ -264,15 +264,35 @@ PaddleScience 的 PINN 案例大多是 1～3 维，所以目前统一使用多�
 | 情况 | 日志提示 |
 |---|---|
 | 模型的最高阶导数小于 3（一、二阶时反向通常更快，见第 3 节） | `Skip jet for MLP as its highest derivative order(2) < 3, reverse mode is used.` |
-| 模型没有实现 `forward_jet`，例如 `ModifiedMLP` | `ModifiedMLP does not support jet, its derivatives are still computed by reverse mode.` |
-| 模型用了 jet 不支持的配置 | 同上 |
+| 模型没有实现 `forward_jet`，例如 `ModifiedMLP` | `ModifiedMLP does not support jet(it has no jet_supported method), its derivatives are still computed by reverse mode.` |
+| 模型用了 jet 不支持的配置 | 同样带原因，例如 `MLP does not support jet(activation Stan is not supported), ...` |
 
-目前 `MLP` 和 `PirateNet` 实现了 `forward_jet`。它们的下列配置会被判定为不支持：
+目前 `MLP` 和 `PirateNet` 实现了 `forward_jet`。它们的下列配置会被判定为不支持，警告里会写明是哪一条：
 
-- 激活函数不在 tanh、sigmoid、sin、cos、siren、identity 之内，例如 silu、gelu、stan；
+- 激活函数不在 tanh、sigmoid、silu、sin、cos、siren、identity 之内，例如 gelu、stan；
 - 注册了输入或输出变换（`register_input_transform`、`register_output_transform`）；
 - 设置了 `input_dim` 或 `output_dim`，导致输入、输出的列数和 `input_keys`、`output_keys` 对不上；
 - 子类重写了 `forward` 或 `forward_tensor`。
+
+**输出变换可以改写进方程。** 注册了输出变换的模型不能用 jet，因为 jet 只对网络本身做 Taylor 展开。如果输出变换是"硬约束"型的试探解（trial solution，让解自动满足边值），可以把它写成 sympy 表达式传给方程，再对整个表达式求导，导数的阶数不变，jet 就能用。`examples/gpinn/poisson_1d.py` 就是这么做的：
+
+```python
+def trial_solution(invar: str, outvar: str) -> sp.Basic:
+    x = sp.symbols(invar)
+    n = sp.Function(outvar)(x)                        # n 是网络输出
+    return x + sp.tanh(x) * sp.tanh(sp.pi - x) * n
+
+u_trial = trial_solution(invar, outvar)
+equation = {"gPINN": gPINN1D(invar, u_trial)}         # 方程内部对 u_trial 求导
+```
+
+同一个 sympy 对象还能直接当 `output_expr` 用，不用再写一份 Python 实现：
+
+```python
+ppsci.validate.GeometryValidator({outvar: u_trial}, ...)   # Solver 会自动 lambdify
+```
+
+此时 `u` 不再是模型输出，而是网络输出，所以 `solver.predict` 的 `expr_dict` 里要传 `ppsci.lambdify(u_trial, model)`（`predict` 不会替调用方转换 sympy 表达式）。
 
 另外，在 `Solver` 里，只有写成 sympy 表达式的方程才会经过 `lambdify`。用 Python 函数写的约束（例如 `euler_beam.py` 里边界条件的 `lambda`，内部直接调用 `jacobian`、`hessian`）不受 `use_jet` 影响，仍用反向模式。
 
@@ -369,13 +389,13 @@ Paddle 里真正的前向模式是 `paddle.incubate.autograd.forward_grad`，它
 要让自定义模型使用 jet，需要实现两个方法：
 
 - `forward_jet(x_dict, derivatives)`：`derivatives` 可以是形如 `{"t": 1, "x": 2}` 的各变量最高阶数，也可以是形如 `[("x", "x", "y", "y")]` 的导数列表，或者 `jet.make_plan` 生成的 `Plan`。返回模型输出和各个导数，键名与 `lambdify` 的命名一致，例如 `u`、`u__t`、`u__x__x__y__y`。可以参考 `MLP.forward_jet`，用 `jet.seed` 构造输入，用 `jet.linear`、`jet.activation` 等规则逐层传播，最后用 `jet.extract` 取出结果。模型内部只需要处理 `Jet`，不用关心方向和混合偏导，这些都由 `seed` 和 `extract` 完成。
-- `jet_supported()`：返回当前配置下 `forward_jet` 的结果是否与 `forward` 一致。返回 False 时会退回反向模式，所以对不确定的配置应返回 False。
+- `jet_supported()`：返回 `(bool, str)`，即当前配置下 `forward_jet` 的结果是否与 `forward` 一致，以及不支持时的原因。原因会原样打进警告里，所以对不确定的配置应返回 `False` 并写清原因。
 
 ### 6.3 尚未支持的部分
 
 - **混合偏导的方向数。** $m$ 个变量、$K$ 阶的方向数是 $\binom{K+m-1}{m-1}$，三维 4 阶时为 15 个，高维时增长很快。如果方程只需要偏导的某个固定组合（如 $\Delta^2 u$），可以只取恰好满足这个组合的方向（二维 $\Delta^2$ 只要 3 个方向），或者像 Forward Laplacian 那样把最高阶提前求和。
-- **更多激活函数。** silu、gelu、stan 等需要逐阶写出导数，或者实现一个通用的 Faà di Bruno 公式。
-- **输入、输出变换。** 需要为变换函数本身写传播规则。
+- **更多激活函数。** gelu、stan 等需要逐阶写出导数，或者实现一个通用的 Faà di Bruno 公式。silu 因为可以写成 $z \cdot \sigma(z)$，直接由已有的 `sigmoid` 和 `mul` 两条规则复合得到，不需要新写递推。
+- **输入、输出变换。** 需要为变换函数本身写传播规则。输出变换如果是硬约束型的试探解，可以先改写进方程，见 4.4 节。
 - **按代价自动选择。** 现在只按最高阶数选择是否使用 jet。第 4.5 节的 NS 例子说明，多输出、多方向的二阶方程也可能受益，更准确的判断需要综合考虑阶数、方向数和输出个数。
 - **数值稳定性。** Taylor 系数带 $1/k!$ 归一化，阶数高、输入范围大时，需要检查 fp32 和 AMP 下的误差。
 

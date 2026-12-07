@@ -336,21 +336,30 @@ class MLP(base.Arch):
 
         return y
 
-    def jet_supported(self) -> bool:
-        """Whether `forward_jet` gives the same result as `forward`."""
+    def jet_supported(self) -> Tuple[bool, str]:
+        """Whether `forward_jet` gives the same result as `forward`.
+
+        Returns:
+            Tuple[bool, str]: Whether jet is supported, and why it is not.
+        """
         if type(self).forward is not MLP.forward:
-            return False
+            return False, "forward is overridden by a subclass"
         if type(self).forward_tensor is not MLP.forward_tensor:
-            return False
-        if self._input_transform is not None or self._output_transform is not None:
-            return False
+            return False, "forward_tensor is overridden by a subclass"
+        if self._input_transform is not None:
+            return False, "an input transform is registered"
+        if self._output_transform is not None:
+            return False, "an output transform is registered"
         first = self.fourier_emb if self.fourier else self.linears[0]
         if not _jet_io_matched(self, first):
-            return False
+            return False, (
+                "input/output columns do not match input_keys/output_keys, "
+                "e.g. input_dim or output_dim is set"
+            )
         for act in self.acts:
             if not jet.is_supported_activation(act):
-                return False
-        return True
+                return False, f"activation {type(act).__name__} is not supported"
+        return True, ""
 
     def forward_jet(
         self,
@@ -370,11 +379,9 @@ class MLP(base.Arch):
             Dict[str, paddle.Tensor]: Outputs and derivatives named like
                 "u", "u__x", "u__x__x__y__y".
         """
-        if not self.jet_supported():
-            raise NotImplementedError(
-                "forward_jet does not support transforms, overridden forward or "
-                "given activation."
-            )
+        supported, reason = self.jet_supported()
+        if not supported:
+            raise NotImplementedError(f"forward_jet is unavailable: {reason}.")
         x, plan = jet.seed(x, derivatives)
         if self.periods:
             x = jet.period_embedding(x, self.period_emb)
@@ -912,25 +919,34 @@ class PirateNet(base.Arch):
         y = self.last_fc(y)
         return y
 
-    def jet_supported(self) -> bool:
-        """Whether `forward_jet` gives the same result as `forward`."""
+    def jet_supported(self) -> Tuple[bool, str]:
+        """Whether `forward_jet` gives the same result as `forward`.
+
+        Returns:
+            Tuple[bool, str]: Whether jet is supported, and why it is not.
+        """
         if type(self).forward is not PirateNet.forward:
-            return False
+            return False, "forward is overridden by a subclass"
         if type(self).forward_tensor is not PirateNet.forward_tensor:
-            return False
-        if self._input_transform is not None or self._output_transform is not None:
-            return False
+            return False, "forward_tensor is overridden by a subclass"
+        if self._input_transform is not None:
+            return False, "an input transform is registered"
+        if self._output_transform is not None:
+            return False, "an output transform is registered"
         if not _jet_io_matched(
             self, self.fourier_emb if self.fourier else self.linear_emb
         ):
-            return False
+            return False, (
+                "input/output columns do not match input_keys/output_keys, "
+                "e.g. input_dim or output_dim is set"
+            )
         acts = [self.embed_u[1], self.embed_v[1]]
         for block in self.blocks:
             acts += [block.act1, block.act2, block.act3]
         for act in acts:
             if not jet.is_supported_activation(act):
-                return False
-        return True
+                return False, f"activation {type(act).__name__} is not supported"
+        return True, ""
 
     def forward_jet(
         self,
@@ -950,11 +966,9 @@ class PirateNet(base.Arch):
             Dict[str, paddle.Tensor]: Outputs and derivatives named like
                 "u", "u__t", "u__x__x".
         """
-        if not self.jet_supported():
-            raise NotImplementedError(
-                "forward_jet does not support transforms, overridden forward or "
-                "given activation."
-            )
+        supported, reason = self.jet_supported()
+        if not supported:
+            raise NotImplementedError(f"forward_jet is unavailable: {reason}.")
         x, plan = jet.seed(x, derivatives)
         if self.periods:
             x = jet.period_embedding(x, self.period_emb)

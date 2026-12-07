@@ -781,6 +781,22 @@ def _fuse_derivative_nodes(
 _JET_MIN_ORDER = 3
 
 
+def _jet_supported(model: arch.Arch) -> Tuple[bool, str]:
+    """Whether `model` can compute derivatives by jet, and why it cannot.
+
+    Args:
+        model (arch.Arch): Model used in expressions.
+
+    Returns:
+        Tuple[bool, str]: Whether jet is supported, and the reason if it is not.
+    """
+    if not hasattr(model, "jet_supported"):
+        return False, "it has no jet_supported method"
+    result = model.jet_supported()
+    # a model may report only whether it is supported, without giving a reason
+    return (result, "") if isinstance(result, bool) else result
+
+
 def _insert_jet_nodes(
     exprs: List[sp.Basic],
     callable_nodes_group: List[List[nn.Layer]],
@@ -804,7 +820,8 @@ def _insert_jet_nodes(
     # of the names given by `_cvt_to_key`, e.g. ("x", "x", "y", "y")
     derivatives: List[Dict[Tuple[str, ...], None]] = [{} for _ in models]
     used: List[List[int]] = [[] for _ in exprs]
-    unsupported = set()
+    # index of the models which cannot use jet, mapped to the reason
+    unsupported: Dict[int, str] = {}
     for gid, single_expr in enumerate(exprs):
         for item in single_expr.atoms(sp.Derivative):
             # derivatives of composite expressions(e.g. (nu * u__x).diff(x)) are
@@ -820,8 +837,9 @@ def _insert_jet_nodes(
                     continue
                 if any(name not in model.input_keys for name in variables):
                     break
-                if not (hasattr(model, "jet_supported") and model.jet_supported()):
-                    unsupported.add(mid)
+                supported, reason = _jet_supported(model)
+                if not supported:
+                    unsupported[mid] = reason
                     break
                 derivatives[mid][variables] = None
                 if mid not in used[gid]:
@@ -830,8 +848,8 @@ def _insert_jet_nodes(
 
     for mid in sorted(unsupported):
         logger.warning(
-            f"{type(models[mid]).__name__} does not support jet, its derivatives "
-            "are still computed by reverse mode."
+            f"{type(models[mid]).__name__} does not support jet({unsupported[mid]}), "
+            "its derivatives are still computed by reverse mode."
         )
 
     jet_nodes = {}

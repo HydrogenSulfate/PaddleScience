@@ -53,6 +53,7 @@ __all__ = [
     "concat",
     "tanh",
     "sigmoid",
+    "silu",
     "sin_cos",
     "sin",
     "cos",
@@ -487,6 +488,11 @@ def sigmoid(z: Jet) -> Jet:
     return _chain(z, paddle.nn.functional.sigmoid(z.coeffs[0]), dy_fn)
 
 
+def silu(z: Jet) -> Jet:
+    """y = z * sigmoid(z), by the Cauchy product of the jets of both factors."""
+    return mul(z, sigmoid(z))
+
+
 def sin_cos(z: Jet) -> Tuple[Jet, Jet]:
     """(sin(z), cos(z)), using sin' = cos * z' and cos' = -sin * z'."""
     s, c = [paddle.sin(z.coeffs[0])], [paddle.cos(z.coeffs[0])]
@@ -518,6 +524,8 @@ def activation(z: Jet, layer: paddle.nn.Layer) -> Jet:
         return tanh(z)
     if name == "Sigmoid":
         return sigmoid(z)
+    if name == "Silu":
+        return silu(z)
     if name == "Sin":
         return sin(z)
     if name == "Cos":
@@ -534,6 +542,7 @@ def is_supported_activation(layer: paddle.nn.Layer) -> bool:
     return type(layer).__name__ in (
         "Tanh",
         "Sigmoid",
+        "Silu",
         "Sin",
         "Cos",
         "Siren",
