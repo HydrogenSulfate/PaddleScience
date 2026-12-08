@@ -9038,7 +9038,7 @@ NSFNet3:
 </tbody>
 </table>
 <p>NSFNet2(2D Cylinder Flow)案例的速度场如下图所示, 第一行的两张图片为圆柱尾部绕流区域, 第一行的图片表示在<span class="arithmatex">\(x\)</span>流线方向上的流速<span class="arithmatex">\(u\)</span>的数值分布, 左侧为DNS高保真数据作为参考, 右侧为神经网络预测值, 蓝色为较小值, 绿色为较大值, 分布区域为 <span class="arithmatex">\(x=[1,8]\)</span>, <span class="arithmatex">\(y=[-2, 2]\)</span>, 第二行的图片表示在<span class="arithmatex">\(y\)</span>展向方向上的流速<span class="arithmatex">\(v\)</span>的分布,左侧为DNS高保真数据参考值, 右侧为神经网络预测值, 分布区域为 <span class="arithmatex">\(x=[1,8]\)</span>, <span class="arithmatex">\(y=[-2, 2]\)</span>。</p>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Cylinder%20wake.gif"><img alt="image" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Cylinder%20wake.gif" /></a></p>
+<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Cylinder%20wake.gif"><img alt="image" decoding="async" loading="lazy" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Cylinder%20wake.gif" /></a></p>
 <p>根据速度场，我们可以计算涡流场, 如图所示, 为NSFNet2(2D Cylinder Flow)案例在<span class="arithmatex">\(t=4.0\)</span>时刻的涡流场的等值线图, 我们根据<span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(y\)</span>方向的流速<span class="arithmatex">\(u\)</span>, <span class="arithmatex">\(v\)</span>,通过涡量计算公式, 计算得到如图所示涡量图, 涡结构连续性好, 和论文一致, 计算分布区域为<span class="arithmatex">\(x=[1, 8]\)</span>, <span class="arithmatex">\(y=[-2, 2]\)</span>。</p>
 <p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/NSFNet2_vorticity.png"><img alt="image" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/NSFNet2_vorticity.png" /></a></p>
 <h3 id="53-nsfnet3beltrami-flow">5.3 NSFNet3(Beltrami flow)<a class="headerlink" href="#53-nsfnet3beltrami-flow" title="Permanent link">&para;</a></h3>
@@ -9107,7 +9107,7 @@ NSFNet3:
 </tbody>
 </table>
 <p>Beltrami flow速度场,如图所示,左侧为解析解参考值,右侧为神经网络预测值,蓝色为较小值,红色为较大值,分布区域为<span class="arithmatex">\(x=[-1,1]\)</span>, <span class="arithmatex">\(y=[-1, 1]\)</span>, 第一行为在<span class="arithmatex">\(x\)</span>方向上的流速<span class="arithmatex">\(u\)</span>的分布,第二行为在<span class="arithmatex">\(y\)</span>方向上的流速<span class="arithmatex">\(v\)</span>的分布,第三行为在<span class="arithmatex">\(z\)</span>方向上流速<span class="arithmatex">\(w\)</span>的分布。</p>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Beltrami%20flow.gif"><img alt="image" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Beltrami%20flow.gif" /></a></p>
+<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Beltrami%20flow.gif"><img alt="image" decoding="async" loading="lazy" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/NSFNet/Beltrami%20flow.gif" /></a></p>
 <h2 id="6">6. 结果说明<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>我们使用PINN对不可压纳韦斯托克方程进行数值求解。在PINN中,随机选取的时间和空间的坐标被当作输入值,所对应的速度场以及压强场被当作输出值,使用初值、边界条件当作监督约束以及纳韦斯托克方程本身的当作无监督约束条件加入损失函数进行训练。我们针对三个不同类型的PINN纳韦斯托克方程, 设计了三个不同的流体案例, 即NSFNet1、NSFNet2、NSFNet3。通过损失函数的下降、网络预测结果与高保真DNS数据，以及解析解的<span class="arithmatex">\(L_{2}\)</span>误差的降低，可以证明神经网络在求解纳韦斯托克方程中的收敛性, 表明NSFNets的架构拥有对不可压纳韦斯托克方程的求解能力。而通过实验结果表明, 三个使用NSFNet的正问题案例，都可以很好的逼近参考解, 并且我们发现增加边界约束, 以及初值约束的权重可以使得神经网络拥有更好的逼近效果。</p>
 <h2 id="7">7. 参考资料<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
@@ -9220,7 +9220,7 @@ NSFNet3:
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
@@ -9231,8 +9231,6 @@ NSFNet3:
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="../../javascripts/contributors.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

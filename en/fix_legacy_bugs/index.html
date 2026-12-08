@@ -5543,8 +5543,7 @@
 </blockquote>
 <h2 id="feature">✨Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">graph compilation acceleration</a></strong> (experimental): enable Paddle static graph and CINN compilation with a single setting (<code>to_static=True full_graph=True</code>) to speed up training.</li>
-<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#29-jet-forward-mode-differentiation">jet forward-mode differentiation</a></strong> (experimental): enable Taylor-mode forward differentiation with <code>use_jet=True</code> to compute every derivative of the model outputs w.r.t. the input coordinates (including mixed partials) in one forward pass. It is independent of compilation and can be enabled together with it.</li>
+<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">graph compilation acceleration</a></strong> and <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#29-jet-forward-mode-differentiation">jet forward-mode differentiation</a></strong> ⚡ (experimental): enable compilation optimization and forward differentiation with a single line of configuration to significantly speed up training.</li>
 <li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#112-save-experiment-code-snapshot">experiment source tracking</a></strong> and <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#114-automate-experiments">one-click parallel experiment launching</a></strong> to boost research productivity.</li>
 <li>Supports sampling and Boolean operations on both primitive geometries and complex STL meshes.</li>
 <li>Supports Dirichlet, Neumann, Robin, and custom boundary conditions.</li>
@@ -6403,7 +6402,6 @@
 <ul>
 <li><strong>Graph Compilation Acceleration (Experimental)</strong>: <code>Solver</code> supports <code>to_static=True full_graph=True</code> for static graph and CINN full-graph compilation, delivering a <strong>7.2x</strong> end-to-end speedup on <a href="/PaddleScience/en/fix_legacy_bugs/examples/spinn/">SPINN</a> (see <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">Graph Compilation</a>).</li>
 <li><strong>jet Forward-Mode Differentiation (Experimental)</strong>: <code>Solver</code> supports <code>use_jet=True</code> for Taylor-mode forward differentiation, speeding up each training step by 1.7-2.0x on high-order derivative equations such as <a href="/PaddleScience/en/fix_legacy_bugs/examples/euler_beam/">Euler Beam</a> and <a href="/PaddleScience/en/fix_legacy_bugs/examples/biharmonic2d/">Biharmonic2D</a>, with further gains when combined with compilation (see <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#29-jet-forward-mode-differentiation">jet Forward-Mode Differentiation</a>).</li>
-<li><strong>Environment &amp; Engineering Modernization</strong>: Full support for <strong>Python 3.10-3.12</strong> (including the one-click <code>install_mesh.sh</code> PyMesh installer), modern <code>pyproject.toml</code> packaging, and <code>uv</code> environment management (see <a href="/PaddleScience/en/fix_legacy_bugs/install_setup/">Installation &amp; Setup</a>).</li>
 <li><strong>New Frontier Scientific Computing Examples</strong>: Added native PaddlePaddle <a href="/PaddleScience/en/fix_legacy_bugs/examples/aurora/">Aurora</a> foundation atmospheric model (ERA5 &amp; Solver workflows), <a href="/PaddleScience/en/fix_legacy_bugs/examples/climax/">ClimaX</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/kmcast/">KMCast</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/transolver/">Transolver</a> (car aerodynamics), <a href="/PaddleScience/en/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/preformer/">Preformer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/UTAE/">UTAE</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/tadf/">TADF</a>, and more.</li>
 <li><strong>Documentation Upgrade</strong>: Added full English documentation support and <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> integration.</li>
 <li><a href="https://www.metax-tech.com/">MetaX</a> and <a href="http://www.tecorigin.com/cn/index.html">Tecorigin</a> completed phase-1 adaptation with PaddleScience; see <a href="/PaddleScience/en/fix_legacy_bugs/multi_device/">Multi-Hardware Support</a>.</li>
@@ -6500,7 +6498,7 @@
 <div id="contributors"></div>
 
 <h2 id="partner-organizations">🤝Partner Organizations<a class="headerlink" href="#partner-organizations" title="Permanent link">&para;</a></h2>
-<p><a class="glightbox" data-type="image" href="./images/overview/cooperation.png"><img alt="cooperation" src="./images/overview/cooperation.png" /></a></p>
+<p><a class="glightbox" data-type="image" href="./images/overview/cooperation.png"><img alt="cooperation" decoding="async" height="609" loading="lazy" src="./images/overview/cooperation.png" width="1274" /></a></p>
 <h2 id="license">📜License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE">Apache License 2.0</a></p>
 
@@ -6594,7 +6592,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
     
     
       <script src="./assets/javascripts/bundle.ef37db6d.min.js"></script>
@@ -6605,8 +6603,6 @@
         <script src="./javascripts/mathjax.js"></script>
       
         <script src="./javascripts/contributors.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

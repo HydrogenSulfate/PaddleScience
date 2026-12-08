@@ -5543,7 +5543,7 @@
 </blockquote>
 <h2 id="_2">✨特性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#23">编译加速</a></strong> 和 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#24-jet">jet 前向微分</a></strong> ⚡（实验性功能）：一行配置开启 Paddle 编译优化和前向微分，大幅加速模型训练。</li>
+<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#23">编译加速</a></strong> 和 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#24-jet">jet 前向微分</a></strong> ⚡（实验性功能）：一行配置开启编译优化和前向微分，大幅加速训练。</li>
 <li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#112">实验源码跟踪</a>，<a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#114">一键启动并行实验</a></strong>，提高科研效率。</li>
 <li>支持简单几何和复杂 STL 几何的采样与布尔运算。</li>
 <li>支持包括 Dirichlet、Neumann、Robin 以及自定义边界条件。</li>
@@ -6402,7 +6402,6 @@
 <ul>
 <li><strong>编译加速（实验性功能）</strong>：<code>Solver</code> 支持 <code>to_static=True full_graph=True</code> 静态图与 CINN 整图编译加速，<a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">SPINN</a> 案例端到端训练提速 <strong>7.2 倍</strong>（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#23">编译加速</a>）。</li>
 <li><strong>jet 前向微分（实验性功能）</strong>：<code>Solver</code> 支持 <code>use_jet=True</code> 开启 Taylor-mode 前向微分，高阶导数方程（如 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/euler_beam/">Euler Beam</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/biharmonic2d/">Biharmonic2D</a>）单步训练提速 1.7～2.0 倍，与编译优化叠加后进一步提升（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#24-jet">jet 前向微分</a>）。</li>
-<li><strong>环境与工程化升级</strong>：全面适配 <strong>Python 3.10～3.12</strong>（含 <code>install_mesh.sh</code> 一键安装 PyMesh 脚本），升级至现代 <code>pyproject.toml</code> 打包规范与 <code>uv</code> 环境管理（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/install_setup/">安装使用</a>）。</li>
 <li><strong>新增前沿科学计算案例</strong>：原生飞桨版大气基础模型 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/aurora/">Aurora</a>（ERA5 与 Solver 全流程）、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/climax/">ClimaX</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/kmcast/">KMCast</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/transolver/">Transolver</a>（汽车风阻预测）、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/preformer/">Preformer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/UTAE/">UTAE</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/tadf/">TADF</a> 等。</li>
 <li><strong>文档升级</strong>：新增完整英文文档支持，并推荐配合 <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> 辅助理解代码。</li>
 <li><a href="https://www.metax-tech.com/">沐曦MetaX</a> 和 <a href="http://www.tecorigin.com/cn/index.html">太初元碁Tecorigin</a> 完成与 PaddleScience 的第一阶段适配工作，详见：<a href="/PaddleScience/zh/fix_legacy_bugs/multi_device/">多硬件支持</a>。</li>
@@ -6499,7 +6498,7 @@
 <div id="contributors"></div>
 
 <h2 id="_9">🤝合作单位<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
-<p><a class="glightbox" data-type="image" href="./images/overview/cooperation.png"><img alt="cooperation" src="./images/overview/cooperation.png" /></a></p>
+<p><a class="glightbox" data-type="image" href="./images/overview/cooperation.png"><img alt="cooperation" decoding="async" height="609" loading="lazy" src="./images/overview/cooperation.png" width="1274" /></a></p>
 <h2 id="_10">📜开源协议<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE">Apache License 2.0</a></p>
 
@@ -6593,7 +6592,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
     
     
       <script src="./assets/javascripts/bundle.ef37db6d.min.js"></script>
@@ -6604,8 +6603,6 @@
         <script src="./javascripts/mathjax.js"></script>
       
         <script src="./javascripts/contributors.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

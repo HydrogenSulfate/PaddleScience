@@ -7187,7 +7187,7 @@ TODO -->
 <li>目前 <code>MLP</code> 和 <code>PirateNet</code> 支持 jet，激活函数限于 tanh、sigmoid、silu、sin、cos、siren、identity。模型不支持时，会打印提示并自动退回反向微分。</li>
 <li>只在方程的最高阶导数不低于 3 阶时才会启用；一、二阶导数用反向微分通常更快。混合偏导不需要额外处理：开启后，<code>lambdify</code> 会为涉及混合偏导的变量选一组求导方向，沿每个方向各做一次 jet，再把各方向的 Taylor 系数加权组合，得到 <span class="arithmatex">\(u_{xxyy}\)</span> 这类混合偏导。</li>
 </ul>
-<p>下表是 <a href=".././examples/euler_beam/">Euler Beam</a>（四阶）和 <a href=".././examples/biharmonic2d/">Biharmonic2D</a>（二维四阶）两个案例在三种模式下的对比。</p>
+<p>下表是 <a href=".././examples/euler_beam/">Euler Beam</a>（四阶）、<a href=".././examples/biharmonic2d/">Biharmonic2D</a>（二维四阶）和 <a href=".././examples/gpinn/">gPINN 1D Poisson</a>（三阶）三个案例在三种模式下的对比。</p>
 <table>
 <thead>
 <tr>
@@ -7255,11 +7255,39 @@ TODO -->
 <td style="text-align: left;"><strong>-56%</strong></td>
 <td style="text-align: left;">93 s</td>
 </tr>
+<tr>
+<td style="text-align: left;">gPINN 1D Poisson</td>
+<td style="text-align: left;">动态图（默认）</td>
+<td style="text-align: left;">11.90 ms</td>
+<td style="text-align: left;">1.00x</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">0.57 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">gPINN 1D Poisson</td>
+<td style="text-align: left;"><code>to_static=True full_graph=True</code></td>
+<td style="text-align: left;">2.48 ms</td>
+<td style="text-align: left;">4.80x</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">50.54 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">gPINN 1D Poisson</td>
+<td style="text-align: left;"><code>to_static=True full_graph=True use_jet=True</code></td>
+<td style="text-align: left;">1.65 ms</td>
+<td style="text-align: left;"><strong>7.21x</strong></td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">26.18 s</td>
+</tr>
 </tbody>
 </table>
+<p>其中 gPINN 的单步耗时取首个 iter 之后 2000 条训练日志（epoch 10–20000）的 <code>batch_cost</code> 中位数，首个 iter 耗时取日志中的第一条 <code>batch_cost</code>。这些日志未记录峰值显存，因此相应单元格标为 N/A。</p>
 <p>从中可以看到：</p>
 <ul>
-<li><strong>jet 与编译优化叠加后，提速进一步扩大。</strong> Euler Beam 从仅编译时的 5.47 倍提高到 7.67 倍，Biharmonic2D 从 4.35 倍提高到 6.66 倍。即使在动态图下，Biharmonic2D 开启 jet 也能把单步耗时从 147.3 ms 降到 72.2 ms。</li>
+<li><strong>jet 与编译优化叠加后，提速进一步扩大。</strong> Euler Beam 从仅编译时的 5.47 倍提高到 7.67 倍，Biharmonic2D 从 4.35 倍提高到 6.66 倍，gPINN 从 4.80 倍提高到 7.21 倍。gPINN 的首个 iter 耗时也从 50.54 秒降到 26.18 秒。即使在动态图下，Biharmonic2D 开启 jet 也能把单步耗时从 147.3 ms 降到 72.2 ms。</li>
 <li><strong>显存的变化与方程形式有关。</strong> Euler Beam 只有一个方向的四阶纯导数，jet 省去了嵌套反向保存的多层计算图，峰值显存降低 66%。Biharmonic2D 需要 x、y 两个方向上的四阶导数和混合偏导 <span class="arithmatex">\(u_{xxyy}\)</span>，jet 每层要同时携带 5 个求导方向、4 阶 Taylor 系数的多路数据，但这些导数在同一次前向里算完，不再需要反向模式在 jet 输出上再求导，峰值显存因此降低了 56%。</li>
 <li><strong>编译耗时与模式有关。</strong> Euler Beam 开启 jet 后编译更快（63 s 对 73 s）；Biharmonic2D 的混合偏导改由 jet 一次算完后，计算图变小，编译从 176 s 缩短到 93 s。Biharmonic2D 的 Adam 阶段只有 1000 个 iter，按总耗时计，动态图为 156 s，仅编译为 215 s（其中编译 176 s），编译加 jet 为 120 s（其中编译 93 s）——即使编译耗时还没有被完全摊薄，编译加 jet 也已经是三者中最快的。迭代数越多，单步提速带来的收益越大。</li>
 <li><strong>训练结果一致。</strong> 在相同初始化下，Biharmonic2D 三种模式 1000 个 iter 后的 loss 完全相同（0.01913），每 100 个 epoch 保存一次的检查点验证误差也几乎重合（第 1000 个 epoch 的 L2Rel 分别为 1.189611、1.189591、1.189596）。Euler Beam 按默认配置完整训练 10000 个 epoch（每种模式 1 次，每 1000 个 epoch 评估一次），动态图、仅编译、编译加 jet 的最佳 L2Rel 分别为 0.00084、0.00142、0.00031，最终 L2Rel 分别为 0.00182、0.00200、0.00593。训练过程中 L2Rel 波动较大（例如动态图在第 4000 个 epoch 为 0.106，第 6000 个 epoch 为 0.00084），三种模式的差别在这个波动范围之内。</li>
@@ -7571,7 +7599,7 @@ TODO -->
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
     
     
       <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
@@ -7582,8 +7610,6 @@ TODO -->
         <script src="../javascripts/mathjax.js"></script>
       
         <script src="../javascripts/contributors.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
