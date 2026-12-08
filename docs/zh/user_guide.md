@@ -1172,7 +1172,7 @@ python example.py {++to_static=True full_graph=True use_jet=True++}
 - 目前 `MLP` 和 `PirateNet` 支持 jet，激活函数限于 tanh、sigmoid、silu、sin、cos、siren、identity。模型不支持时，会打印提示并自动退回反向微分。
 - 只在方程的最高阶导数不低于 3 阶时才会启用；一、二阶导数用反向微分通常更快。混合偏导不需要额外处理：开启后，`lambdify` 会为涉及混合偏导的变量选一组求导方向，沿每个方向各做一次 jet，再把各方向的 Taylor 系数加权组合，得到 $u_{xxyy}$ 这类混合偏导。
 
-下表是 [Euler Beam](./examples/euler_beam.md)（四阶）和 [Biharmonic2D](./examples/biharmonic2d.md)（二维四阶）两个案例在三种模式下的对比，表格里的耗时和显存都是编译优化开启时的数字。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914。Euler Beam 训练 2000 个 epoch 并关闭训练中评估，每种模式跑 3 次；Biharmonic2D 只统计默认配置中 1000 个 epoch 的 Adam 阶段，不含之后的 L-BFGS 阶段，每种模式跑 2 次。单步耗时取日志中稳定后 `batch_cost` 的中位数，峰值显存为训练期间的 `max_memory_allocated`。动态图的单步耗时对主进程所在的 CPU 核比较敏感，测试时把进程固定在了 GPU 所在 NUMA 节点的空闲核上。
+下表是 [Euler Beam](./examples/euler_beam.md)（四阶）和 [Biharmonic2D](./examples/biharmonic2d.md)（二维四阶）两个案例在三种模式下的对比。
 
 | 案例 | 模式 | 单步耗时 | 相对动态图加速 | 峰值显存 | 相对动态图变化 | 首个 iter 耗时（含编译） |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1202,14 +1202,7 @@ python example.py {++to_static=True full_graph=True use_jet=True++}
   <figcaption>Biharmonic2D 在 Adam 阶段（1000 个 epoch）的验证误差随训练时间的变化（每 100 个 epoch 保存一次检查点并评估，横轴不含编译耗时）</figcaption>
 </figure>
 
-`examples/gpinn/poisson_1d.py`（三阶）同样受益。这个案例原先把试探解 $u = x + \tanh(x)\tanh(\pi - x)N(x)$ 写成模型的输出变换，导致 jet 被判定为不支持；把试探解改写成 sympy 表达式传给方程后，方程对整个表达式求导，网络输出 $N$ 的导数阶数不变（$\le 3$），jet 得以启用，案例的残差和验证误差与改写前一致。
-
-<figure markdown>
-  ![gPINN validation error vs. training time](../images/overview/gpinn_jet_speedup.png){ loading=lazy }
-  <figcaption>gPINN 1D Poisson 的验证误差随训练时间的变化（默认配置 20000 个 epoch，每 1000 个 epoch 评估一次，横轴不含编译耗时）</figcaption>
-</figure>
-
-`examples/gpinn/poisson_1d.py`（三阶）同样受益。这个案例原先把试探解 $u = x + \tanh(x)\tanh(\pi - x)N(x)$ 写成模型的输出变换，导致 jet 被判定为不支持；把试探解改写成 sympy 表达式传给方程后，方程对整个表达式求导，网络输出 $N$ 的导数阶数不变（$\le 3$），jet 得以启用，案例的残差和验证误差与改写前一致。
+`examples/gpinn/poisson_1d.py`（三阶）同样受益。这个案例把试探解 $u = x + \tanh(x)\tanh(\pi - x)N(x)$ 写成 sympy 表达式传给方程，方程对整个表达式求导，网络输出 $N$ 的导数最高为 3 阶，因此可以用 jet 计算。
 
 <figure markdown>
   ![gPINN validation error vs. training time](../images/overview/gpinn_jet_speedup.png){ loading=lazy }
