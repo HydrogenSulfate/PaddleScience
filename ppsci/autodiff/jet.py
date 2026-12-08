@@ -75,8 +75,19 @@ class Jet:
     Args:
         coeffs (List[paddle.Tensor]): Taylor coefficients from order 0 to K.
         sizes (Tuple[int, ...]): Number of directions for each order, sizes[0] is 1.
-    """
 
+    Examples:
+        >>> import paddle
+        >>> from ppsci.autodiff import jet
+        >>> x = paddle.rand([4, 1])
+        >>> jets, plan = jet.seed({"x": x}, {"x": 2})
+        >>> print(jets["x"].order)
+        2
+        >>> print(list(jets["x"].coeffs[0].shape))
+        [4, 1]
+        >>> print(list(jets["x"].coeffs[1].shape))
+        [1, 4, 1]
+    """
     def __init__(self, coeffs: List["paddle.Tensor"], sizes: Tuple[int, ...]):
         self.coeffs = coeffs
         self.sizes = sizes
@@ -115,6 +126,16 @@ class Plan:
             each derivative(e.g. "__x__x__y__y"), its order k and the (direction
             index, weight) pairs. The derivative is the weighted sum of the k-th
             normalized Taylor coefficients along those directions.
+
+    Examples:
+        >>> from ppsci.autodiff import jet
+        >>> plan = jet.make_plan([("x", "x", "y", "y")])
+        >>> print(plan)
+        Plan(directions: 5, orders: [4, 4, 4, 4, 4])
+        >>> print(len(plan.suffixes))
+        14
+        >>> print("__x__x__y__y" in plan.suffixes)
+        True
     """
 
     def __init__(
@@ -255,6 +276,18 @@ def make_plan(derivatives: Union[Dict[str, int], Sequence[Tuple[str, ...]]]) -> 
         Plan: Directions and reads. A mixed derivative of order K over variables
             (x_1, ..., x_m) also gives all mixed ones of order 2..K over the same
             variables, and the pure ones up to order K along their axes.
+
+    Examples:
+        >>> from ppsci.autodiff import jet
+        >>> plan = jet.make_plan({"x": 2})
+        >>> print(plan.directions)
+        [{'x': 1.0}]
+        >>> print(plan.suffixes)
+        ['__x', '__x__x']
+
+        >>> plan = jet.make_plan([("x", "x", "y", "y")])
+        >>> print(len(plan.directions))
+        5
     """
     if isinstance(derivatives, dict):
         items = [(name,) * order for name, order in derivatives.items()]
@@ -294,6 +327,16 @@ def seed(
     Returns:
         Tuple[Dict[str, Jet], Plan]: Input jets and the plan which should be
             passed to `extract`.
+
+    Examples:
+        >>> import paddle
+        >>> from ppsci.autodiff import jet
+        >>> x = paddle.rand([4, 1])
+        >>> jets, plan = jet.seed({"x": x}, {"x": 2})
+        >>> print(len(jets["x"].coeffs))
+        3
+        >>> print(plan.suffixes)
+        ['__x', '__x__x']
     """
     plan = directions if isinstance(directions, Plan) else make_plan(directions)
     for direction in plan.directions:
@@ -334,6 +377,23 @@ def extract(jet: Jet, keys: Sequence[str], plan: Plan) -> Dict[str, "paddle.Tens
     Returns:
         Dict[str, paddle.Tensor]: Value and all derivatives of the plan, named in
             the same way as `ppsci.lambdify`.
+
+    Examples:
+        >>> import paddle
+        >>> from ppsci.autodiff import jet
+        >>> x = paddle.rand([4, 1])
+        >>> x.stop_gradient = False
+        >>> jets, plan = jet.seed({"x": x}, {"x": 2})
+        >>> y = jet.tanh(jets["x"])
+        >>> out = jet.extract(y, ["u"], plan)
+        >>> print(sorted(out))
+        ['u', 'u__x', 'u__x__x']
+
+        >>> # same result as nested reverse mode
+        >>> u = paddle.tanh(x)
+        >>> du_dx = paddle.grad(u, x, create_graph=True)[0]
+        >>> print(bool((out["u__x"] - du_dx).abs().max() < 1e-5))
+        True
     """
     out = {}
     for i, key in enumerate(keys):
