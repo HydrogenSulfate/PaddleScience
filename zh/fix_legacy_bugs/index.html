@@ -5429,7 +5429,7 @@
                   
 
   
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/exp/zensical-pages/docs/zh/index.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/fix_legacy_bugs/docs/zh/index.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
@@ -5441,7 +5441,7 @@
     
       
     
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/exp/zensical-pages/docs/zh/index.md" title="查看本页的源代码" class="md-content__button md-icon">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/fix_legacy_bugs/docs/zh/index.md" title="查看本页的源代码" class="md-content__button md-icon">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
@@ -5516,7 +5516,7 @@
 </blockquote>
 <h2 id="_2">✨特性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#28">编译加速</a></strong>（实验性功能）：通过 <code>to_static=True full_graph=True</code> 一行配置开启 Paddle 静态图与 CINN 编译，加速模型训练。</li>
+<li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#23">编译加速</a></strong> 和 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#24-jet">jet 前向微分</a></strong> ⚡（实验性功能）：一行配置开启 Paddle 编译优化和前向微分，大幅加速模型训练。</li>
 <li>支持 <strong><a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#112">实验源码跟踪</a>，<a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#114">一键启动并行实验</a></strong>，提高科研效率。</li>
 <li>支持简单几何和复杂 STL 几何的采样与布尔运算。</li>
 <li>支持包括 Dirichlet、Neumann、Robin 以及自定义边界条件。</li>
@@ -6373,7 +6373,8 @@
 <p><strong>完整安装流程</strong>：<a href="./install_setup/">安装与使用</a></p>
 <h2 id="_5">🕘最近更新<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>编译加速（实验性功能）</strong>：<code>Solver</code> 支持 <code>to_static=True full_graph=True</code> 静态图与 CINN 整图编译加速，<a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">SPINN</a> 案例端到端训练提速 <strong>7.2 倍</strong>（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#28">编译加速</a>）。</li>
+<li><strong>编译加速（实验性功能）</strong>：<code>Solver</code> 支持 <code>to_static=True full_graph=True</code> 静态图与 CINN 整图编译加速，<a href="/PaddleScience/zh/fix_legacy_bugs/examples/spinn/">SPINN</a> 案例端到端训练提速 <strong>7.2 倍</strong>（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#23">编译加速</a>）。</li>
+<li><strong>jet 前向微分（实验性功能）</strong>：<code>Solver</code> 支持 <code>use_jet=True</code> 开启 Taylor-mode 前向微分，高阶导数方程（如 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/euler_beam/">Euler Beam</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/biharmonic2d/">Biharmonic2D</a>）单步训练提速 1.7～2.0 倍，与编译优化叠加后进一步提升（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/user_guide/#24-jet">jet 前向微分</a>）。</li>
 <li><strong>环境与工程化升级</strong>：全面适配 <strong>Python 3.10～3.12</strong>（含 <code>install_mesh.sh</code> 一键安装 PyMesh 脚本），升级至现代 <code>pyproject.toml</code> 打包规范与 <code>uv</code> 环境管理（详见 <a href="/PaddleScience/zh/fix_legacy_bugs/install_setup/">安装使用</a>）。</li>
 <li><strong>新增前沿科学计算案例</strong>：原生飞桨版大气基础模型 <a href="/PaddleScience/zh/fix_legacy_bugs/examples/aurora/">Aurora</a>（ERA5 与 Solver 全流程）、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/climax/">ClimaX</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/kmcast/">KMCast</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/transolver/">Transolver</a>（汽车风阻预测）、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/preformer/">Preformer</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/UTAE/">UTAE</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>、<a href="/PaddleScience/zh/fix_legacy_bugs/examples/tadf/">TADF</a> 等。</li>
 <li><strong>文档升级</strong>：新增完整英文文档支持，并推荐配合 <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> 辅助理解代码。</li>

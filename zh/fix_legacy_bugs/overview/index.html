@@ -5531,7 +5531,7 @@
                   
 
   
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/exp/zensical-pages/docs/zh/overview.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/fix_legacy_bugs/docs/zh/overview.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
@@ -5543,7 +5543,7 @@
     
       
     
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/exp/zensical-pages/docs/zh/overview.md" title="查看本页的源代码" class="md-content__button md-icon">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/fix_legacy_bugs/docs/zh/overview.md" title="查看本页的源代码" class="md-content__button md-icon">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
@@ -5576,6 +5576,7 @@
 <p>Arch 模块负责各种神经网络模型的组网、参数初始化、前向计算等功能，内置了多种模型供用户使用。</p>
 <h3 id="22-autodiff">2.2 <a href=".././api/autodiff/">AutoDiff</a><a class="headerlink" href="#22-autodiff" title="Permanent link">&para;</a></h3>
 <p>AutoDiff 模块负责计算高阶微分功能，内置基于 Paddle 自动微分机制的全局单例 <code>jacobian</code>、<code>hessian</code> 供用户使用。</p>
+<p>此外提供了实验性的 jet（Taylor-mode）前向微分：把张量连同它沿若干输入方向的归一化 Taylor 系数一起传播，在一次前向中算出模型输出对输入坐标的各阶导数（含混合偏导），对参数的梯度仍走反向。<code>MLP</code>、<code>PirateNet</code> 的 <code>forward_jet</code> 已实现该传播，<code>ppsci.lambdify</code> 和 <code>Solver</code> 在 <code>use_jet=True</code> 时会自动接入（详见 <a href=".././user_guide/#24-jet">jet 前向微分</a>）。</p>
 <h3 id="23-constraint">2.3 <a href=".././api/constraint/">Constraint</a><a class="headerlink" href="#23-constraint" title="Permanent link">&para;</a></h3>
 <figure>
 <p><a class="glightbox" data-type="image" href="../images/overview/constraint.jpg"><img alt="constraint" loading="lazy" src="../images/overview/constraint.jpg" style="height:50%;width:50%" /></a></p>

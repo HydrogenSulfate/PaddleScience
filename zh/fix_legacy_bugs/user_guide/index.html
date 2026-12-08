@@ -5210,7 +5210,7 @@
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.3 编译加速⭐
+        2.3 编译加速⚡
       </span>
     </span>
   </a>
@@ -5804,7 +5804,7 @@
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.3 编译加速⭐
+        2.3 编译加速⚡
       </span>
     </span>
   </a>
@@ -5916,7 +5916,7 @@
                   
 
   
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/exp/zensical-pages/docs/zh/user_guide.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/fix_legacy_bugs/docs/zh/user_guide.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
@@ -5928,7 +5928,7 @@
     
       
     
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/exp/zensical-pages/docs/zh/user_guide.md" title="查看本页的源代码" class="md-content__button md-icon">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/fix_legacy_bugs/docs/zh/user_guide.md" title="查看本页的源代码" class="md-content__button md-icon">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
@@ -5939,7 +5939,7 @@
 
 
 <h1 id="_1">使用指南<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>本文档介绍如何使用 PaddleScience 中的常用基础功能和进阶功能，基础功能包括断点继续训练、迁移学习、模型评估、模型推理；进阶功能包括分布式训练(暂时只支持数据并行)、混合精度训练、梯度累加，以及实验性的 <code>to_static + full_graph</code> 编译优化。</p>
+<p>本文档介绍如何使用 PaddleScience 中的常用基础功能和进阶功能，基础功能包括断点继续训练、迁移学习、模型评估、模型推理；进阶功能包括分布式训练(暂时只支持数据并行)、混合精度训练、梯度累加，以及实验性的 <code>to_static + full_graph</code> 编译优化和 jet 前向微分。</p>
 <h2 id="1">1. 基础功能<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <h3 id="11-yaml-hydra">1.1 使用 YAML + hydra<a class="headerlink" href="#11-yaml-hydra" title="Permanent link">&para;</a></h3>
 <p>PaddleScience 推荐使用 <a href="https://pyyaml.org/wiki/PyYAMLDocumentation">YAML</a> 文件控制程序训练、评估、推理等过程。其主要原理是利用 <a href="https://hydra.cc/">hydra</a> 配置管理工具，从 <code>*.yaml</code> 格式的文件中解析配置参数，并传递给运行代码，以对程序运行时所使用的超参数等字段进行灵活配置，提高实验效率。本章节主要介绍 hydra 配置管理工具的基本使用方法。</p>
@@ -7023,7 +7023,7 @@
 
 TODO -->
 
-<h3 id="23">2.3 编译加速⭐<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<h3 id="23">2.3 编译加速⚡<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">实验性功能</p>
 <p>当前 <code>to_static + full_graph</code> 仍属于实验性功能。大多数通过 Hydra 接收 <code>cfg</code> 的案例已经可以直接在命令行切换，但不同模型、算子和 Paddle 版本的可编译能力并不完全一致。使用前应先与动态图结果比较 loss 和最终指标，并为回退到 <code>full_graph=False</code> 或 <code>to_static=False</code> 预留方案。</p>
@@ -7120,6 +7120,7 @@ TODO -->
 <li><strong>结果与动态图一致</strong>：两种模式下第 1 个 iter 的 loss 完全相同，第 1000 个 iter 的 loss 相对偏差约为 2e-4，各阶段检查点及最终验证精度均基本一致（<code>l2_err = 0.0182</code> 对 <code>0.0179</code>）。</li>
 </ul>
 <p>加速幅度与模型结构和算子组成密切相关，其它案例的提升可能明显不同，应以实测为准。</p>
+<p>对于方程中含三阶及以上导数的案例，还可以在编译之外叠加 <a href="#24-jet">2.4 节的 jet 前向微分</a>，两者相互独立、可以同时开启。</p>
 <p>建议按以下顺序排查和回退：</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="c1"># 1. 首次尝试完整静态图</span>
 </span><span id="__span-64-2"><a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True

@@ -5429,7 +5429,7 @@
                   
 
   
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/exp/zensical-pages/docs/en/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/fix_legacy_bugs/docs/en/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
@@ -5441,7 +5441,7 @@
     
       
     
-    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/exp/zensical-pages/docs/en/index.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/fix_legacy_bugs/docs/en/index.md" title="View source of this page" class="md-content__button md-icon">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
@@ -5517,6 +5517,7 @@
 <h2 id="feature">✨Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">graph compilation acceleration</a></strong> (experimental): enable Paddle static graph and CINN compilation with a single setting (<code>to_static=True full_graph=True</code>) to speed up training.</li>
+<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#29-jet-forward-mode-differentiation">jet forward-mode differentiation</a></strong> (experimental): enable Taylor-mode forward differentiation with <code>use_jet=True</code> to compute every derivative of the model outputs w.r.t. the input coordinates (including mixed partials) in one forward pass. It is independent of compilation and can be enabled together with it.</li>
 <li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#112-save-experiment-code-snapshot">experiment source tracking</a></strong> and <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#114-automate-experiments">one-click parallel experiment launching</a></strong> to boost research productivity.</li>
 <li>Supports sampling and Boolean operations on both primitive geometries and complex STL meshes.</li>
 <li>Supports Dirichlet, Neumann, Robin, and custom boundary conditions.</li>
@@ -6374,6 +6375,7 @@
 <h2 id="recent-updates">🕘Recent Updates<a class="headerlink" href="#recent-updates" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Graph Compilation Acceleration (Experimental)</strong>: <code>Solver</code> supports <code>to_static=True full_graph=True</code> for static graph and CINN full-graph compilation, delivering a <strong>7.2x</strong> end-to-end speedup on <a href="/PaddleScience/en/fix_legacy_bugs/examples/spinn/">SPINN</a> (see <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#28-graph-compilation">Graph Compilation</a>).</li>
+<li><strong>jet Forward-Mode Differentiation (Experimental)</strong>: <code>Solver</code> supports <code>use_jet=True</code> for Taylor-mode forward differentiation, speeding up each training step by 1.7-2.0x on high-order derivative equations such as <a href="/PaddleScience/en/fix_legacy_bugs/examples/euler_beam/">Euler Beam</a> and <a href="/PaddleScience/en/fix_legacy_bugs/examples/biharmonic2d/">Biharmonic2D</a>, with further gains when combined with compilation (see <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#29-jet-forward-mode-differentiation">jet Forward-Mode Differentiation</a>).</li>
 <li><strong>Environment &amp; Engineering Modernization</strong>: Full support for <strong>Python 3.10-3.12</strong> (including the one-click <code>install_mesh.sh</code> PyMesh installer), modern <code>pyproject.toml</code> packaging, and <code>uv</code> environment management (see <a href="/PaddleScience/en/fix_legacy_bugs/install_setup/">Installation &amp; Setup</a>).</li>
 <li><strong>New Frontier Scientific Computing Examples</strong>: Added native PaddlePaddle <a href="/PaddleScience/en/fix_legacy_bugs/examples/aurora/">Aurora</a> foundation atmospheric model (ERA5 &amp; Solver workflows), <a href="/PaddleScience/en/fix_legacy_bugs/examples/climax/">ClimaX</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/kmcast/">KMCast</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/transolver/">Transolver</a> (car aerodynamics), <a href="/PaddleScience/en/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/preformer/">Preformer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/UTAE/">UTAE</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/tadf/">TADF</a>, and more.</li>
 <li><strong>Documentation Upgrade</strong>: Added full English documentation support and <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> integration.</li>
