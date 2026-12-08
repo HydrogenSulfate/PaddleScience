@@ -57,6 +57,7 @@ UNSUPPORTED_OR_STAGED_PLUGINS = {
     "mike",
     "git-revision-date-localized",
 }
+ZENSICAL_ONLY_FEATURES = ("navigation.instant",)
 PYNAME_SENTINEL = "__PYNAME_TAG__:"
 RTD_HREF_RE = re.compile(
     r'href="https?://paddlescience-docs\.readthedocs\.io/(?:zh-cn|en)/latest/([^"]*)"'
@@ -333,6 +334,14 @@ def _filter_plugins(plugins: list[Any]) -> list[Any]:
     return filtered
 
 
+def _apply_zensical_features(cfg: dict[str, Any]) -> None:
+    """Enable features that conflict with the MkDocs i18n language switcher."""
+    features = cfg["theme"].setdefault("features", [])
+    for feature in ZENSICAL_ONLY_FEATURES:
+        if feature not in features:
+            features.append(feature)
+
+
 def _needs_poll_watcher() -> bool:
     if "ZENSICAL_POLL_WATCHER" in os.environ:
         return os.environ["ZENSICAL_POLL_WATCHER"] == "1"
@@ -511,6 +520,7 @@ def build_bilingual(
                 cfg["repo_url"] = repo_url.rstrip("/")
             cfg["edit_uri"] = f"edit/{branch_ref}/docs/{locale}/"
             cfg["theme"]["language"] = locale
+            _apply_zensical_features(cfg)
 
             translations = lang.get("nav_translations") or {}
             if translations:
@@ -712,7 +722,13 @@ def _write_serve_locale_switch_js(source_dir: Path, locales: list[str]) -> Path:
     var anchor = event.target && event.target.closest
       ? event.target.closest("a[hreflang]")
       : null;
-    if (anchor) event.stopImmediatePropagation();
+    if (anchor) {{
+      event.stopImmediatePropagation();
+      // navigation.tracking may have changed the hash after the initial rewrite.
+      if (anchor.dataset.zensicalLocaleTarget === "same-page") {{
+        anchor.hash = location.hash;
+      }}
+    }}
   }}, true);
 
   var here = location.pathname;
@@ -726,6 +742,7 @@ def _write_serve_locale_switch_js(source_dir: Path, locales: list[str]) -> Path:
     var url = new URL(anchor.href);
     url.pathname = target;
     url.hash = location.hash;
+    anchor.dataset.zensicalLocaleTarget = "same-page";
     anchor.href = url.toString();
   }});
 }})();
@@ -794,6 +811,7 @@ def serve_locales(
             cfg["nav"] = _translate_nav(cfg["nav"], translations, path_prefix=locale)
             cfg["site_url"] = f"http://{addr}/"
             cfg["theme"]["language"] = locale
+            _apply_zensical_features(cfg)
             # Concurrent servers must not share the default `site/` output.
             cfg["site_dir"] = f".zensical_serve_site_{locale}"
 

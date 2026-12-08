@@ -279,6 +279,8 @@ plugins:
       handlers:
         python:
           paths: [.]
+          options:
+            show_source: false
   - mkdocs-video
   - git-revision-date-localized:
       enable_creation_date: true
@@ -319,7 +321,6 @@ extra_javascript:
   - javascripts/bd_statistics.js
   - javascripts/mathjax.js
   - javascripts/contributors.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 # Extra css
 extra_css:
