@@ -12,6 +12,22 @@
     python poisson_1d.py mode=eval EVAL.pretrained_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/gpinn/gpinn_poisson_1d_pretrained.pdparams
     ```
 
+=== "Model Export Command"
+
+    ``` sh
+    python poisson_1d.py mode=export device=cpu
+    ```
+
+=== "Model Inference Command"
+
+    ``` sh
+    python poisson_1d.py mode=infer INFER.device=cpu
+    ```
+
+Export and inference use the pretrained model below by default, so no retraining is required. The export prefix is `./inference/gpinn_poisson_1d`. PIR export produces `.json` and `.pdiparams` files, while the legacy format produces `.pdmodel` and `.pdiparams` files.
+
+Inference accepts 1000 `float32` coordinates `x` in $[0,\pi]$ with shape `[1000, 1]` and returns the physical solution `u` with the same shape, rather than the raw MLP output. It saves a comparison plot `pred_u.png` and `infer_u.npz` containing `x` and `u` under `cfg.output_dir`. Static inference currently does not include `du/dx`.
+
 | Pretrained Model | Metrics |
 |:--| :--|
 | [gpinn_poisson_1d_pretrained.pdparams](https://paddle-org.bj.bcebos.com/paddlescience/models/gpinn/gpinn_poisson_1d_pretrained.pdparams) | L2Rel/loss: 0.00006<br>L2Rel/L2Rel(u).u: 0.00335 |
@@ -36,10 +52,10 @@ $$
 f(x) = 8\sin(8x) + \sum_{i=1}^{4} i\sin(ix)
 $$
 
-The boundary conditions are homogeneous Dirichlet conditions:
+The boundary conditions are non-homogeneous Dirichlet conditions:
 
 $$
-u(0) = u(\pi) = 0
+u(0) = 0, \qquad u(\pi) = \pi
 $$
 
 The analytical solution of this equation is

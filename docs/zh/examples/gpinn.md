@@ -12,6 +12,22 @@
     python poisson_1d.py mode=eval EVAL.pretrained_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/gpinn/gpinn_poisson_1d_pretrained.pdparams
     ```
 
+=== "模型导出命令"
+
+    ``` sh
+    python poisson_1d.py mode=export device=cpu
+    ```
+
+=== "模型推理命令"
+
+    ``` sh
+    python poisson_1d.py mode=infer INFER.device=cpu
+    ```
+
+导出和推理默认使用下方预训练模型，无需重新训练。导出文件前缀为 `./inference/gpinn_poisson_1d`；PIR 格式生成 `.json` 和 `.pdiparams`，旧格式生成 `.pdmodel` 和 `.pdiparams`。
+
+推理输入为 $[0,\pi]$ 内 1000 个 `float32` 坐标 `x`（形状 `[1000, 1]`），输出为同形状的物理解 `u`，而非原始 MLP 网络项。`cfg.output_dir` 中会保存预测对比图 `pred_u.png` 和包含 `x`、`u` 的 `infer_u.npz`。当前静态推理不包含 `du/dx`。
+
 | 预训练模型  | 指标 |
 |:--| :--|
 | [gpinn_poisson_1d_pretrained.pdparams](https://paddle-org.bj.bcebos.com/paddlescience/models/gpinn/gpinn_poisson_1d_pretrained.pdparams) | L2Rel/loss: 0.00006<br>L2Rel/L2Rel(u).u: 0.00335 |
@@ -36,10 +52,10 @@ $$
 f(x) = 8\sin(8x) + \sum_{i=1}^{4} i\sin(ix)
 $$
 
-边界条件为齐次的狄利克雷条件：
+边界条件为非齐次狄利克雷边界条件：
 
 $$
-u(0) = u(\pi) = 0
+u(0) = 0, \qquad u(\pi) = \pi
 $$
 
 该方程的解析解为
