@@ -19,6 +19,7 @@ from typing import Callable
 from typing import Optional
 
 import numpy as np
+import paddle
 import paddle.distributed as dist
 from paddle import device
 from paddle import io
@@ -40,6 +41,12 @@ __all__ = [
     "batch_transform",
     "register_to_dataset",
 ]
+
+# Whether CUDA Graph is enabled for this run. When True, DataLoaders are built
+# with a CPU place so that their background GPU prefetch cannot overlap with an
+# outer CUDA Graph capture. Set by `InitCallback.on_job_start` from
+# `cfg.cuda_graph`, which runs before any Constraint is constructed.
+USE_CUDA_GRAPH = False
 
 
 def worker_init_fn(worker_id: int, num_workers: int, rank: int, base_seed: int) -> None:
@@ -117,6 +124,15 @@ def build_dataloader(_dataset, cfg):
         base_seed=cfg.get("seed", _DEFAULT_SEED),
     )
 
+    # resolve output place once, at construction time
+    if USE_CUDA_GRAPH:
+        # CUDA Graph capture must not overlap with background GPU prefetch, so
+        # stage batches on the host; the Solver moves them back outside of any
+        # capture region.
+        places = paddle.CPUPlace()
+    else:
+        places = device.get_device()
+
     # build dataloader
     if getattr(_dataset, "use_pgl", False):
         # Use special dataloader from "Paddle Graph Learning" toolkit.
@@ -149,7 +165,7 @@ def build_dataloader(_dataset, cfg):
             collate_fn = batch_transform.default_collate_fn
         dataloader_ = io.DataLoader(
             dataset=_dataset,
-            places=device.get_device(),
+            places=places,
             batch_sampler=batch_sampler,
             collate_fn=collate_fn,
             num_workers=cfg.get("num_workers", _DEFAULT_NUM_WORKERS),
@@ -193,7 +209,7 @@ def build_dataloader(_dataset, cfg):
 
         dataloader_ = io.DataLoader(
             dataset=_dataset,
-            places=device.get_device(),
+            places=places,
             batch_sampler=batch_sampler,
             collate_fn=collate_fn,
             num_workers=cfg.get("num_workers", _DEFAULT_NUM_WORKERS),
