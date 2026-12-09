@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../images/icons/favicon.png">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -44,7 +44,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -77,7 +77,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -5289,10 +5289,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#28-graph-compilation" class="md-nav__link">
+  <a href="#28-training-acceleration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.8 Graph Compilation⚡
+        2.8 Training Acceleration⚡
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 Training Acceleration⚡">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#281-graph-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.8.1 Graph Compilation
       </span>
     </span>
   </a>
@@ -5300,13 +5312,29 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#29-jet-forward-mode-differentiation" class="md-nav__link">
+  <a href="#282-jet-forward-mode-differentiation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.9 jet Forward-Mode Differentiation
+        2.8.2 jet Forward-Mode Differentiation
       </span>
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#283-cuda-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.8.3 CUDA Graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5883,10 +5911,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#28-graph-compilation" class="md-nav__link">
+  <a href="#28-training-acceleration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.8 Graph Compilation⚡
+        2.8 Training Acceleration⚡
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 Training Acceleration⚡">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#281-graph-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.8.1 Graph Compilation
       </span>
     </span>
   </a>
@@ -5894,13 +5934,29 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#29-jet-forward-mode-differentiation" class="md-nav__link">
+  <a href="#282-jet-forward-mode-differentiation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.9 jet Forward-Mode Differentiation
+        2.8.2 jet Forward-Mode Differentiation
       </span>
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#283-cuda-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.8.3 CUDA Graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5966,7 +6022,7 @@
 
 
 <h1 id="user-guide">User Guide<a class="headerlink" href="#user-guide" title="Permanent link">&para;</a></h1>
-<p>This document describes how to use common basic and advanced features in PaddleScience. Basic features include resuming training from breakpoints, transfer learning, model evaluation, and model inference; advanced features include distributed training (currently only supports data parallelism), mixed precision training, gradient accumulation, and experimental <code>to_static + full_graph</code> compilation and jet forward-mode differentiation.</p>
+<p>This document describes how to use common basic and advanced features in PaddleScience. Basic features include resuming training from breakpoints, transfer learning, model evaluation, and model inference; advanced features include distributed training (currently only supports data parallelism), mixed precision training, gradient accumulation, and experimental training acceleration methods (graph compilation, jet forward-mode differentiation, and CUDA Graph).</p>
 <h2 id="1-basic-features">1. Basic Features<a class="headerlink" href="#1-basic-features" title="Permanent link">&para;</a></h2>
 <h3 id="11-use-yaml-hydra">1.1 Use YAML + hydra<a class="headerlink" href="#11-use-yaml-hydra" title="Permanent link">&para;</a></h3>
 <p>PaddleScience recommends using <a href="https://pyyaml.org/wiki/PyYAMLDocumentation">YAML</a> files to control processes such as program training, evaluation, and inference. Its main principle is to use the <a href="https://hydra.cc/">hydra</a> configuration management tool to parse configuration parameters from files in <code>*.yaml</code> format and pass them to the running code, so as to flexibly configure fields such as hyperparameters used during program runtime and improve experimental efficiency. This chapter mainly introduces the basic usage of the hydra configuration management tool.</p>
@@ -7193,42 +7249,92 @@ TODO -->
 </span></span><span id="__span-72-13"><a id="__codelineno-72-13" name="__codelineno-72-13" href="#__codelineno-72-13"></a><span class="hll">        <span class="n">ppsci</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k1</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">equation</span><span class="p">[</span><span class="s1">'VIV'</span><span class="p">]</span><span class="o">.</span><span class="n">k2</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></span><span id="__span-72-14"><a id="__codelineno-72-14" name="__codelineno-72-14" href="#__codelineno-72-14"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">register_callback_on_iter_begin</span><span class="p">(</span><span class="n">show_learnable_params</span><span class="p">)</span>
 </span></span></code></pre></div>
-<h3 id="28-graph-compilation">2.8 Graph Compilation⚡<a class="headerlink" href="#28-graph-compilation" title="Permanent link">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Experimental feature</p>
-<p><code>to_static + full_graph</code> is currently experimental. Most Hydra examples that pass <code>cfg</code> to <code>Solver</code> can enable it from the command line, but compilability depends on the model, operators, dynamic behavior, and Paddle version. Compare the compiled result with eager execution before relying on it, and keep an easy fallback to <code>full_graph=False</code> or <code>to_static=False</code>.</p>
-</div>
-<p>PaddleScience can enable Paddle JIT static graph conversion and CINN compilation through configuration:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True</ins>
-</span></code></pre></div>
-<p>The same settings can be fixed in YAML:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="nt">to_static</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a><span class="nt">full_graph</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
-<p>The two full-graph modes have different compatibility characteristics:</p>
+<h3 id="28-training-acceleration">2.8 Training Acceleration⚡<a class="headerlink" href="#28-training-acceleration" title="Permanent link">&para;</a></h3>
+<p>PaddleScience provides three independent training acceleration methods that can be enabled separately or combined:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Configuration</th>
-<th style="text-align: left;">Paddle conversion</th>
-<th style="text-align: left;">Characteristics</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Switch</th>
+<th style="text-align: left;">What it targets</th>
+<th style="text-align: left;">Typical gain</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>to_static=True, full_graph=False</code></td>
-<td style="text-align: left;">SOT</td>
-<td style="text-align: left;">Graph breaks can fall back to eager execution, usually improving compatibility</td>
+<td style="text-align: left;"><a href="#281-graph-compilation">2.8.1 Graph Compilation</a></td>
+<td style="text-align: left;"><code>cinn=1</code></td>
+<td style="text-align: left;">Computation graph: static conversion + CINN compilation</td>
+<td style="text-align: left;">Several times per step, with a one-off compilation cost</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>to_static=True, full_graph=True</code></td>
-<td style="text-align: left;">AST/full static conversion</td>
-<td style="text-align: left;">The compiler sees the complete training graph, but control flow and operator restrictions are stricter</td>
+<td style="text-align: left;"><a href="#282-jet-forward-mode-differentiation">2.8.2 jet Forward-Mode Differentiation</a></td>
+<td style="text-align: left;"><code>jet=1</code></td>
+<td style="text-align: left;">Differentiation: Taylor-mode forward mode instead of nested reverse mode</td>
+<td style="text-align: left;">1.7-2.0x per step on high-order equations, lower memory</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#283-cuda-graph">2.8.3 CUDA Graph</a></td>
+<td style="text-align: left;"><code>cuda_graph=1</code></td>
+<td style="text-align: left;">Dispatch overhead: capture and replay the whole training step</td>
+<td style="text-align: left;">A further 3.5-7.7x per step, no accuracy loss</td>
 </tr>
 </tbody>
 </table>
-<p>When <code>to_static=True</code> is enabled, <code>Solver</code> automatically enables primitive operator decomposition, so <code>prim=True</code> is not required. In <code>full_graph</code> mode, Paddle's default skip for <code>matmul_grad</code> Prim VJP decomposition is also cleared to support some higher-order derivative models.</p>
-<p>With <code>full_graph=True</code>, <code>InitCallback</code> also disables DataLoader pinned memory to avoid repeated PIR FastGC warnings caused by checking CUDAPinned tensor lifetimes during asynchronous H2D copies.</p>
+<p>They act on different layers: compilation reduces the number of operators, jet reduces the number of differentiation passes, and CUDA Graph removes the per-iteration kernel launch and dispatch overhead. They can therefore be combined freely, for example:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">cinn<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">jet</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">cuda_graph</span><span class="o">=</span><span class="m">1</span></ins>
+</span></code></pre></div>
+<p>The table below shows the per-step speedup over eager execution that each case achieves with its best switch combination (measured on a single NVIDIA A100 40GB GPU with PaddlePaddle 3.5.0.dev20260914; see the corresponding subsection for details):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">Best switch combination</th>
+<th style="text-align: left;">Per-step speedup</th>
+<th style="text-align: left;">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">gPINN 1D Poisson</td>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>25.79x</strong></td>
+<td style="text-align: left;"><a href="#283-cuda-graph">2.8.3 CUDA Graph</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">SPINN (Helmholtz3D)</td>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>20.70x</strong></td>
+<td style="text-align: left;"><a href="#283-cuda-graph">2.8.3 CUDA Graph</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Biharmonic2D</td>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>9.02x</strong></td>
+<td style="text-align: left;"><a href="#283-cuda-graph">2.8.3 CUDA Graph</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Euler Beam</td>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
+<td style="text-align: left;"><strong>7.67x</strong></td>
+<td style="text-align: left;"><a href="#282-jet-forward-mode-differentiation">2.8.2 jet Forward-Mode Differentiation</a></td>
+</tr>
+</tbody>
+</table>
+<p>All three are experimental. Compare the loss and final metrics on a small scale first, and confirm they agree with eager execution before training for a long time.</p>
+<h4 id="281-graph-compilation">2.8.1 Graph Compilation<a class="headerlink" href="#281-graph-compilation" title="Permanent link">&para;</a></h4>
+<div class="admonition warning">
+<p class="admonition-title">Experimental feature</p>
+<p><code>cinn</code> is currently experimental. Most Hydra examples that pass <code>cfg</code> to <code>Solver</code> can enable it from the command line, but compilability depends on the model, operators, dynamic behavior, and Paddle version. Compare the compiled result with eager execution before relying on it.</p>
+</div>
+<p>PaddleScience can enable Paddle JIT static graph conversion and CINN full-graph compilation through configuration:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">cinn<span class="o">=</span><span class="m">1</span></ins>
+</span></code></pre></div>
+<p>The same setting can be fixed in YAML:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="nt">cinn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<p>When <code>cinn</code> is enabled, <code>Solver</code> automatically enables primitive operator decomposition, so <code>prim=True</code> is not required, and Paddle's default skip for <code>matmul_grad</code> Prim VJP decomposition is cleared to support some higher-order derivative models.</p>
+<p><code>cinn</code> also makes <code>InitCallback</code> disable DataLoader pinned memory to avoid repeated PIR FastGC warnings caused by checking CUDAPinned tensor lifetimes during asynchronous H2D copies.</p>
 <p>This feature is most suitable when:</p>
 <ul>
 <li>input shapes, dtypes, and control flow remain stable during execution;</li>
@@ -7238,8 +7344,8 @@ TODO -->
 </ul>
 <p>The first run includes graph conversion and CINN compilation, which can take much longer than a regular iteration. Later runs with the same configuration and shapes can usually reuse the compiled result. If the log contains repeated pattern-rewrite or shape-inference warnings, or CINN fallback messages, verify correctness and measured performance before enabling the feature broadly.</p>
 <p>Taking the <a href=".././examples/spinn/">SPINN</a> case (Helmholtz3D) as an example, append two arguments to the original training command to enable it:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="nb">cd</span><span class="w"> </span>examples/spinn
-</span><span id="__span-75-2"><a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a>python<span class="w"> </span>helmholtz3d.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True</ins>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="nb">cd</span><span class="w"> </span>examples/spinn
+</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>python<span class="w"> </span>helmholtz3d.py<span class="w"> </span><ins class="critic">cinn<span class="o">=</span><span class="m">1</span></ins>
 </span></code></pre></div>
 <p>The table below compares the two modes when training this case with its default configuration (50 epochs, 50000 iterations in total) on a single NVIDIA A100 40GB GPU with PaddlePaddle 3.5.0.dev20260914:</p>
 <table>
@@ -7247,7 +7353,7 @@ TODO -->
 <tr>
 <th style="text-align: left;">Item</th>
 <th style="text-align: left;">Eager (default)</th>
-<th style="text-align: left;"><code>to_static=True full_graph=True</code></th>
+<th style="text-align: left;"><code>cinn=1</code></th>
 </tr>
 </thead>
 <tbody>
@@ -7290,38 +7396,35 @@ TODO -->
 <li><strong>The result is consistent with eager execution</strong>: the loss of the 1st iteration is identical in both modes, the relative difference of the loss at the 1000th iteration is about 2e-4, and both intermediate checkpoints and final validation accuracy match closely (<code>l2_err = 0.0182</code> vs. <code>0.0179</code>).</li>
 </ul>
 <p>The speedup depends heavily on the model structure and its operators. Other cases may see a noticeably different improvement, so always measure it yourself.</p>
-<p>For cases whose equations contain third- or higher-order derivatives, <a href="#29-jet-forward-mode-differentiation">jet forward-mode differentiation</a> can be added on top of compilation; the two are independent and can be enabled together.</p>
+<p>For cases whose equations contain third- or higher-order derivatives, <a href="#282-jet-forward-mode-differentiation">2.8.2 jet Forward-Mode Differentiation</a> can be added on top of compilation; the two are independent and can be enabled together.</p>
 <p>Use the following sequence when troubleshooting:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="c1"># 1. Try the complete static graph first</span>
-</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True
-</span><span id="__span-76-3"><a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a>
-</span><span id="__span-76-4"><a id="__codelineno-76-4" name="__codelineno-76-4" href="#__codelineno-76-4"></a><span class="c1"># 2. If a graph break or unsupported operator is reported, disable full_graph first</span>
-</span><span id="__span-76-5"><a id="__codelineno-76-5" name="__codelineno-76-5" href="#__codelineno-76-5"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>False
-</span><span id="__span-76-6"><a id="__codelineno-76-6" name="__codelineno-76-6" href="#__codelineno-76-6"></a>
-</span><span id="__span-76-7"><a id="__codelineno-76-7" name="__codelineno-76-7" href="#__codelineno-76-7"></a><span class="c1"># 3. If the SOT/PIR path is still incompatible, return to eager execution</span>
-</span><span id="__span-76-8"><a id="__codelineno-76-8" name="__codelineno-76-8" href="#__codelineno-76-8"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>False
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="c1"># 1. Enable graph compilation</span>
+</span><span id="__span-77-2"><a id="__codelineno-77-2" name="__codelineno-77-2" href="#__codelineno-77-2"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">cinn</span><span class="o">=</span><span class="m">1</span>
+</span><span id="__span-77-3"><a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a>
+</span><span id="__span-77-4"><a id="__codelineno-77-4" name="__codelineno-77-4" href="#__codelineno-77-4"></a><span class="c1"># 2. If a graph break or unsupported operator is reported, fall back to eager execution</span>
+</span><span id="__span-77-5"><a id="__codelineno-77-5" name="__codelineno-77-5" href="#__codelineno-77-5"></a>python<span class="w"> </span>example.py<span class="w"> </span><span class="nv">cinn</span><span class="o">=</span><span class="m">0</span>
 </span></code></pre></div>
 <p>Known limitations include:</p>
 <ul>
-<li><code>mtl.GradNorm</code> is incompatible with <code>to_static=True/PIR</code>; use <code>mtl.Sum()</code> or disable static compilation;</li>
+<li><code>mtl.GradNorm</code> is incompatible with <code>cinn=1</code>; use <code>mtl.Sum()</code> or disable graph compilation;</li>
 <li>data-dependent control flow, dynamic Python objects, and some third-party operators may not be representable in PIR;</li>
-<li><code>full_graph=True</code> disables automatic SOT graph breaks, so unsupported APIs fail directly;</li>
-<li>some operator combinations may expose compiler defects in the current Paddle/CINN version; fall back to <code>full_graph=False</code> and report the failure upstream;</li>
-<li>custom multi-stage scripts may modify <code>to_static</code> or optimizer configuration themselves, so the corresponding example documentation and source code take precedence.</li>
+<li>full static conversion disables automatic graph breaks, so unsupported APIs fail directly;</li>
+<li>some operator combinations may expose compiler defects in the current Paddle/CINN version; fall back to <code>cinn=0</code> and report the failure upstream;</li>
+<li>custom multi-stage scripts may modify compilation or optimizer configuration themselves, so the corresponding example documentation and source code take precedence.</li>
 </ul>
-<h3 id="29-jet-forward-mode-differentiation">2.9 jet Forward-Mode Differentiation<a class="headerlink" href="#29-jet-forward-mode-differentiation" title="Permanent link">&para;</a></h3>
+<h4 id="282-jet-forward-mode-differentiation">2.8.2 jet Forward-Mode Differentiation<a class="headerlink" href="#282-jet-forward-mode-differentiation" title="Permanent link">&para;</a></h4>
 <div class="admonition warning">
 <p class="admonition-title">Experimental feature</p>
-<p><code>use_jet</code> is experimental and disabled by default. After enabling it, compare the loss and final metrics over a few hundred steps against the default reverse-mode result before training for a long time.</p>
+<p><code>jet</code> is experimental and disabled by default. After enabling it, compare the loss and final metrics over a few hundred steps against the default reverse-mode result before training for a long time.</p>
 </div>
 <p>Higher-order derivatives in PINNs are computed by nested <code>paddle.grad</code> calls by default, each order running another backward pass on the graph of the previous one, so the graph grows with the order. PaddleScience experimentally supports Taylor-mode (jet) forward differentiation: every derivative of the model outputs w.r.t. the input coordinates, both pure ones (e.g. <code>u__x__x__x__x</code>) and mixed partials (e.g. <code>u__x__x__y__y</code>), is computed in a single forward pass, while gradients w.r.t. parameters still use reverse mode.</p>
-<p>It is independent of the compilation in 2.8 and can be enabled on its own:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_jet<span class="o">=</span>True</ins>
+<p>It is independent of the compilation in <a href="#281-graph-compilation">2.8.1 Graph Compilation</a> and can be enabled on its own:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">jet<span class="o">=</span><span class="m">1</span></ins>
 </span></code></pre></div>
 <p>The two can also be enabled together:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">to_static<span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True<span class="w"> </span><span class="nv">use_jet</span><span class="o">=</span>True</ins>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">cinn<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">jet</span><span class="o">=</span><span class="m">1</span></ins>
 </span></code></pre></div>
-<p>Scope of <code>use_jet</code>:</p>
+<p>Scope of <code>jet</code>:</p>
 <ul>
 <li>It only applies to equations written as sympy expressions; constraints written as Python functions (e.g. a <code>lambda</code> calling <code>jacobian</code> or <code>hessian</code> directly) keep using reverse mode.</li>
 <li><code>MLP</code> and <code>PirateNet</code> currently support jet, with activations limited to tanh, sigmoid, silu, sin, cos, siren and identity. When a model does not support it, a message is printed and reverse mode is used automatically.</li>
@@ -7352,7 +7455,7 @@ TODO -->
 </tr>
 <tr>
 <td style="text-align: left;">Euler Beam</td>
-<td style="text-align: left;"><code>to_static=True full_graph=True</code></td>
+<td style="text-align: left;"><code>cinn=1</code></td>
 <td style="text-align: left;">4.54 ms</td>
 <td style="text-align: left;">5.47x</td>
 <td style="text-align: left;">1.57 MiB</td>
@@ -7361,7 +7464,7 @@ TODO -->
 </tr>
 <tr>
 <td style="text-align: left;">Euler Beam</td>
-<td style="text-align: left;"><code>to_static=True full_graph=True use_jet=True</code></td>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
 <td style="text-align: left;">3.24 ms</td>
 <td style="text-align: left;"><strong>7.67x</strong></td>
 <td style="text-align: left;">0.56 MiB</td>
@@ -7379,7 +7482,7 @@ TODO -->
 </tr>
 <tr>
 <td style="text-align: left;">Biharmonic2D</td>
-<td style="text-align: left;"><code>to_static=True full_graph=True</code></td>
+<td style="text-align: left;"><code>cinn=1</code></td>
 <td style="text-align: left;">33.9 ms</td>
 <td style="text-align: left;">4.35x</td>
 <td style="text-align: left;">540 MiB</td>
@@ -7388,7 +7491,7 @@ TODO -->
 </tr>
 <tr>
 <td style="text-align: left;">Biharmonic2D</td>
-<td style="text-align: left;"><code>to_static=True full_graph=True use_jet=True</code></td>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
 <td style="text-align: left;">22.1 ms</td>
 <td style="text-align: left;"><strong>6.66x</strong></td>
 <td style="text-align: left;">248 MiB</td>
@@ -7406,7 +7509,7 @@ TODO -->
 </tr>
 <tr>
 <td style="text-align: left;">gPINN 1D Poisson</td>
-<td style="text-align: left;"><code>to_static=True full_graph=True</code></td>
+<td style="text-align: left;"><code>cinn=1</code></td>
 <td style="text-align: left;">2.48 ms</td>
 <td style="text-align: left;">4.80x</td>
 <td style="text-align: left;">N/A</td>
@@ -7415,7 +7518,7 @@ TODO -->
 </tr>
 <tr>
 <td style="text-align: left;">gPINN 1D Poisson</td>
-<td style="text-align: left;"><code>to_static=True full_graph=True use_jet=True</code></td>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
 <td style="text-align: left;">1.65 ms</td>
 <td style="text-align: left;"><strong>7.21x</strong></td>
 <td style="text-align: left;">N/A</td>
@@ -7449,6 +7552,187 @@ TODO -->
   </p>
 <figcaption>Validation error vs. training time on gPINN 1D Poisson (default configuration, 20000 epochs, evaluated every 1000 epochs, compilation excluded from the x-axis)</figcaption>
 </figure>
+<h4 id="283-cuda-graph">2.8.3 CUDA Graph<a class="headerlink" href="#283-cuda-graph" title="Permanent link">&para;</a></h4>
+<div class="admonition warning">
+<p class="admonition-title">Experimental feature</p>
+<p><code>cuda_graph</code> is experimental, disabled by default, and can only be set through the config dict or the command line, not as an argument of <code>Solver.__init__</code>. After enabling it, compare the loss and final metrics against a run without it before training for a long time.</p>
+</div>
+<p>A single PINN training step usually consists of many small operators, each launching its own kernel, so the CPU-side dispatch overhead per iteration is often comparable to the actual GPU compute time. CUDA Graph captures one training step (the forward pass of every constraint, loss aggregation, and backward) into a single graph and replays that graph on each iteration, removing this dispatch overhead.</p>
+<p>It acts on a different layer than the other two methods, so it can be enabled alone or combined with them:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="c1"># enabled alone</span>
+</span><span id="__span-80-2"><a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">cuda_graph<span class="o">=</span><span class="m">1</span></ins>
+</span><span id="__span-80-3"><a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a>
+</span><span id="__span-80-4"><a id="__codelineno-80-4" name="__codelineno-80-4" href="#__codelineno-80-4"></a><span class="c1"># combined with compilation and jet</span>
+</span><span id="__span-80-5"><a id="__codelineno-80-5" name="__codelineno-80-5" href="#__codelineno-80-5"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">cinn<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">jet</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">cuda_graph</span><span class="o">=</span><span class="m">1</span></ins>
+</span></code></pre></div>
+<p>Limitations:</p>
+<ul>
+<li>Requires FP32; cannot be combined with <code>use_amp=True</code>;</li>
+<li>The loss aggregator must be <code>mtl.Sum()</code>, <code>mtl.NTK()</code>, <code>mtl.Relobralo()</code> or <code>mtl.GradNorm()</code>; <code>mtl.AGDA()</code> and <code>mtl.PCGrad()</code> build tensors from gradients while a capture is active and cannot be captured;</li>
+<li>Input shapes must stay fixed for the whole training run.</li>
+</ul>
+<p>When enabled, <code>Solver</code> builds every training constraint's DataLoader with a CPU output so that its background GPU prefetch does not run concurrently with graph capture, then moves each batch back to the GPU outside of the capture region; DataLoaders used for evaluation are unaffected and still output directly to the GPU. <code>cuda_graph</code> therefore adds one extra H2D copy per training batch, but that cost is far smaller than the dispatch time it saves.</p>
+<p>The table below shows one full training run of the <a href=".././examples/gpinn/">gPINN 1D Poisson</a> case with the default configuration (20000 epochs, evaluated every 1000 epochs). Test environment: single NVIDIA A100 40GB, PaddlePaddle 3.5.0.dev20260914:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mode</th>
+<th style="text-align: left;">Per-step time (median)</th>
+<th style="text-align: left;">Speedup vs. eager</th>
+<th style="text-align: left;">First iter time</th>
+<th style="text-align: left;">Total training time</th>
+<th style="text-align: left;">Final loss</th>
+<th style="text-align: left;">Best L2Rel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Eager (default)</td>
+<td style="text-align: left;">12.12 ms</td>
+<td style="text-align: left;">1.00x</td>
+<td style="text-align: left;">0.59 s</td>
+<td style="text-align: left;">248 s</td>
+<td style="text-align: left;">0.00985</td>
+<td style="text-align: left;">0.00345</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cuda_graph=1</code></td>
+<td style="text-align: left;">1.58 ms</td>
+<td style="text-align: left;"><strong>7.67x</strong></td>
+<td style="text-align: left;">0.62 s</td>
+<td style="text-align: left;">32 s</td>
+<td style="text-align: left;">0.00985</td>
+<td style="text-align: left;">0.00345</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
+<td style="text-align: left;">1.66 ms</td>
+<td style="text-align: left;">7.30x</td>
+<td style="text-align: left;">34.48 s (incl. compilation)</td>
+<td style="text-align: left;">43 s</td>
+<td style="text-align: left;">0.00029</td>
+<td style="text-align: left;">0.00339</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;">0.47 ms</td>
+<td style="text-align: left;"><strong>25.79x</strong></td>
+<td style="text-align: left;">25.67 s (incl. compilation)</td>
+<td style="text-align: left;">10 s</td>
+<td style="text-align: left;">0.00029</td>
+<td style="text-align: left;">0.00339</td>
+</tr>
+</tbody>
+</table>
+<p>Per-step time is the median <code>batch_cost</code> over all training log lines after the first iteration; total training time is the wall-clock time from the first to the last training log line.</p>
+<p>From the table:</p>
+<ul>
+<li><strong>CUDA Graph gives a significant speedup in both modes.</strong> Adding it on top of eager mode speeds up each step by 7.67x, and on top of <code>cinn + jet</code> it still gives 3.53x, for a cumulative 25.79x over eager when all three are enabled.</li>
+<li><strong>The gain diminishes as other optimizations are added.</strong> Dispatch overhead accounts for a large share of the eager per-step time (12.12 ms), so removing it pays off most there; <code>cinn + jet</code> already brings the step down to 1.66 ms, leaving a smaller dispatch share, so the additional gain drops from 7.67x to 3.53x.</li>
+<li><strong>No accuracy loss.</strong> In both modes the final loss and best L2Rel are identical with and without CUDA Graph (0.00985 / 0.00345 and 0.00029 / 0.00339), and all 21 evaluations match bit for bit.</li>
+<li><strong>Compilation time also improves.</strong> With CUDA Graph enabled the first iteration drops from 34.48 s to 25.67 s, because the capture phase reuses the static buffers built during warmup.</li>
+</ul>
+<p>The improvement in total training time (248 s to 32 s, 43 s to 10 s) is consistent with the per-step speedup; compilation time (34.48 s) occurs only in the first iteration and is amortized over more iterations.</p>
+<p>The Adam stage (1000 epochs) of the <a href=".././examples/biharmonic2d/">Biharmonic2D</a> case (2D fourth order) benefits as well, same test environment:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mode</th>
+<th style="text-align: left;">Per-step time (median)</th>
+<th style="text-align: left;">Speedup vs. eager</th>
+<th style="text-align: left;">First iter time</th>
+<th style="text-align: left;">Adam stage total time</th>
+<th style="text-align: left;">Final loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Eager (default)</td>
+<td style="text-align: left;">149.97 ms</td>
+<td style="text-align: left;">1.00x</td>
+<td style="text-align: left;">1.01 s</td>
+<td style="text-align: left;">179 s</td>
+<td style="text-align: left;">0.01913</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cuda_graph=1</code></td>
+<td style="text-align: left;">34.96 ms</td>
+<td style="text-align: left;"><strong>4.29x</strong></td>
+<td style="text-align: left;">0.85 s</td>
+<td style="text-align: left;">36 s</td>
+<td style="text-align: left;">0.01913</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
+<td style="text-align: left;">23.10 ms</td>
+<td style="text-align: left;">6.49x</td>
+<td style="text-align: left;">97.82 s (incl. compilation)</td>
+<td style="text-align: left;">24 s</td>
+<td style="text-align: left;">0.01913</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;">16.62 ms</td>
+<td style="text-align: left;"><strong>9.02x</strong></td>
+<td style="text-align: left;">91.44 s (incl. compilation)</td>
+<td style="text-align: left;">17 s</td>
+<td style="text-align: left;">0.01913</td>
+</tr>
+</tbody>
+</table>
+<p>The final loss is identical in all four modes (0.01913), matching the value reported in <a href="#282-jet-forward-mode-differentiation">2.8.2 jet Forward-Mode Differentiation</a> without <code>cuda_graph</code>; adding <code>cuda_graph</code> gives a further 1.39x per-step speedup.</p>
+<p>The effect of adding <code>cuda_graph</code> is equally clear on the <a href=".././examples/spinn/">SPINN</a> case (Helmholtz3D), same test environment. This case runs 50000 iterations over 50 epochs by default; the table below measures a stable stretch of training (3000 iterations for the two eager modes, 2000 for the two compiled modes):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mode</th>
+<th style="text-align: left;">Per-step time (median)</th>
+<th style="text-align: left;">Speedup vs. eager</th>
+<th style="text-align: left;">First iter time</th>
+<th style="text-align: left;">Interval total time</th>
+<th style="text-align: left;">Loss at interval end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Eager (default)</td>
+<td style="text-align: left;">156.89 ms</td>
+<td style="text-align: left;">1.00x</td>
+<td style="text-align: left;">0.84 s</td>
+<td style="text-align: left;">496 s</td>
+<td style="text-align: left;">13.100730</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cuda_graph=1</code></td>
+<td style="text-align: left;">23.51 ms</td>
+<td style="text-align: left;"><strong>6.67x</strong></td>
+<td style="text-align: left;">0.82 s</td>
+<td style="text-align: left;">71 s</td>
+<td style="text-align: left;">13.100730</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
+<td style="text-align: left;">23.03 ms</td>
+<td style="text-align: left;">6.81x</td>
+<td style="text-align: left;">127.26 s (incl. compilation)</td>
+<td style="text-align: left;">43 s</td>
+<td style="text-align: left;">7.937490</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;">7.58 ms</td>
+<td style="text-align: left;"><strong>20.70x</strong></td>
+<td style="text-align: left;">126.79 s (incl. compilation)</td>
+<td style="text-align: left;">16 s</td>
+<td style="text-align: left;">7.937490</td>
+</tr>
+</tbody>
+</table>
+<p>In both modes the loss is identical with and without <code>cuda_graph</code> (13.100730 and 7.937490). Adding it gives 6.67x per step on eager mode and still 3.04x on top of <code>cinn + jet</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Known unsupported pattern</p>
+<p>If a constraint's output expression slices a tensor (e.g. <code>lambda d: d["u"][0:1]</code>), graph capture fails with <code>cudaErrorStreamCaptureInvalidated</code>. The BC constraint of <a href=".././examples/euler_beam/">Euler Beam</a> is confirmed to be affected, and enabling <code>cuda_graph</code> raises an error directly; rewriting such expressions with <code>paddle.index_select</code> makes them capturable. This is the behavior of Paddle's <code>slice</code> operator under CUDA Graph; fall back to <code>cuda_graph=0</code> when you hit it.</p>
+</div>
 <h2 id="3-use-nsight-for-performance-analysis">3. Use Nsight for Performance Analysis<a class="headerlink" href="#3-use-nsight-for-performance-analysis" title="Permanent link">&para;</a></h2>
 <p>Nsight is a development tool suite provided by NVIDIA for developers, providing in-depth tracking, debugging, evaluation and analysis to optimize complex computing applications across NVIDIA GPU and CPU. Detailed documentation can be found in: <a href="https://docs.nvidia.com/nsight-systems/index.html">Nsight Systems Document</a></p>
 <p>PaddleScience initially supports using Nsight for performance analysis. Taking Linux development environment + laplace2d case as an example, follow the steps below to use the nsight tool to generate a performance analysis report and view the analysis results.</p>
@@ -7460,32 +7744,32 @@ TODO -->
 </li>
 <li>
 <p>Run the program with the nsys command to generate a performance analysis file</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><mark class="critic">NVTX<span class="o">=</span><span class="m">1</span><span class="w"> </span>nsys<span class="w"> </span>profile<span class="w"> </span>-t<span class="w"> </span>cuda,nvtx<span class="w"> </span>--stats<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-o</mark><span class="w"> </span><ins class="critic">laplace2d</ins><span class="w"> </span>python<span class="w"> </span>laplace2d.py
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><mark class="critic">NVTX<span class="o">=</span><span class="m">1</span><span class="w"> </span>nsys<span class="w"> </span>profile<span class="w"> </span>-t<span class="w"> </span>cuda,nvtx<span class="w"> </span>--stats<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-o</mark><span class="w"> </span><ins class="critic">laplace2d</ins><span class="w"> </span>python<span class="w"> </span>laplace2d.py
 </span></code></pre></div>
 </li>
 <li>
 <p>View Analysis Results</p>
 <p>After the program ends, performance analysis data will be printed in the terminal (as shown below), and two files <code><ins class="critic">laplace2d</ins>.nsys-rep</code> and <code><ins class="critic">laplace2d</ins>.sqlite</code> will be generated at the relative file path specified by the <code>-o</code> parameter above.</p>
 <p>Use NVIDIA Nsight Systems software on windows to open <code>laplace2d.nsys-rep</code> to view performance analysis data on a graphical interface.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a>...
-</span><span id="__span-80-2"><a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a>...
-</span><span id="__span-80-3"><a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a>Only run 25 steps when 'NVTX' is set in environment for nsight analysis. Exit now ......
-</span><span id="__span-80-4"><a id="__codelineno-80-4" name="__codelineno-80-4" href="#__codelineno-80-4"></a>
-</span><span id="__span-80-5"><a id="__codelineno-80-5" name="__codelineno-80-5" href="#__codelineno-80-5"></a>Generating '/tmp/nsys-report-18e4.qdstrm'
-</span><span id="__span-80-6"><a id="__codelineno-80-6" name="__codelineno-80-6" href="#__codelineno-80-6"></a>[1/7] [========================100%] laplace2d.nsys-rep
-</span><span id="__span-80-7"><a id="__codelineno-80-7" name="__codelineno-80-7" href="#__codelineno-80-7"></a>[2/7] [========================100%] laplace2d.sqlite
-</span><span id="__span-80-8"><a id="__codelineno-80-8" name="__codelineno-80-8" href="#__codelineno-80-8"></a>[3/7] Executing 'nvtx_sum' stats report
-</span><span id="__span-80-9"><a id="__codelineno-80-9" name="__codelineno-80-9" href="#__codelineno-80-9"></a>
-</span><span id="__span-80-10"><a id="__codelineno-80-10" name="__codelineno-80-10" href="#__codelineno-80-10"></a>Time (%)  Total Time (ns)  Instances    Avg (ns)       Med (ns)      Min (ns)     Max (ns)     StdDev (ns)    Style                  Range
-</span><span id="__span-80-11"><a id="__codelineno-80-11" name="__codelineno-80-11" href="#__codelineno-80-11"></a>--------  ---------------  ---------  -------------  -------------  -----------  -----------  -------------  -------  ------------------------------------
-</span><span id="__span-80-12"><a id="__codelineno-80-12" name="__codelineno-80-12" href="#__codelineno-80-12"></a>    15.1      794,212,341         25   31,768,493.6    5,446,410.0    5,328,471  661,841,104  131,265,333.9  PushPop  Loss computation
-</span><span id="__span-80-13"><a id="__codelineno-80-13" name="__codelineno-80-13" href="#__codelineno-80-13"></a>    14.5      766,452,142         25   30,658,085.7    4,369,873.0    4,281,927  659,795,434  131,070,475.4  PushPop  Constraint EQ
-</span><span id="__span-80-14"><a id="__codelineno-80-14" name="__codelineno-80-14" href="#__codelineno-80-14"></a>    13.0      687,324,359      1,300      528,711.0       32,567.5       21,218  641,625,892   17,794,532.4  PushPop  matmul dygraph
-</span><span id="__span-80-15"><a id="__codelineno-80-15" name="__codelineno-80-15" href="#__codelineno-80-15"></a>    12.9      678,475,194          1  678,475,194.0  678,475,194.0  678,475,194  678,475,194            0.0  PushPop  Training iteration 1
-</span><span id="__span-80-16"><a id="__codelineno-80-16" name="__codelineno-80-16" href="#__codelineno-80-16"></a>    12.8      673,614,062      1,300      518,164.7       19,802.5       14,499  641,525,121   17,792,027.2  PushPop  matmul compute
-</span><span id="__span-80-17"><a id="__codelineno-80-17" name="__codelineno-80-17" href="#__codelineno-80-17"></a>    3.9      203,945,648         25    8,157,825.9    8,029,819.0    7,797,185    9,119,496      359,173.3  PushPop  Loss backward
-</span><span id="__span-80-18"><a id="__codelineno-80-18" name="__codelineno-80-18" href="#__codelineno-80-18"></a>    ...
-</span><span id="__span-80-19"><a id="__codelineno-80-19" name="__codelineno-80-19" href="#__codelineno-80-19"></a>    ...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a>...
+</span><span id="__span-82-2"><a id="__codelineno-82-2" name="__codelineno-82-2" href="#__codelineno-82-2"></a>...
+</span><span id="__span-82-3"><a id="__codelineno-82-3" name="__codelineno-82-3" href="#__codelineno-82-3"></a>Only run 25 steps when 'NVTX' is set in environment for nsight analysis. Exit now ......
+</span><span id="__span-82-4"><a id="__codelineno-82-4" name="__codelineno-82-4" href="#__codelineno-82-4"></a>
+</span><span id="__span-82-5"><a id="__codelineno-82-5" name="__codelineno-82-5" href="#__codelineno-82-5"></a>Generating '/tmp/nsys-report-18e4.qdstrm'
+</span><span id="__span-82-6"><a id="__codelineno-82-6" name="__codelineno-82-6" href="#__codelineno-82-6"></a>[1/7] [========================100%] laplace2d.nsys-rep
+</span><span id="__span-82-7"><a id="__codelineno-82-7" name="__codelineno-82-7" href="#__codelineno-82-7"></a>[2/7] [========================100%] laplace2d.sqlite
+</span><span id="__span-82-8"><a id="__codelineno-82-8" name="__codelineno-82-8" href="#__codelineno-82-8"></a>[3/7] Executing 'nvtx_sum' stats report
+</span><span id="__span-82-9"><a id="__codelineno-82-9" name="__codelineno-82-9" href="#__codelineno-82-9"></a>
+</span><span id="__span-82-10"><a id="__codelineno-82-10" name="__codelineno-82-10" href="#__codelineno-82-10"></a>Time (%)  Total Time (ns)  Instances    Avg (ns)       Med (ns)      Min (ns)     Max (ns)     StdDev (ns)    Style                  Range
+</span><span id="__span-82-11"><a id="__codelineno-82-11" name="__codelineno-82-11" href="#__codelineno-82-11"></a>--------  ---------------  ---------  -------------  -------------  -----------  -----------  -------------  -------  ------------------------------------
+</span><span id="__span-82-12"><a id="__codelineno-82-12" name="__codelineno-82-12" href="#__codelineno-82-12"></a>    15.1      794,212,341         25   31,768,493.6    5,446,410.0    5,328,471  661,841,104  131,265,333.9  PushPop  Loss computation
+</span><span id="__span-82-13"><a id="__codelineno-82-13" name="__codelineno-82-13" href="#__codelineno-82-13"></a>    14.5      766,452,142         25   30,658,085.7    4,369,873.0    4,281,927  659,795,434  131,070,475.4  PushPop  Constraint EQ
+</span><span id="__span-82-14"><a id="__codelineno-82-14" name="__codelineno-82-14" href="#__codelineno-82-14"></a>    13.0      687,324,359      1,300      528,711.0       32,567.5       21,218  641,625,892   17,794,532.4  PushPop  matmul dygraph
+</span><span id="__span-82-15"><a id="__codelineno-82-15" name="__codelineno-82-15" href="#__codelineno-82-15"></a>    12.9      678,475,194          1  678,475,194.0  678,475,194.0  678,475,194  678,475,194            0.0  PushPop  Training iteration 1
+</span><span id="__span-82-16"><a id="__codelineno-82-16" name="__codelineno-82-16" href="#__codelineno-82-16"></a>    12.8      673,614,062      1,300      518,164.7       19,802.5       14,499  641,525,121   17,792,027.2  PushPop  matmul compute
+</span><span id="__span-82-17"><a id="__codelineno-82-17" name="__codelineno-82-17" href="#__codelineno-82-17"></a>    3.9      203,945,648         25    8,157,825.9    8,029,819.0    7,797,185    9,119,496      359,173.3  PushPop  Loss backward
+</span><span id="__span-82-18"><a id="__codelineno-82-18" name="__codelineno-82-18" href="#__codelineno-82-18"></a>    ...
+</span><span id="__span-82-19"><a id="__codelineno-82-19" name="__codelineno-82-19" href="#__codelineno-82-19"></a>    ...
 </span></code></pre></div>
 </li>
 </ol>
@@ -7599,7 +7883,7 @@ TODO -->
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
         <script src="../javascripts/bd_statistics.js"></script>

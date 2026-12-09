@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../images/icons/favicon.png">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -44,7 +44,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -77,7 +77,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -6249,7 +6249,7 @@ to make the committed code follow the python <a href="https://pep8.org/">PEP8</a
 <div class="tabbed-block">
 <div class="language-py highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_jet_io_matched</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">Arch</span><span class="p">,</span> <span class="n">first_layer</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Layer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="sd">"""Whether `model` takes one column per input key and gives one column per output</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="sd">    key, which is assumed by `jet.seed` and `jet.extract`.</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="sd">    key, which is assumed by `jet.make_jets` and `jet.extract`.</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="sd">    Args:</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="sd">        model (base.Arch): MLP or PirateNet.</span>
@@ -6886,7 +6886,7 @@ Then according to the algebraic representation formula of ellipse: <span class="
 </span></code></pre></div>
 <p>When a Hydra <code>DictConfig</code> is passed via <code>cfg=cfg</code>, <code>Solver</code> automatically parses the following settings from <code>cfg</code>:</p>
 <ul>
-<li><strong>Global &amp; runtime settings</strong>: <code>output_dir</code>, <code>log_freq</code>, <code>device</code>, <code>use_amp</code> / <code>amp_level</code>, <code>to_static</code> / <code>full_graph</code>, <code>use_vdl</code> / <code>use_tbd</code> / <code>use_wandb</code> / <code>wandb_config</code>;</li>
+<li><strong>Global &amp; runtime settings</strong>: <code>output_dir</code>, <code>log_freq</code>, <code>device</code>, <code>use_amp</code> / <code>amp_level</code>, <code>cinn</code> / <code>jet</code> / <code>cuda_graph</code>, <code>use_vdl</code> / <code>use_tbd</code> / <code>use_wandb</code> / <code>wandb_config</code>;</li>
 <li><strong>Training settings (<code>TRAIN.*</code>)</strong>: <code>epochs</code>, <code>iters_per_epoch</code>, <code>update_freq</code>, <code>save_freq</code>, <code>eval_during_train</code>, <code>start_eval_epoch</code>, <code>eval_freq</code>, <code>checkpoint_path</code>, <code>ema</code> / <code>swa</code>;</li>
 <li><strong>Evaluation settings (<code>EVAL.*</code>)</strong>: <code>compute_metric_by_batch</code>, <code>eval_with_no_grad</code>;</li>
 <li><strong>Pretrained weights</strong>: automatically selected from <code>TRAIN.pretrained_model_path</code>, <code>EVAL.pretrained_model_path</code>, or <code>INFER.pretrained_model_path</code> according to <code>cfg.mode</code>.</li>
@@ -6901,7 +6901,7 @@ Then according to the algebraic representation formula of ellipse: <span class="
 </span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>With YAML configuration in place, you can override hyperparameters directly from the CLI:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>python<span class="w"> </span>demo.py<span class="w"> </span>TRAIN.epochs<span class="o">=</span><span class="m">20000</span><span class="w"> </span>TRAIN.eval_freq<span class="o">=</span><span class="m">500</span><span class="w"> </span><span class="nv">to_static</span><span class="o">=</span>True<span class="w"> </span><span class="nv">full_graph</span><span class="o">=</span>True
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>python<span class="w"> </span>demo.py<span class="w"> </span>TRAIN.epochs<span class="o">=</span><span class="m">20000</span><span class="w"> </span>TRAIN.eval_freq<span class="o">=</span><span class="m">500</span><span class="w"> </span><span class="nv">cinn</span><span class="o">=</span><span class="m">1</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6927,7 +6927,7 @@ Then according to the algebraic representation formula of ellipse: <span class="
 <div class="admonition tip">
 <p class="admonition-title">Notes</p>
 <ul>
-<li><strong>Do not mix <code>cfg</code> with individual hyperparameter arguments</strong>: once <code>cfg=cfg</code> is provided, <code>Solver</code> parses <code>output_dir</code>, <code>epochs</code>, <code>eval_freq</code>, <code>to_static</code>, <code>use_amp</code>, etc. exclusively from <code>cfg</code> and ignores the corresponding standalone arguments. Moreover, features such as <code>TRAIN.ema</code>, <code>TRAIN.swa</code>, and <code>full_graph</code> are only configured via <code>cfg</code>.</li>
+<li><strong>Do not mix <code>cfg</code> with individual hyperparameter arguments</strong>: once <code>cfg=cfg</code> is provided, <code>Solver</code> parses <code>output_dir</code>, <code>epochs</code>, <code>eval_freq</code>, <code>use_amp</code>, etc. exclusively from <code>cfg</code> and ignores the corresponding standalone arguments. Moreover, features such as <code>TRAIN.ema</code>, <code>TRAIN.swa</code>, <code>cinn</code>, <code>jet</code>, and <code>cuda_graph</code> are only configured via <code>cfg</code>.</li>
 <li><strong>Do not pass <code>lr_scheduler</code> separately</strong>: <code>Solver</code> automatically retrieves the bound learning-rate scheduler from <code>optimizer</code>; passing <code>lr_scheduler</code> explicitly triggers a deprecation warning.</li>
 </ul>
 </div>
@@ -7969,7 +7969,7 @@ and contribute the <code>dev_model</code> branch containing your code, documents
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"fix_legacy_bugs","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
         <script src="../javascripts/bd_statistics.js"></script>
