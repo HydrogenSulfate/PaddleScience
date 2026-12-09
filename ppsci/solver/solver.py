@@ -59,6 +59,12 @@ if TYPE_CHECKING:
     from paddle.static import InputSpec
 
 
+# Loss aggregators whose backward can be captured and replayed. AGDA and PCGrad
+# build tensors from gradients while a capture is active, which CUDA Graph
+# rejects, so they are excluded.
+_CUDA_GRAPH_AGGREGATORS = (mtl.Sum, mtl.NTK, mtl.Relobralo, mtl.GradNorm)
+
+
 class Solver:
     """Class for solver.
 
@@ -377,10 +383,13 @@ class Solver:
                 raise ValueError(
                     "CUDA Graph does not support AMP yet; set use_amp=false."
                 )
-            if self.world_size != 1:
-                raise ValueError("CUDA Graph requires single-process execution.")
-            if not isinstance(self.loss_aggregator, mtl.Sum):
-                raise ValueError("CUDA Graph requires Sum loss aggregation.")
+            if not isinstance(self.loss_aggregator, _CUDA_GRAPH_AGGREGATORS):
+                raise ValueError(
+                    "CUDA Graph supports only "
+                    + ", ".join(a.__name__ for a in _CUDA_GRAPH_AGGREGATORS)
+                    + " loss aggregation, but got "
+                    f"'{type(self.loss_aggregator).__name__}'."
+                )
 
         # load model checkpoint, usually used for resume training
         if not cfg:

@@ -42,12 +42,6 @@ __all__ = [
     "register_to_dataset",
 ]
 
-# Whether CUDA Graph is enabled for this run. When True, DataLoaders are built
-# with a CPU place so that their background GPU prefetch cannot overlap with an
-# outer CUDA Graph capture. Set by `InitCallback.on_job_start` from
-# `cfg.cuda_graph`, which runs before any Constraint is constructed.
-USE_CUDA_GRAPH = False
-
 
 def worker_init_fn(worker_id: int, num_workers: int, rank: int, base_seed: int) -> None:
     """Callback function on each worker subprocess after seeding and before data loading.
@@ -65,7 +59,20 @@ def worker_init_fn(worker_id: int, num_workers: int, rank: int, base_seed: int) 
     random.seed(worker_seed)
 
 
-def build_dataloader(_dataset, cfg):
+def build_dataloader(_dataset, cfg, *, stage_on_host: bool = False):
+    """Build a dataloader for the given dataset.
+
+    Args:
+        _dataset: Dataset to load from.
+        cfg (Dict[str, Any]): Dataloader config.
+        stage_on_host (bool, optional): Whether to keep batches on the host, so
+            that the loader's background GPU prefetch cannot overlap with a CUDA
+            Graph capture. Only training constraints should opt in. Defaults to
+            False.
+
+    Returns:
+        The built dataloader, or the dataset itself when it is an IterableDataset.
+    """
     world_size = dist.get_world_size()
     # just return IterableDataset as dataloader
     if isinstance(_dataset, io.IterableDataset):
@@ -125,10 +132,11 @@ def build_dataloader(_dataset, cfg):
     )
 
     # resolve output place once, at construction time
-    if USE_CUDA_GRAPH:
+    if stage_on_host:
         # CUDA Graph capture must not overlap with background GPU prefetch, so
         # stage batches on the host; the Solver moves them back outside of any
-        # capture region.
+        # capture region. Only training constraints opt in: evaluation data never
+        # enters a capture, and a CPU place would break `all_gather` under DDP.
         places = paddle.CPUPlace()
     else:
         places = device.get_device()
