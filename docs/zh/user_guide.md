@@ -1253,11 +1253,10 @@ python example.py {++cinn=1 jet=1 cuda_graph=1++}
 使用限制：
 
 - 需要 FP32 精度，不能与 `use_amp=True` 同时使用；
-- 需要单进程执行；
-- 需要 `mtl.Sum()` 损失聚合器；
+- 损失聚合器需为 `mtl.Sum()`、`mtl.NTK()`、`mtl.Relobralo()` 或 `mtl.GradNorm()`，其中 `mtl.AGDA()` 和 `mtl.PCGrad()` 会在图捕获期间从梯度构造张量，无法捕获；
 - 输入 shape 在整个训练期间必须固定。
 
-开启后，`Solver` 会把各约束的 DataLoader 构造为 CPU 输出，使其后台 GPU 预取不与图捕获并发，再在捕获区间之外把每个 batch 搬回 GPU。因此 `cuda_graph` 会让 DataLoader 额外多做一次 H2D 拷贝，但这一开销远小于省下的调度时间。
+开启后，`Solver` 会把各训练约束的 DataLoader 构造为 CPU 输出，使其后台 GPU 预取不与图捕获并发，再在捕获区间之外把每个 batch 搬回 GPU；验证用的 DataLoader 不受影响，仍直接输出到 GPU。因此 `cuda_graph` 会让训练 DataLoader 额外多做一次 H2D 拷贝，但这一开销远小于省下的调度时间。
 
 下表是 [gPINN 1D Poisson](./examples/gpinn.md) 案例按默认配置（20000 个 epoch，每 1000 个 epoch 评估一次）完整训练一次的实测结果。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914：
 

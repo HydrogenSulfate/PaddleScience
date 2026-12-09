@@ -1419,11 +1419,10 @@ python example.py {++cinn=1 jet=1 cuda_graph=1++}
 Limitations:
 
 - Requires FP32; cannot be combined with `use_amp=True`;
-- Requires single-process execution;
-- Requires the `mtl.Sum()` loss aggregator;
+- The loss aggregator must be `mtl.Sum()`, `mtl.NTK()`, `mtl.Relobralo()` or `mtl.GradNorm()`; `mtl.AGDA()` and `mtl.PCGrad()` build tensors from gradients while a capture is active and cannot be captured;
 - Input shapes must stay fixed for the whole training run.
 
-When enabled, `Solver` builds every constraint's DataLoader with a CPU output so that its background GPU prefetch does not run concurrently with graph capture, then moves each batch back to the GPU outside of the capture region. `cuda_graph` therefore adds one extra H2D copy per batch, but that cost is far smaller than the dispatch time it saves.
+When enabled, `Solver` builds every training constraint's DataLoader with a CPU output so that its background GPU prefetch does not run concurrently with graph capture, then moves each batch back to the GPU outside of the capture region; DataLoaders used for evaluation are unaffected and still output directly to the GPU. `cuda_graph` therefore adds one extra H2D copy per training batch, but that cost is far smaller than the dispatch time it saves.
 
 The table below shows one full training run of the [gPINN 1D Poisson](./examples/gpinn.md) case with the default configuration (20000 epochs, evaluated every 1000 epochs). Test environment: single NVIDIA A100 40GB, PaddlePaddle 3.5.0.dev20260914:
 
