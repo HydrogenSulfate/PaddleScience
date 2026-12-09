@@ -168,7 +168,8 @@ class InitCallback(Callback):
         )
         if constraint_base.Constraint.USE_CUDA_GRAPH:
             logger.message(
-                "CUDA Graph is enabled, DataLoaders will stage batches on the host."
+                "CUDA Graph is enabled, training constraint DataLoaders will stage "
+                "batches on the host."
             )
 
         # === Optionally log git info & dump uncommitted diff ===
