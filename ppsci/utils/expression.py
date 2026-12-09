@@ -60,7 +60,7 @@ def _model_forward(
 ) -> Tuple[Dict[str, "paddle.Tensor"], Dict[str, "paddle.Tensor"]]:
     """Run model forward, return output dict and data dict for equation forward.
 
-    If expressions contain a JetNode of `model`(`lambdify` with `use_jet=True`),
+    If expressions contain a JetNode of `model`(`lambdify` with `jet=True`),
     the jet forward already gives model outputs together with their derivatives,
     so the plain model forward is skipped.
     """

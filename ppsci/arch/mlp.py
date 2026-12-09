@@ -140,7 +140,7 @@ class FourierEmbedding(nn.Layer):
 
 def _jet_io_matched(model: base.Arch, first_layer: nn.Layer) -> bool:
     """Whether `model` takes one column per input key and gives one column per output
-    key, which is assumed by `jet.seed` and `jet.extract`.
+    key, which is assumed by `jet.make_jets` and `jet.extract`.
 
     Args:
         model (base.Arch): MLP or PirateNet.
@@ -382,7 +382,7 @@ class MLP(base.Arch):
         supported, reason = self.jet_supported()
         if not supported:
             raise NotImplementedError(f"forward_jet is unavailable: {reason}.")
-        x, plan = jet.seed(x, derivatives)
+        x, plan = jet.make_jets(x, derivatives)
         if self.periods:
             x = jet.period_embedding(x, self.period_emb)
         y = jet.concat([x[key] for key in self.input_keys], axis=-1)
@@ -969,7 +969,7 @@ class PirateNet(base.Arch):
         supported, reason = self.jet_supported()
         if not supported:
             raise NotImplementedError(f"forward_jet is unavailable: {reason}.")
-        x, plan = jet.seed(x, derivatives)
+        x, plan = jet.make_jets(x, derivatives)
         if self.periods:
             x = jet.period_embedding(x, self.period_emb)
         y = jet.concat([x[key] for key in self.input_keys], axis=-1)

@@ -151,7 +151,7 @@ def test_complicated_symbolic():
 
 
 @pytest.mark.parametrize("order", [2, 4])
-def test_lambdify_use_jet_from_third_order(order, monkeypatch):
+def test_lambdify_jet_from_third_order(order, monkeypatch):
     paddle.seed(2023)
     t, x = sp.symbols("t x")
     u = sp.Function("u")(t, x)
@@ -165,9 +165,9 @@ def test_lambdify_use_jet_from_third_order(order, monkeypatch):
     ppsci.autodiff.clear()
 
     # jet is only used when the highest derivative order is at least 3
-    use_jet = order >= 3
-    func = ppsci.lambdify(expr, model, fuse_derivative=True, use_jet=True)
-    assert any(isinstance(n, JetNode) for n in func.callable_nodes) == use_jet
+    jet = order >= 3
+    func = ppsci.lambdify(expr, model, fuse_derivative=True, jet=True)
+    assert any(isinstance(n, JetNode) for n in func.callable_nodes) == jet
 
     num_grads = []
     grad = paddle.grad
@@ -181,18 +181,18 @@ def test_lambdify_use_jet_from_third_order(order, monkeypatch):
     ppsci.autodiff.clear()
 
     # jet computes all derivatives in the forward pass without paddle.grad
-    assert (len(num_grads) == 0) == use_jet
+    assert (len(num_grads) == 0) == jet
     err = float((out - ref).abs().max())
     assert err <= 1e-4 * (float(ref.abs().max()) + 1e-6)
 
 
-@pytest.mark.parametrize("use_jet", [None, True])
-def test_lambdify_jet_opt_in_and_fallback(use_jet):
+@pytest.mark.parametrize("jet", [None, True])
+def test_lambdify_jet_opt_in_and_fallback(jet):
     """jet is off by default, and unsupported models fall back to reverse mode."""
     paddle.seed(2023)
     x = sp.Symbol("x")
     expr = sp.Function("u")(x).diff(x, 4)
-    kwargs = {} if use_jet is None else {"use_jet": use_jet}
+    kwargs = {} if jet is None else {"jet": jet}
     models = [
         ppsci.arch.MLP(("x",), ("u",), 2, 16),
         ppsci.arch.ModifiedMLP(("x",), ("u",), 2, 16),
@@ -204,7 +204,7 @@ def test_lambdify_jet_opt_in_and_fallback(use_jet):
         func = ppsci.lambdify(expr, model, **kwargs)
         has_jet = any(isinstance(n, JetNode) for n in func.callable_nodes)
         # only the first model(MLP with tanh) supports jet
-        assert has_jet == (use_jet is True and i == 0)
+        assert has_jet == (jet is True and i == 0)
         out = func({**data})
         ppsci.autodiff.clear()
         ref = ppsci.lambdify(expr, model)({**data})
@@ -216,7 +216,7 @@ def test_lambdify_jet_to_static():
     paddle.seed(2023)
     x = sp.Symbol("x")
     model = ppsci.arch.MLP(("x",), ("u",), 2, 16)
-    func = ppsci.lambdify(sp.Function("u")(x).diff(x, 4), model, use_jet=True)
+    func = ppsci.lambdify(sp.Function("u")(x).diff(x, 4), model, jet=True)
     data = {"x": paddle.rand([16, 1])}
     data["x"].stop_gradient = False
     ref = func({**data})
@@ -242,9 +242,9 @@ def test_lambdify_jet_with_mixed_derivative(monkeypatch):
     params = list(model.parameters())
 
     outs, grads = [], []
-    for use_jet in (False, True):
-        func = ppsci.lambdify(expr, model, fuse_derivative=True, use_jet=use_jet)
-        assert any(isinstance(n, JetNode) for n in func.callable_nodes) == use_jet
+    for jet in (False, True):
+        func = ppsci.lambdify(expr, model, fuse_derivative=True, jet=jet)
+        assert any(isinstance(n, JetNode) for n in func.callable_nodes) == jet
         num_grads = []
         grad = paddle.grad
         monkeypatch.setattr(
@@ -255,7 +255,7 @@ def test_lambdify_jet_with_mixed_derivative(monkeypatch):
         out = func({**data})
         monkeypatch.undo()
         ppsci.autodiff.clear()
-        assert (len(num_grads) == 0) == use_jet
+        assert (len(num_grads) == 0) == jet
         outs.append(out)
         grads.append(paddle.grad((out**2).mean(), params, allow_unused=True))
     assert float((outs[1] - outs[0]).abs().max()) <= 1e-4 * float(outs[0].abs().max())

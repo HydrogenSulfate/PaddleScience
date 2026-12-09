@@ -42,7 +42,7 @@ __all__ = [
     "Jet",
     "Plan",
     "make_plan",
-    "seed",
+    "make_jets",
     "extract",
     "linear",
     "matmul",
@@ -65,22 +65,65 @@ __all__ = [
 
 
 class Jet:
-    """Truncated Taylor expansion of a tensor along several input directions.
+    r"""Truncated Taylor expansion of a tensor along several input directions.
 
-    `coeffs[0]` is the value with shape [N, F]. `coeffs[k]` (k >= 1) has shape
-    [D_k, N, F], where row d holds (1/k!) * d^k(value)/dv_d^k along direction d.
-    Directions are sorted by descending order, so the directions that need order
-    k always form a prefix of length `sizes[k]` (D_k).
+    Formally, let $f:\mathbb{R}^m\to\mathbb{R}^F$ be a tensor-valued function,
+    $x_n$ be the n-th point in a batch of $N$ points, and $v_d$ be the d-th input
+    direction. The normalized Taylor coefficients are
+
+    $$
+    C_{k,d,n,j}
+    = \frac{1}{k!}
+    \left.\left(\frac{d}{dt}\right)^k f_j(x_n + t v_d)\right|_{t=0},
+    $$
+
+    so the Taylor expansion along direction $v_d$ is
+
+    $$
+    f_j(x_n + t v_d)
+    = \sum_{k=0}^{K} C_{k,d,n,j} t^k + O(t^{K+1}).
+    $$
+
+    Here, $K$ is the highest propagated order. `coeffs[k][d, n, j]` corresponds to
+    $C_{k,d,n,j}$. `coeffs[0]` is the function value itself, with
+    `coeffs[0][n, j]` corresponding to $f_j(x_n)$; it has no direction axis
+    because the same value is shared by all directions.
+
+    The shapes and indices have the following meanings:
+
+    - `coeffs[0]`: shape $[N, F]$, where $N$ is the number of input points in the
+      batch and $F$ is the number of output features of $f$.
+    - `coeffs[k]` for $k \geq 1$: shape $[D_k, N, F]$. Index $d$ selects the
+      direction, $n$ selects the input point, and $j$ selects the output feature.
+    - $D_k$ = `sizes[k]` is the number of directions that carry order $k$ or higher,
+      i.e. $D_k = |\{d:\mathrm{order}(v_d) \geq k\}|$. Directions are sorted by
+      descending order, so the directions needed at order $k$ occupy indices
+      $0$ through $D_k-1$. Thus `sizes = (1, D_1, ..., D_K)` and
+      $D_1 \geq D_2 \geq \cdots \geq D_K$.
+
+    For example, let $f(x, y) = x^2 + xy$, evaluate it at $(x, y) = (1, 2)$, and
+    propagate to order 2 along $v_0 = (1, 0)$ and $v_1 = (0, 1)$. In this example,
+    $N = 1$, $F = 1$, and both directions are used at orders 1 and 2:
+
+    $$
+    f(1 + t, 2) = 3 + 4t + t^2, \qquad f(1, 2 + t) = 3 + t.
+    $$
+
+    Therefore, `sizes = (1, 2, 2)`, and the coefficients are
+
+        coeffs[0] = [[3.]]                  # shape [1, 1]
+        coeffs[1] = [[[4.]], [[1.]]]        # shape [2, 1, 1]: D_1 = 2 directions
+        coeffs[2] = [[[1.]], [[0.]]]        # shape [2, 1, 1]: D_2 = 2 directions
 
     Args:
-        coeffs (List[paddle.Tensor]): Taylor coefficients from order 0 to K.
+        coeffs (List[paddle.Tensor]): Taylor coefficients from order 0 to $K$.
         sizes (Tuple[int, ...]): Number of directions for each order, sizes[0] is 1.
 
     Examples:
         >>> import paddle
         >>> from ppsci.autodiff import jet
         >>> x = paddle.rand([4, 1])
-        >>> jets, plan = jet.seed({"x": x}, {"x": 2})
+        >>> jets, plan = jet.make_jets({"x": x}, {"x": 2})
         >>> print(jets["x"].order)
         2
         >>> print(list(jets["x"].coeffs[0].shape))
@@ -88,6 +131,7 @@ class Jet:
         >>> print(list(jets["x"].coeffs[1].shape))
         [1, 4, 1]
     """
+
     def __init__(self, coeffs: List["paddle.Tensor"], sizes: Tuple[int, ...]):
         self.coeffs = coeffs
         self.sizes = sizes
@@ -107,16 +151,50 @@ JetLike = Union[Jet, "paddle.Tensor", float]
 
 
 class Plan:
-    """Directions to propagate jets along, and how to read derivatives from them.
+    r"""Directions to propagate jets along, and how to read derivatives from them.
 
-    A pure derivative such as `u__x__x` is read from the jet along the coordinate
-    axis of `x`. For a mixed one of order k such as `u__x__x__y__y`, the k-th
-    normalized Taylor coefficient along a unit direction v is the sum of
-    v^a / a! * d^a u over all multi-indices a with |a| = k, so the derivatives of
-    order k are solved from the coefficients along enough directions. For the
-    involved variables, the directions are {g / |g| : g_1 + ... + g_m = K}, which
-    gives a solvable linear system and contains the coordinate axes. Use
-    `make_plan` to build a plan.
+    A pure derivative along coordinate axis $e_i$ is read directly from the
+    normalized Taylor coefficient $c_k(e_i)$:
+
+    $$
+    \frac{\partial^k u}{\partial x_i^k} = k! c_k(e_i).
+    $$
+
+    For a mixed derivative, let $\alpha=(\alpha_1,\ldots,\alpha_m)$ be a
+    multi-index with $|\alpha|=\alpha_1+\cdots+\alpha_m=k$, and define
+    $v^\alpha=\prod_i v_i^{\alpha_i}$, $\alpha!=\prod_i\alpha_i!$, and
+    $\partial^\alpha u=\partial_{x_1}^{\alpha_1}\cdots\partial_{x_m}^{\alpha_m}u$.
+    The normalized order-$k$ coefficient along a unit direction $v$ is
+
+    $$
+    c_k(v) = \sum_{|\alpha|=k} \frac{v^\alpha}{\alpha!}\partial^\alpha u.
+    $$
+
+    For example, when $k=2$ and the input variables are $x$ and $y$,
+
+    $$
+    c_2(v) = \frac{v_x^2}{2}u_{xx} + v_xv_yu_{xy} + \frac{v_y^2}{2}u_{yy}.
+    $$
+
+    A named mixed partial is isolated by a weighted sum of coefficients along
+    enough directions:
+
+    $$
+    \partial^\alpha u = \sum_d w_{\alpha,d} c_k(v_d),
+    $$
+
+    where $w_{\alpha,d}$ are the weights stored in `reads`. For the involved
+    variables, the directions are chosen from
+
+    $$
+    \left\{ \frac{g}{\lVert g\rVert_2} :
+    g\in\mathbb{Z}_{\geq 0}^m,\ g_1+\cdots+g_m=K \right\},
+    $$
+
+    which includes the coordinate axes and gives a solvable linear system. Use
+    `make_plan` to build a plan. For example, `u__x__x__y__y` corresponds to
+    $\partial_x^2\partial_y^2u$ with $k=4$ and is read by combining the
+    fourth-order coefficients along these directions.
 
     Args:
         directions (List[Dict[str, float]]): Unit direction of each jet over input
@@ -312,11 +390,14 @@ def make_plan(derivatives: Union[Dict[str, int], Sequence[Tuple[str, ...]]]) -> 
     )
 
 
-def seed(
+def make_jets(
     inputs: Dict[str, "paddle.Tensor"],
     directions: Union[Dict[str, int], Sequence[Tuple[str, ...]], Plan],
 ) -> Tuple[Dict[str, Jet], Plan]:
     """Build input jets along the directions of a `Plan`.
+
+    This initializes primal values and their tangent (direction) coefficients;
+    it is unrelated to random-number seeding.
 
     Args:
         inputs (Dict[str, paddle.Tensor]): Input tensors with shape [N, 1].
@@ -332,7 +413,7 @@ def seed(
         >>> import paddle
         >>> from ppsci.autodiff import jet
         >>> x = paddle.rand([4, 1])
-        >>> jets, plan = jet.seed({"x": x}, {"x": 2})
+        >>> jets, plan = jet.make_jets({"x": x}, {"x": 2})
         >>> print(len(jets["x"].coeffs))
         3
         >>> print(plan.suffixes)
@@ -357,7 +438,7 @@ def seed(
         coeffs.append(paddle.stack(first))
         for k in range(2, len(sizes)):
             coeffs.append(paddle.stack([zero] * sizes[k]))
-        # NOTE: seeds follow x.stop_gradient. A matmul input mixing grad and no-grad
+        # NOTE: jets follow x.stop_gradient. A matmul input mixing grad and no-grad
         # parts breaks the double backward in Paddle, which runs when a reverse-mode
         # derivative is taken on jet outputs
         for c in coeffs[1:]:
@@ -372,7 +453,7 @@ def extract(jet: Jet, keys: Sequence[str], plan: Plan) -> Dict[str, "paddle.Tens
     Args:
         jet (Jet): Output jet with F == len(keys).
         keys (Sequence[str]): Output names of each feature column.
-        plan (Plan): Plan returned by `seed`.
+        plan (Plan): Plan returned by `make_jets`.
 
     Returns:
         Dict[str, paddle.Tensor]: Value and all derivatives of the plan, named in
@@ -383,7 +464,7 @@ def extract(jet: Jet, keys: Sequence[str], plan: Plan) -> Dict[str, "paddle.Tens
         >>> from ppsci.autodiff import jet
         >>> x = paddle.rand([4, 1])
         >>> x.stop_gradient = False
-        >>> jets, plan = jet.seed({"x": x}, {"x": 2})
+        >>> jets, plan = jet.make_jets({"x": x}, {"x": 2})
         >>> y = jet.tanh(jets["x"])
         >>> out = jet.extract(y, ["u"], plan)
         >>> print(sorted(out))
@@ -396,15 +477,23 @@ def extract(jet: Jet, keys: Sequence[str], plan: Plan) -> Dict[str, "paddle.Tens
         True
     """
     out = {}
-    for i, key in enumerate(keys):
-        out[key] = jet.coeffs[0][:, i : i + 1]
+    single_key = len(keys) == 1 and jet.coeffs[0].shape[-1] == 1
+    if single_key:
+        # Avoid a no-op feature slice for an output already shaped [N, 1].
+        out[keys[0]] = jet.coeffs[0]
+    else:
+        for i, key in enumerate(keys):
+            out[key] = jet.coeffs[0][:, i : i + 1]
     for suffix, k, weights in plan.reads:
         value = None
         for d, w in weights:
             term = jet.coeffs[k][d] if w == 1.0 else jet.coeffs[k][d] * w
             value = term if value is None else value + term
-        for i, key in enumerate(keys):
-            out[key + suffix] = value[:, i : i + 1]
+        if single_key:
+            out[keys[0] + suffix] = value
+        else:
+            for i, key in enumerate(keys):
+                out[key + suffix] = value[:, i : i + 1]
     return out
 
 
@@ -473,6 +562,12 @@ def scale(a: Jet, factor: Union["paddle.Tensor", float]) -> Jet:
 
 def mul(a: Jet, b: Jet) -> Jet:
     """Elementwise a * b by Cauchy product of Taylor coefficients."""
+    if a is b:
+        return _new(
+            a,
+            [a.coeffs[0] * a.coeffs[0]]
+            + [_self_product(a.coeffs, k) for k in range(1, a.order + 1)],
+        )
     coeffs = [a.coeffs[0] * b.coeffs[0]]
     for k in range(1, a.order + 1):
         num = a.sizes[k]

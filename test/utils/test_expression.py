@@ -165,12 +165,12 @@ def test_eval_forward_with_expr_and_callable_loss():
 
 
 @pytest.mark.parametrize(
-    "use_jet, order, num_model_calls",
+    "jet, order, num_model_calls",
     # jet gives "u" together with its derivatives, so the plain model forward is
     # skipped, but jet is only used for derivatives of order >= 3
     [(False, 3, 1), (True, 3, 0), (True, 2, 1)],
 )
-def test_eval_forward_jet_skips_model_forward(use_jet, order, num_model_calls):
+def test_eval_forward_jet_skips_model_forward(jet, order, num_model_calls):
     model = _make_model()
     solver = _make_expr_solver()
     validator = _FakeValidator(loss=None)
@@ -180,7 +180,7 @@ def test_eval_forward_jet_skips_model_forward(use_jet, order, num_model_calls):
     x = sp.Symbol("x")
     expr = sp.Function("u")(x, sp.Symbol("y")).diff(x, order)
     key = "u" + "__x" * order
-    expr_dict = {key: ppsci.lambdify(expr, model, use_jet=use_jet)}
+    expr_dict = {key: ppsci.lambdify(expr, model, jet=jet)}
 
     num_calls = []
     handle = model.register_forward_pre_hook(lambda *args: num_calls.append(1))

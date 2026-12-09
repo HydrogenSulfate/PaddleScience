@@ -884,7 +884,7 @@ def lambdify(
     create_graph: bool = True,
     retain_graph: Optional[bool] = None,
     fuse_derivative: bool = False,
-    use_jet: bool = False,
+    jet: bool = False,
 ) -> Union[ComposedNode, List[ComposedNode]]:
     """Convert sympy expression to callable function.
 
@@ -914,7 +914,7 @@ def lambdify(
             else will compute sum(grad(u, [x, y])) if fuse_derivative=True as is more
             efficient in backward-graph. Defaults to False, as it is experimental so not
             enabled by default if used independently.
-        use_jet (bool, optional): Whether to compute derivatives of model outputs
+        jet (bool, optional): Whether to compute derivatives of model outputs
             w.r.t. model inputs, both pure(e.g. 'u__x__x__x__x') and mixed(e.g.
             'u__x__x__y__y') ones, by Taylor-mode forward differentiation in one
             pass(see `ppsci.autodiff.jet`) instead of nested `paddle.grad`. Only
@@ -1184,7 +1184,7 @@ def lambdify(
             break
 
     # [Optional] Compute pure derivatives by jet before other nodes
-    if use_jet:
+    if jet:
         _insert_jet_nodes(
             [expr] if isinstance(expr, sp.Basic) else list(expr),
             callable_nodes_group,
