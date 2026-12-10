@@ -11,7 +11,8 @@
     wget -c https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip
     # windows
     # curl https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip -o mlcfd_data.zip
-    unzip mlcfd_data.zip
+    unzip mlcfd_data.zip -d mlcfd_data
+    pip install -r requirements.txt
     python main.py
     ```
 
@@ -26,7 +27,8 @@
     wget -c https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip
     # windows
     # curl https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip -o mlcfd_data.zip
-    unzip mlcfd_data.zip
+    unzip mlcfd_data.zip -d mlcfd_data
+    pip install -r requirements.txt
     python main.py mode=eval EVAL.pretrained_model_path=https://paddle-org.bj.bcebos.com/paddlescience/models/transolver/transolver_pretrained.pdparams
     ```
 
@@ -47,7 +49,8 @@
     wget -c https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip
     # windows
     # curl https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip -o mlcfd_data.zip
-    unzip mlcfd_data.zip
+    unzip mlcfd_data.zip -d mlcfd_data
+    pip install -r requirements.txt
     python main.py mode=infer
     ```
 
