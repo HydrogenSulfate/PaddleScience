@@ -936,7 +936,7 @@ In addition to example code, PaddleScience maintains detailed documentation writ
 Local rendering preview is needed while writing docs to verify formatting and links. Install Zensical and its required packages with:
 
 ``` sh
-uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
+uv pip install -r docs/requirements.txt \
     --default-index https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 

@@ -944,7 +944,7 @@ solver.visualize()
 文档撰写过程中需进行本地渲染预览以检查格式与链接是否有误，请执行以下命令安装 Zensical 及相关依赖包：
 
 ``` sh
-uv pip install zensical mkdocstrings mkdocstrings-python pyyaml \
+uv pip install -r docs/requirements.txt \
     --default-index https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
