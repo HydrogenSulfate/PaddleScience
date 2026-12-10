@@ -212,17 +212,22 @@ def train(cfg: DictConfig):
     # initialize model
     model = ppsci.arch.UNetEx(**cfg.MODEL)
 
-    CHANNELS_WEIGHTS = np.reshape(
-        np.sqrt(
-            np.mean(
-                np.transpose(y, (0, 2, 3, 1)).reshape(
-                    (cfg.SAMPLE_SIZE * cfg.X_SIZE * cfg.Y_SIZE, cfg.CHANNEL_SIZE)
+    # A plain numpy divisor is treated as a fill_value (scalar) by the static
+    # graph conversion and crashes `paddle.full` with a segfault, so keep it as a
+    # paddle.Tensor to keep to_static/CINN working.
+    CHANNELS_WEIGHTS = paddle.to_tensor(
+        np.reshape(
+            np.sqrt(
+                np.mean(
+                    np.transpose(y, (0, 2, 3, 1)).reshape(
+                        (cfg.SAMPLE_SIZE * cfg.X_SIZE * cfg.Y_SIZE, cfg.CHANNEL_SIZE)
+                    )
+                    ** 2,
+                    axis=0,
                 )
-                ** 2,
-                axis=0,
-            )
-        ),
-        (1, -1, 1, 1),
+            ),
+            (1, -1, 1, 1),
+        ).astype("float32")
     )
 
     # define loss
@@ -236,7 +241,7 @@ def train(cfg: DictConfig):
         loss_u = (output[:, 0:1, :, :] - y[:, 0:1, :, :]) ** 2
         loss_v = (output[:, 1:2, :, :] - y[:, 1:2, :, :]) ** 2
         loss_p = (output[:, 2:3, :, :] - y[:, 2:3, :, :]).abs()
-        loss = (loss_u + loss_v + loss_p) / CHANNELS_WEIGHTS
+        loss = paddle.divide(loss_u + loss_v + loss_p, CHANNELS_WEIGHTS)
         return {"output": loss.sum()}
 
     sup_constraint = ppsci.constraint.SupervisedConstraint(
@@ -344,17 +349,22 @@ def evaluate(cfg: DictConfig):
     # initialize model
     model = ppsci.arch.UNetEx(**cfg.MODEL)
 
-    CHANNELS_WEIGHTS = np.reshape(
-        np.sqrt(
-            np.mean(
-                np.transpose(y, (0, 2, 3, 1)).reshape(
-                    (cfg.SAMPLE_SIZE * cfg.X_SIZE * cfg.Y_SIZE, cfg.CHANNEL_SIZE)
+    # A plain numpy divisor is treated as a fill_value (scalar) by the static
+    # graph conversion and crashes `paddle.full` with a segfault, so keep it as a
+    # paddle.Tensor to keep to_static/CINN working.
+    CHANNELS_WEIGHTS = paddle.to_tensor(
+        np.reshape(
+            np.sqrt(
+                np.mean(
+                    np.transpose(y, (0, 2, 3, 1)).reshape(
+                        (cfg.SAMPLE_SIZE * cfg.X_SIZE * cfg.Y_SIZE, cfg.CHANNEL_SIZE)
+                    )
+                    ** 2,
+                    axis=0,
                 )
-                ** 2,
-                axis=0,
-            )
-        ),
-        (1, -1, 1, 1),
+            ),
+            (1, -1, 1, 1),
+        ).astype("float32")
     )
 
     # define loss
@@ -368,7 +378,7 @@ def evaluate(cfg: DictConfig):
         loss_u = (output[:, 0:1, :, :] - y[:, 0:1, :, :]) ** 2
         loss_v = (output[:, 1:2, :, :] - y[:, 1:2, :, :]) ** 2
         loss_p = (output[:, 2:3, :, :] - y[:, 2:3, :, :]).abs()
-        loss = (loss_u + loss_v + loss_p) / CHANNELS_WEIGHTS
+        loss = paddle.divide(loss_u + loss_v + loss_p, CHANNELS_WEIGHTS)
         return {"custom_loss": loss.sum()}
 
     # manually build validator
