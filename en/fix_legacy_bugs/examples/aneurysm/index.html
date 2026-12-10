@@ -6250,7 +6250,7 @@ flow_i = \sum_{i=1}^{M}{s_{i} (\mathbf{u_i} \cdot \mathbf{n_i})}
 </span><span id="__span-16-153"><a id="__codelineno-16-153" name="__codelineno-16-153"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">lr_scheduler</span><span class="p">)(</span><span class="n">model</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="37-validator-construction">3.7 Validator Construction<a class="headerlink" href="#37-validator-construction" title="Permanent link">&para;</a></h3>
-<p>Usually during the training process, the training status of the current model is evaluated using the validation set (test set) at a certain epoch interval, so <code>ppsci.validate.GeometryValidator</code> is used to construct the validator.</p>
+<p>Usually during the training process, the training status of the current model is evaluated using the validation set (test set) at a certain epoch interval, so <code>ppsci.validate.SupervisedValidator</code> is used to construct the validator.</p>
 <div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-155">155</a></span>
 <span class="normal"><a href="#__codelineno-17-156">156</a></span>
 <span class="normal"><a href="#__codelineno-17-157">157</a></span>
@@ -6300,22 +6300,7 @@ flow_i = \sum_{i=1}^{M}{s_{i} (\mathbf{u_i} \cdot \mathbf{n_i})}
 <span class="normal"><a href="#__codelineno-17-201">201</a></span>
 <span class="normal"><a href="#__codelineno-17-202">202</a></span>
 <span class="normal"><a href="#__codelineno-17-203">203</a></span>
-<span class="normal"><a href="#__codelineno-17-204">204</a></span>
-<span class="normal"><a href="#__codelineno-17-205">205</a></span>
-<span class="normal"><a href="#__codelineno-17-206">206</a></span>
-<span class="normal"><a href="#__codelineno-17-207">207</a></span>
-<span class="normal"><a href="#__codelineno-17-208">208</a></span>
-<span class="normal"><a href="#__codelineno-17-209">209</a></span>
-<span class="normal"><a href="#__codelineno-17-210">210</a></span>
-<span class="normal"><a href="#__codelineno-17-211">211</a></span>
-<span class="normal"><a href="#__codelineno-17-212">212</a></span>
-<span class="normal"><a href="#__codelineno-17-213">213</a></span>
-<span class="normal"><a href="#__codelineno-17-214">214</a></span>
-<span class="normal"><a href="#__codelineno-17-215">215</a></span>
-<span class="normal"><a href="#__codelineno-17-216">216</a></span>
-<span class="normal"><a href="#__codelineno-17-217">217</a></span>
-<span class="normal"><a href="#__codelineno-17-218">218</a></span>
-<span class="normal"><a href="#__codelineno-17-219">219</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-155"><a id="__codelineno-17-155" name="__codelineno-17-155"></a><span class="c1"># set validator</span>
+<span class="normal"><a href="#__codelineno-17-204">204</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-155"><a id="__codelineno-17-155" name="__codelineno-17-155"></a><span class="c1"># set validator</span>
 </span><span id="__span-17-156"><a id="__codelineno-17-156" name="__codelineno-17-156"></a><span class="n">eval_data_dict</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">load_csv_file</span><span class="p">(</span>
 </span><span id="__span-17-157"><a id="__codelineno-17-157" name="__codelineno-17-157"></a>    <span class="n">cfg</span><span class="o">.</span><span class="n">EVAL_CSV_PATH</span><span class="p">,</span>
 </span><span id="__span-17-158"><a id="__codelineno-17-158" name="__codelineno-17-158"></a>    <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">),</span>
@@ -6365,21 +6350,6 @@ flow_i = \sum_{i=1}^{M}{s_{i} (\mathbf{u_i} \cdot \mathbf{n_i})}
 </span><span id="__span-17-202"><a id="__codelineno-17-202" name="__codelineno-17-202"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"ref_u_v_w_p"</span><span class="p">,</span>
 </span><span id="__span-17-203"><a id="__codelineno-17-203" name="__codelineno-17-203"></a><span class="p">)</span>
 </span><span id="__span-17-204"><a id="__codelineno-17-204" name="__codelineno-17-204"></a><span class="n">validator</span> <span class="o">=</span> <span class="p">{</span><span class="n">sup_validator</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">sup_validator</span><span class="p">}</span>
-</span><span id="__span-17-205"><a id="__codelineno-17-205" name="__codelineno-17-205"></a>
-</span><span id="__span-17-206"><a id="__codelineno-17-206" name="__codelineno-17-206"></a><span class="c1"># set visualizer(optional)</span>
-</span><span id="__span-17-207"><a id="__codelineno-17-207" name="__codelineno-17-207"></a><span class="n">visualizer</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-17-208"><a id="__codelineno-17-208" name="__codelineno-17-208"></a>    <span class="s2">"visualize_u_v_w_p"</span><span class="p">:</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">visualize</span><span class="o">.</span><span class="n">VisualizerVtu</span><span class="p">(</span>
-</span><span id="__span-17-209"><a id="__codelineno-17-209" name="__codelineno-17-209"></a>        <span class="n">input_dict</span><span class="p">,</span>
-</span><span id="__span-17-210"><a id="__codelineno-17-210" name="__codelineno-17-210"></a>        <span class="p">{</span>
-</span><span id="__span-17-211"><a id="__codelineno-17-211" name="__codelineno-17-211"></a>            <span class="s2">"p"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">out</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span>
-</span><span id="__span-17-212"><a id="__codelineno-17-212" name="__codelineno-17-212"></a>            <span class="s2">"u"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">out</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"u"</span><span class="p">],</span>
-</span><span id="__span-17-213"><a id="__codelineno-17-213" name="__codelineno-17-213"></a>            <span class="s2">"v"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">out</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"v"</span><span class="p">],</span>
-</span><span id="__span-17-214"><a id="__codelineno-17-214" name="__codelineno-17-214"></a>            <span class="s2">"w"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">out</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"w"</span><span class="p">],</span>
-</span><span id="__span-17-215"><a id="__codelineno-17-215" name="__codelineno-17-215"></a>        <span class="p">},</span>
-</span><span id="__span-17-216"><a id="__codelineno-17-216" name="__codelineno-17-216"></a>        <span class="n">batch_size</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">EVAL</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span>
-</span><span id="__span-17-217"><a id="__codelineno-17-217" name="__codelineno-17-217"></a>        <span class="n">prefix</span><span class="o">=</span><span class="s2">"result_u_v_w_p"</span><span class="p">,</span>
-</span><span id="__span-17-218"><a id="__codelineno-17-218" name="__codelineno-17-218"></a>    <span class="p">),</span>
-</span><span id="__span-17-219"><a id="__codelineno-17-219" name="__codelineno-17-219"></a><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="38-visualizer-construction">3.8 Visualizer Construction<a class="headerlink" href="#38-visualizer-construction" title="Permanent link">&para;</a></h3>
 <p>During model evaluation, if the evaluation result is data that can be visualized, you can choose a suitable visualizer to visualize the output result.</p>

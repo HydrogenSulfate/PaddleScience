@@ -5936,7 +5936,15 @@ In order to quickly understand PaddleScience, only key steps such as model const
 <span class="normal"><a href="#__codelineno-10-51">51</a></span>
 <span class="normal"><a href="#__codelineno-10-52">52</a></span>
 <span class="normal"><a href="#__codelineno-10-53">53</a></span>
-<span class="normal"><a href="#__codelineno-10-54">54</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-45"><a id="__codelineno-10-45" name="__codelineno-10-45"></a><span class="c1"># set validator</span>
+<span class="normal"><a href="#__codelineno-10-54">54</a></span>
+<span class="normal"><a href="#__codelineno-10-55">55</a></span>
+<span class="normal"><a href="#__codelineno-10-56">56</a></span>
+<span class="normal"><a href="#__codelineno-10-57">57</a></span>
+<span class="normal"><a href="#__codelineno-10-58">58</a></span>
+<span class="normal"><a href="#__codelineno-10-59">59</a></span>
+<span class="normal"><a href="#__codelineno-10-60">60</a></span>
+<span class="normal"><a href="#__codelineno-10-61">61</a></span>
+<span class="normal"><a href="#__codelineno-10-62">62</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-45"><a id="__codelineno-10-45" name="__codelineno-10-45"></a><span class="c1"># set validator</span>
 </span><span id="__span-10-46"><a id="__codelineno-10-46" name="__codelineno-10-46"></a><span class="n">eval_dataloader_cfg</span> <span class="o">=</span> <span class="p">{</span>
 </span><span id="__span-10-47"><a id="__codelineno-10-47" name="__codelineno-10-47"></a>    <span class="s2">"dataset"</span><span class="p">:</span> <span class="p">{</span>
 </span><span id="__span-10-48"><a id="__codelineno-10-48" name="__codelineno-10-48"></a>        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"IterableNPZDataset"</span><span class="p">,</span>
@@ -5946,6 +5954,14 @@ In order to quickly understand PaddleScience, only key steps such as model const
 </span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52"></a>        <span class="s2">"alias_dict"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"u"</span><span class="p">:</span> <span class="s2">"X_test0"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"X_test1"</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">:</span> <span class="s2">"y_test"</span><span class="p">},</span>
 </span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53"></a>    <span class="p">},</span>
 </span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54"></a><span class="p">}</span>
+</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55"></a><span class="n">sup_validator</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">validate</span><span class="o">.</span><span class="n">SupervisedValidator</span><span class="p">(</span>
+</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56"></a>    <span class="n">eval_dataloader_cfg</span><span class="p">,</span>
+</span><span id="__span-10-57"><a id="__codelineno-10-57" name="__codelineno-10-57"></a>    <span class="n">ppsci</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">(),</span>
+</span><span id="__span-10-58"><a id="__codelineno-10-58" name="__codelineno-10-58"></a>    <span class="p">{</span><span class="s2">"G"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">out</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"G"</span><span class="p">]},</span>
+</span><span id="__span-10-59"><a id="__codelineno-10-59" name="__codelineno-10-59"></a>    <span class="n">metric</span><span class="o">=</span><span class="p">{</span><span class="s2">"L2Rel"</span><span class="p">:</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">metric</span><span class="o">.</span><span class="n">L2Rel</span><span class="p">()},</span>
+</span><span id="__span-10-60"><a id="__codelineno-10-60" name="__codelineno-10-60"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"G_eval"</span><span class="p">,</span>
+</span><span id="__span-10-61"><a id="__codelineno-10-61" name="__codelineno-10-61"></a><span class="p">)</span>
+</span><span id="__span-10-62"><a id="__codelineno-10-62" name="__codelineno-10-62"></a><span class="n">validator</span> <span class="o">=</span> <span class="p">{</span><span class="n">sup_validator</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">sup_validator</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <p>For evaluation metric <code>metric</code>, select <code>ppsci.metric.L2Rel</code>.</p>
 <p>Other configurations are similar to the settings of <a href="#33-constraint-construction">Constraint Construction</a>.</p>
@@ -5975,109 +5991,135 @@ In order to quickly understand PaddleScience, only key steps such as model const
 </span></code></pre></div></td></tr></table></div>
 <h3 id="38-result-visualization">3.8 Result Visualization<a class="headerlink" href="#38-result-visualization" title="Permanent link">&para;</a></h3>
 <p>Post-training, we verify the model by constructing 9 synthetic <span class="arithmatex">\(u-G(u)\)</span> function pairs. We discretize <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(y\)</span>, predict <span class="arithmatex">\(G(u)(y)\)</span>, and compare the results with the analytical solutions.</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-77"> 77</a></span>
-<span class="normal"><a href="#__codelineno-12-78"> 78</a></span>
-<span class="normal"><a href="#__codelineno-12-79"> 79</a></span>
-<span class="normal"><a href="#__codelineno-12-80"> 80</a></span>
-<span class="normal"><a href="#__codelineno-12-81"> 81</a></span>
-<span class="normal"><a href="#__codelineno-12-82"> 82</a></span>
-<span class="normal"><a href="#__codelineno-12-83"> 83</a></span>
-<span class="normal"><a href="#__codelineno-12-84"> 84</a></span>
-<span class="normal"><a href="#__codelineno-12-85"> 85</a></span>
-<span class="normal"><a href="#__codelineno-12-86"> 86</a></span>
-<span class="normal"><a href="#__codelineno-12-87"> 87</a></span>
-<span class="normal"><a href="#__codelineno-12-88"> 88</a></span>
-<span class="normal"><a href="#__codelineno-12-89"> 89</a></span>
-<span class="normal"><a href="#__codelineno-12-90"> 90</a></span>
-<span class="normal"><a href="#__codelineno-12-91"> 91</a></span>
-<span class="normal"><a href="#__codelineno-12-92"> 92</a></span>
-<span class="normal"><a href="#__codelineno-12-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-12-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-12-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-12-96"> 96</a></span>
-<span class="normal"><a href="#__codelineno-12-97"> 97</a></span>
-<span class="normal"><a href="#__codelineno-12-98"> 98</a></span>
-<span class="normal"><a href="#__codelineno-12-99"> 99</a></span>
-<span class="normal"><a href="#__codelineno-12-100">100</a></span>
-<span class="normal"><a href="#__codelineno-12-101">101</a></span>
-<span class="normal"><a href="#__codelineno-12-102">102</a></span>
-<span class="normal"><a href="#__codelineno-12-103">103</a></span>
-<span class="normal"><a href="#__codelineno-12-104">104</a></span>
-<span class="normal"><a href="#__codelineno-12-105">105</a></span>
-<span class="normal"><a href="#__codelineno-12-106">106</a></span>
-<span class="normal"><a href="#__codelineno-12-107">107</a></span>
-<span class="normal"><a href="#__codelineno-12-108">108</a></span>
-<span class="normal"><a href="#__codelineno-12-109">109</a></span>
-<span class="normal"><a href="#__codelineno-12-110">110</a></span>
-<span class="normal"><a href="#__codelineno-12-111">111</a></span>
-<span class="normal"><a href="#__codelineno-12-112">112</a></span>
-<span class="normal"><a href="#__codelineno-12-113">113</a></span>
-<span class="normal"><a href="#__codelineno-12-114">114</a></span>
-<span class="normal"><a href="#__codelineno-12-115">115</a></span>
-<span class="normal"><a href="#__codelineno-12-116">116</a></span>
-<span class="normal"><a href="#__codelineno-12-117">117</a></span>
-<span class="normal"><a href="#__codelineno-12-118">118</a></span>
-<span class="normal"><a href="#__codelineno-12-119">119</a></span>
-<span class="normal"><a href="#__codelineno-12-120">120</a></span>
-<span class="normal"><a href="#__codelineno-12-121">121</a></span>
-<span class="normal"><a href="#__codelineno-12-122">122</a></span>
-<span class="normal"><a href="#__codelineno-12-123">123</a></span>
-<span class="normal"><a href="#__codelineno-12-124">124</a></span>
-<span class="normal"><a href="#__codelineno-12-125">125</a></span>
-<span class="normal"><a href="#__codelineno-12-126">126</a></span>
-<span class="normal"><a href="#__codelineno-12-127">127</a></span>
-<span class="normal"><a href="#__codelineno-12-128">128</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-77"><a id="__codelineno-12-77" name="__codelineno-12-77"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">predict_func</span><span class="p">(</span><span class="n">input_dict</span><span class="p">):</span>
-</span><span id="__span-12-78"><a id="__codelineno-12-78" name="__codelineno-12-78"></a>        <span class="k">return</span> <span class="n">solver</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">input_dict</span><span class="p">,</span> <span class="n">return_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">G_key</span><span class="p">]</span>
-</span><span id="__span-12-79"><a id="__codelineno-12-79" name="__codelineno-12-79"></a>
-</span><span id="__span-12-80"><a id="__codelineno-12-80" name="__codelineno-12-80"></a>    <span class="n">plot</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">predict_func</span><span class="p">)</span>
-</span><span id="__span-12-81"><a id="__codelineno-12-81" name="__codelineno-12-81"></a>
-</span><span id="__span-12-82"><a id="__codelineno-12-82" name="__codelineno-12-82"></a>
-</span><span id="__span-12-83"><a id="__codelineno-12-83" name="__codelineno-12-83"></a><span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
-</span><span id="__span-12-84"><a id="__codelineno-12-84" name="__codelineno-12-84"></a>    <span class="c1"># set model</span>
-</span><span id="__span-12-85"><a id="__codelineno-12-85" name="__codelineno-12-85"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">DeepONet</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
-</span><span id="__span-12-86"><a id="__codelineno-12-86" name="__codelineno-12-86"></a>
-</span><span id="__span-12-87"><a id="__codelineno-12-87" name="__codelineno-12-87"></a>    <span class="c1"># set validator</span>
-</span><span id="__span-12-88"><a id="__codelineno-12-88" name="__codelineno-12-88"></a>    <span class="n">eval_dataloader_cfg</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-12-89"><a id="__codelineno-12-89" name="__codelineno-12-89"></a>        <span class="s2">"dataset"</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-12-90"><a id="__codelineno-12-90" name="__codelineno-12-90"></a>            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"IterableNPZDataset"</span><span class="p">,</span>
-</span><span id="__span-12-91"><a id="__codelineno-12-91" name="__codelineno-12-91"></a>            <span class="s2">"file_path"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">VALID_FILE_PATH</span><span class="p">,</span>
-</span><span id="__span-12-92"><a id="__codelineno-12-92" name="__codelineno-12-92"></a>            <span class="s2">"input_keys"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">),</span>
-</span><span id="__span-12-93"><a id="__codelineno-12-93" name="__codelineno-12-93"></a>            <span class="s2">"label_keys"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"G"</span><span class="p">,),</span>
-</span><span id="__span-12-94"><a id="__codelineno-12-94" name="__codelineno-12-94"></a>            <span class="s2">"alias_dict"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"u"</span><span class="p">:</span> <span class="s2">"X_test0"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"X_test1"</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">:</span> <span class="s2">"y_test"</span><span class="p">},</span>
-</span><span id="__span-12-95"><a id="__codelineno-12-95" name="__codelineno-12-95"></a>        <span class="p">},</span>
-</span><span id="__span-12-96"><a id="__codelineno-12-96" name="__codelineno-12-96"></a>    <span class="p">}</span>
-</span><span id="__span-12-97"><a id="__codelineno-12-97" name="__codelineno-12-97"></a>    <span class="n">sup_validator</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">validate</span><span class="o">.</span><span class="n">SupervisedValidator</span><span class="p">(</span>
-</span><span id="__span-12-98"><a id="__codelineno-12-98" name="__codelineno-12-98"></a>        <span class="n">eval_dataloader_cfg</span><span class="p">,</span>
-</span><span id="__span-12-99"><a id="__codelineno-12-99" name="__codelineno-12-99"></a>        <span class="n">ppsci</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">(),</span>
-</span><span id="__span-12-100"><a id="__codelineno-12-100" name="__codelineno-12-100"></a>        <span class="p">{</span><span class="s2">"G"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">out</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"G"</span><span class="p">]},</span>
-</span><span id="__span-12-101"><a id="__codelineno-12-101" name="__codelineno-12-101"></a>        <span class="n">metric</span><span class="o">=</span><span class="p">{</span><span class="s2">"L2Rel"</span><span class="p">:</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">metric</span><span class="o">.</span><span class="n">L2Rel</span><span class="p">()},</span>
-</span><span id="__span-12-102"><a id="__codelineno-12-102" name="__codelineno-12-102"></a>        <span class="n">name</span><span class="o">=</span><span class="s2">"G_eval"</span><span class="p">,</span>
-</span><span id="__span-12-103"><a id="__codelineno-12-103" name="__codelineno-12-103"></a>    <span class="p">)</span>
-</span><span id="__span-12-104"><a id="__codelineno-12-104" name="__codelineno-12-104"></a>    <span class="n">validator</span> <span class="o">=</span> <span class="p">{</span><span class="n">sup_validator</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">sup_validator</span><span class="p">}</span>
-</span><span id="__span-12-105"><a id="__codelineno-12-105" name="__codelineno-12-105"></a>
-</span><span id="__span-12-106"><a id="__codelineno-12-106" name="__codelineno-12-106"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-12-107"><a id="__codelineno-12-107" name="__codelineno-12-107"></a>        <span class="n">model</span><span class="p">,</span>
-</span><span id="__span-12-108"><a id="__codelineno-12-108" name="__codelineno-12-108"></a>        <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-12-109"><a id="__codelineno-12-109" name="__codelineno-12-109"></a>        <span class="n">validator</span><span class="o">=</span><span class="n">validator</span><span class="p">,</span>
-</span><span id="__span-12-110"><a id="__codelineno-12-110" name="__codelineno-12-110"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
-</span><span id="__span-12-111"><a id="__codelineno-12-111" name="__codelineno-12-111"></a>    <span class="p">)</span>
-</span><span id="__span-12-112"><a id="__codelineno-12-112" name="__codelineno-12-112"></a>    <span class="n">solver</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-</span><span id="__span-12-113"><a id="__codelineno-12-113" name="__codelineno-12-113"></a>
-</span><span id="__span-12-114"><a id="__codelineno-12-114" name="__codelineno-12-114"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">predict_func</span><span class="p">(</span><span class="n">input_dict</span><span class="p">):</span>
-</span><span id="__span-12-115"><a id="__codelineno-12-115" name="__codelineno-12-115"></a>        <span class="k">return</span> <span class="n">solver</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">input_dict</span><span class="p">,</span> <span class="n">return_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">G_key</span><span class="p">]</span>
-</span><span id="__span-12-116"><a id="__codelineno-12-116" name="__codelineno-12-116"></a>
-</span><span id="__span-12-117"><a id="__codelineno-12-117" name="__codelineno-12-117"></a>    <span class="n">plot</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">predict_func</span><span class="p">)</span>
-</span><span id="__span-12-118"><a id="__codelineno-12-118" name="__codelineno-12-118"></a>
-</span><span id="__span-12-119"><a id="__codelineno-12-119" name="__codelineno-12-119"></a>
-</span><span id="__span-12-120"><a id="__codelineno-12-120" name="__codelineno-12-120"></a><span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
-</span><span id="__span-12-121"><a id="__codelineno-12-121" name="__codelineno-12-121"></a>    <span class="c1"># set model</span>
-</span><span id="__span-12-122"><a id="__codelineno-12-122" name="__codelineno-12-122"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">DeepONet</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
-</span><span id="__span-12-123"><a id="__codelineno-12-123" name="__codelineno-12-123"></a>
-</span><span id="__span-12-124"><a id="__codelineno-12-124" name="__codelineno-12-124"></a>    <span class="c1"># initialize solver</span>
-</span><span id="__span-12-125"><a id="__codelineno-12-125" name="__codelineno-12-125"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-12-126"><a id="__codelineno-12-126" name="__codelineno-12-126"></a>        <span class="n">model</span><span class="p">,</span>
-</span><span id="__span-12-127"><a id="__codelineno-12-127" name="__codelineno-12-127"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
-</span><span id="__span-12-128"><a id="__codelineno-12-128" name="__codelineno-12-128"></a>    <span class="p">)</span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-157">157</a></span>
+<span class="normal"><a href="#__codelineno-12-158">158</a></span>
+<span class="normal"><a href="#__codelineno-12-159">159</a></span>
+<span class="normal"><a href="#__codelineno-12-160">160</a></span>
+<span class="normal"><a href="#__codelineno-12-161">161</a></span>
+<span class="normal"><a href="#__codelineno-12-162">162</a></span>
+<span class="normal"><a href="#__codelineno-12-163">163</a></span>
+<span class="normal"><a href="#__codelineno-12-164">164</a></span>
+<span class="normal"><a href="#__codelineno-12-165">165</a></span>
+<span class="normal"><a href="#__codelineno-12-166">166</a></span>
+<span class="normal"><a href="#__codelineno-12-167">167</a></span>
+<span class="normal"><a href="#__codelineno-12-168">168</a></span>
+<span class="normal"><a href="#__codelineno-12-169">169</a></span>
+<span class="normal"><a href="#__codelineno-12-170">170</a></span>
+<span class="normal"><a href="#__codelineno-12-171">171</a></span>
+<span class="normal"><a href="#__codelineno-12-172">172</a></span>
+<span class="normal"><a href="#__codelineno-12-173">173</a></span>
+<span class="normal"><a href="#__codelineno-12-174">174</a></span>
+<span class="normal"><a href="#__codelineno-12-175">175</a></span>
+<span class="normal"><a href="#__codelineno-12-176">176</a></span>
+<span class="normal"><a href="#__codelineno-12-177">177</a></span>
+<span class="normal"><a href="#__codelineno-12-178">178</a></span>
+<span class="normal"><a href="#__codelineno-12-179">179</a></span>
+<span class="normal"><a href="#__codelineno-12-180">180</a></span>
+<span class="normal"><a href="#__codelineno-12-181">181</a></span>
+<span class="normal"><a href="#__codelineno-12-182">182</a></span>
+<span class="normal"><a href="#__codelineno-12-183">183</a></span>
+<span class="normal"><a href="#__codelineno-12-184">184</a></span>
+<span class="normal"><a href="#__codelineno-12-185">185</a></span>
+<span class="normal"><a href="#__codelineno-12-186">186</a></span>
+<span class="normal"><a href="#__codelineno-12-187">187</a></span>
+<span class="normal"><a href="#__codelineno-12-188">188</a></span>
+<span class="normal"><a href="#__codelineno-12-189">189</a></span>
+<span class="normal"><a href="#__codelineno-12-190">190</a></span>
+<span class="normal"><a href="#__codelineno-12-191">191</a></span>
+<span class="normal"><a href="#__codelineno-12-192">192</a></span>
+<span class="normal"><a href="#__codelineno-12-193">193</a></span>
+<span class="normal"><a href="#__codelineno-12-194">194</a></span>
+<span class="normal"><a href="#__codelineno-12-195">195</a></span>
+<span class="normal"><a href="#__codelineno-12-196">196</a></span>
+<span class="normal"><a href="#__codelineno-12-197">197</a></span>
+<span class="normal"><a href="#__codelineno-12-198">198</a></span>
+<span class="normal"><a href="#__codelineno-12-199">199</a></span>
+<span class="normal"><a href="#__codelineno-12-200">200</a></span>
+<span class="normal"><a href="#__codelineno-12-201">201</a></span>
+<span class="normal"><a href="#__codelineno-12-202">202</a></span>
+<span class="normal"><a href="#__codelineno-12-203">203</a></span>
+<span class="normal"><a href="#__codelineno-12-204">204</a></span>
+<span class="normal"><a href="#__codelineno-12-205">205</a></span>
+<span class="normal"><a href="#__codelineno-12-206">206</a></span>
+<span class="normal"><a href="#__codelineno-12-207">207</a></span>
+<span class="normal"><a href="#__codelineno-12-208">208</a></span>
+<span class="normal"><a href="#__codelineno-12-209">209</a></span>
+<span class="normal"><a href="#__codelineno-12-210">210</a></span>
+<span class="normal"><a href="#__codelineno-12-211">211</a></span>
+<span class="normal"><a href="#__codelineno-12-212">212</a></span>
+<span class="normal"><a href="#__codelineno-12-213">213</a></span>
+<span class="normal"><a href="#__codelineno-12-214">214</a></span>
+<span class="normal"><a href="#__codelineno-12-215">215</a></span>
+<span class="normal"><a href="#__codelineno-12-216">216</a></span>
+<span class="normal"><a href="#__codelineno-12-217">217</a></span>
+<span class="normal"><a href="#__codelineno-12-218">218</a></span>
+<span class="normal"><a href="#__codelineno-12-219">219</a></span>
+<span class="normal"><a href="#__codelineno-12-220">220</a></span>
+<span class="normal"><a href="#__codelineno-12-221">221</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-157"><a id="__codelineno-12-157" name="__codelineno-12-157"></a><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">,</span> <span class="n">predict_func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">):</span>
+</span><span id="__span-12-158"><a id="__codelineno-12-158" name="__codelineno-12-158"></a>    <span class="c1"># visualize prediction for different functions u and corresponding G(u)</span>
+</span><span id="__span-12-159"><a id="__codelineno-12-159" name="__codelineno-12-159"></a>    <span class="n">dtype</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">get_default_dtype</span><span class="p">()</span>
+</span><span id="__span-12-160"><a id="__codelineno-12-160" name="__codelineno-12-160"></a>
+</span><span id="__span-12-161"><a id="__codelineno-12-161" name="__codelineno-12-161"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">generate_y_u_G_ref</span><span class="p">(</span>
+</span><span id="__span-12-162"><a id="__codelineno-12-162" name="__codelineno-12-162"></a>        <span class="n">u_func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">G_u_func</span><span class="p">:</span> <span class="n">Callable</span>
+</span><span id="__span-12-163"><a id="__codelineno-12-163" name="__codelineno-12-163"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+</span><span id="__span-12-164"><a id="__codelineno-12-164" name="__codelineno-12-164"></a><span class="w">        </span><span class="sd">"""Generate discretized data of given function u and corresponding G(u).</span>
+</span><span id="__span-12-165"><a id="__codelineno-12-165" name="__codelineno-12-165"></a>
+</span><span id="__span-12-166"><a id="__codelineno-12-166" name="__codelineno-12-166"></a><span class="sd">        Args:</span>
+</span><span id="__span-12-167"><a id="__codelineno-12-167" name="__codelineno-12-167"></a><span class="sd">            u_func (Callable): Function u.</span>
+</span><span id="__span-12-168"><a id="__codelineno-12-168" name="__codelineno-12-168"></a><span class="sd">            G_u_func (Callable): Function G(u).</span>
+</span><span id="__span-12-169"><a id="__codelineno-12-169" name="__codelineno-12-169"></a>
+</span><span id="__span-12-170"><a id="__codelineno-12-170" name="__codelineno-12-170"></a><span class="sd">        Returns:</span>
+</span><span id="__span-12-171"><a id="__codelineno-12-171" name="__codelineno-12-171"></a><span class="sd">            Tuple[np.ndarray, np.ndarray, np.ndarray]: Discretized data of u, y and G(u).</span>
+</span><span id="__span-12-172"><a id="__codelineno-12-172" name="__codelineno-12-172"></a><span class="sd">        """</span>
+</span><span id="__span-12-173"><a id="__codelineno-12-173" name="__codelineno-12-173"></a>        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">num_loc</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
+</span><span id="__span-12-174"><a id="__codelineno-12-174" name="__codelineno-12-174"></a>            <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">num_loc</span><span class="p">]</span>
+</span><span id="__span-12-175"><a id="__codelineno-12-175" name="__codelineno-12-175"></a>        <span class="p">)</span>
+</span><span id="__span-12-176"><a id="__codelineno-12-176" name="__codelineno-12-176"></a>        <span class="n">u</span> <span class="o">=</span> <span class="n">u_func</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span id="__span-12-177"><a id="__codelineno-12-177" name="__codelineno-12-177"></a>        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="p">[</span><span class="n">cfg</span><span class="o">.</span><span class="n">NUM_Y</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</span><span id="__span-12-178"><a id="__codelineno-12-178" name="__codelineno-12-178"></a>
+</span><span id="__span-12-179"><a id="__codelineno-12-179" name="__codelineno-12-179"></a>        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">NUM_Y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">([</span><span class="n">cfg</span><span class="o">.</span><span class="n">NUM_Y</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</span><span id="__span-12-180"><a id="__codelineno-12-180" name="__codelineno-12-180"></a>        <span class="n">G_ref</span> <span class="o">=</span> <span class="n">G_u_func</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span><span id="__span-12-181"><a id="__codelineno-12-181" name="__codelineno-12-181"></a>        <span class="k">return</span> <span class="n">u</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">G_ref</span>
+</span><span id="__span-12-182"><a id="__codelineno-12-182" name="__codelineno-12-182"></a>
+</span><span id="__span-12-183"><a id="__codelineno-12-183" name="__codelineno-12-183"></a>    <span class="n">func_u_G_pair</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-12-184"><a id="__codelineno-12-184" name="__codelineno-12-184"></a>        <span class="c1"># (title_string, func_u, func_G(u)), s.t. dG/dx == u and G(u)(0) = 0</span>
+</span><span id="__span-12-185"><a id="__codelineno-12-185" name="__codelineno-12-185"></a>        <span class="p">(</span><span class="sa">r</span><span class="s2">"$u=\cos(x), G(u)=sin(x$)"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">y</span><span class="p">)),</span>  <span class="c1"># 1</span>
+</span><span id="__span-12-186"><a id="__codelineno-12-186" name="__codelineno-12-186"></a>        <span class="p">(</span>
+</span><span id="__span-12-187"><a id="__codelineno-12-187" name="__codelineno-12-187"></a>            <span class="sa">r</span><span class="s2">"$u=sec^2(x), G(u)=tan(x$)"</span><span class="p">,</span>
+</span><span id="__span-12-188"><a id="__codelineno-12-188" name="__codelineno-12-188"></a>            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-12-189"><a id="__codelineno-12-189" name="__codelineno-12-189"></a>            <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">y</span><span class="p">),</span>
+</span><span id="__span-12-190"><a id="__codelineno-12-190" name="__codelineno-12-190"></a>        <span class="p">),</span>  <span class="c1"># 2</span>
+</span><span id="__span-12-191"><a id="__codelineno-12-191" name="__codelineno-12-191"></a>        <span class="p">(</span>
+</span><span id="__span-12-192"><a id="__codelineno-12-192" name="__codelineno-12-192"></a>            <span class="sa">r</span><span class="s2">"$u=sec(x)tan(x), G(u)=sec(x) - 1$"</span><span class="p">,</span>
+</span><span id="__span-12-193"><a id="__codelineno-12-193" name="__codelineno-12-193"></a>            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span>
+</span><span id="__span-12-194"><a id="__codelineno-12-194" name="__codelineno-12-194"></a>            <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-12-195"><a id="__codelineno-12-195" name="__codelineno-12-195"></a>        <span class="p">),</span>  <span class="c1"># 3</span>
+</span><span id="__span-12-196"><a id="__codelineno-12-196" name="__codelineno-12-196"></a>        <span class="p">(</span>
+</span><span id="__span-12-197"><a id="__codelineno-12-197" name="__codelineno-12-197"></a>            <span class="sa">r</span><span class="s2">"$u=1.5^x\ln</span><span class="si">{1.5}</span><span class="s2">, G(u)=1.5^x-1$"</span><span class="p">,</span>
+</span><span id="__span-12-198"><a id="__codelineno-12-198" name="__codelineno-12-198"></a>            <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mf">1.5</span><span class="o">**</span><span class="n">x</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.5</span><span class="p">),</span>
+</span><span id="__span-12-199"><a id="__codelineno-12-199" name="__codelineno-12-199"></a>            <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="mf">1.5</span><span class="o">**</span><span class="n">y</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-12-200"><a id="__codelineno-12-200" name="__codelineno-12-200"></a>        <span class="p">),</span>  <span class="c1"># 4</span>
+</span><span id="__span-12-201"><a id="__codelineno-12-201" name="__codelineno-12-201"></a>        <span class="p">(</span><span class="sa">r</span><span class="s2">"$u=3x^2, G(u)=x^3$"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">y</span><span class="o">**</span><span class="mi">3</span><span class="p">),</span>  <span class="c1"># 5</span>
+</span><span id="__span-12-202"><a id="__codelineno-12-202" name="__codelineno-12-202"></a>        <span class="p">(</span><span class="sa">r</span><span class="s2">"$u=4x^3, G(u)=x^4$"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">y</span><span class="o">**</span><span class="mi">4</span><span class="p">),</span>  <span class="c1"># 6</span>
+</span><span id="__span-12-203"><a id="__codelineno-12-203" name="__codelineno-12-203"></a>        <span class="p">(</span><span class="sa">r</span><span class="s2">"$u=5x^4, G(u)=x^5$"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">y</span><span class="o">**</span><span class="mi">5</span><span class="p">),</span>  <span class="c1"># 7</span>
+</span><span id="__span-12-204"><a id="__codelineno-12-204" name="__codelineno-12-204"></a>        <span class="p">(</span><span class="sa">r</span><span class="s2">"$u=6x^5, G(u)=x^6$"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">y</span><span class="o">**</span><span class="mi">5</span><span class="p">),</span>  <span class="c1"># 8</span>
+</span><span id="__span-12-205"><a id="__codelineno-12-205" name="__codelineno-12-205"></a>        <span class="p">(</span><span class="sa">r</span><span class="s2">"$u=e^x, G(u)=e^x-1$"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>  <span class="c1"># 9</span>
+</span><span id="__span-12-206"><a id="__codelineno-12-206" name="__codelineno-12-206"></a>    <span class="p">]</span>
+</span><span id="__span-12-207"><a id="__codelineno-12-207" name="__codelineno-12-207"></a>
+</span><span id="__span-12-208"><a id="__codelineno-12-208" name="__codelineno-12-208"></a>    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"visual"</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-12-209"><a id="__codelineno-12-209" name="__codelineno-12-209"></a>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">u_func</span><span class="p">,</span> <span class="n">G_func</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">func_u_G_pair</span><span class="p">):</span>
+</span><span id="__span-12-210"><a id="__codelineno-12-210" name="__codelineno-12-210"></a>        <span class="n">u</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">G_ref</span> <span class="o">=</span> <span class="n">generate_y_u_G_ref</span><span class="p">(</span><span class="n">u_func</span><span class="p">,</span> <span class="n">G_func</span><span class="p">)</span>
+</span><span id="__span-12-211"><a id="__codelineno-12-211" name="__codelineno-12-211"></a>        <span class="n">G_pred</span> <span class="o">=</span> <span class="n">predict_func</span><span class="p">({</span><span class="s2">"u"</span><span class="p">:</span> <span class="n">u</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">})</span>
+</span><span id="__span-12-212"><a id="__codelineno-12-212" name="__codelineno-12-212"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">G_pred</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$G(u)(y)_</span><span class="si">{ref}</span><span class="s2">$"</span><span class="p">)</span>
+</span><span id="__span-12-213"><a id="__codelineno-12-213" name="__codelineno-12-213"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">G_ref</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$G(u)(y)_</span><span class="si">{pred}</span><span class="s2">$"</span><span class="p">)</span>
+</span><span id="__span-12-214"><a id="__codelineno-12-214" name="__codelineno-12-214"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</span><span id="__span-12-215"><a id="__codelineno-12-215" name="__codelineno-12-215"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+</span><span id="__span-12-216"><a id="__codelineno-12-216" name="__codelineno-12-216"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"visual"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"func_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">_result.png"</span><span class="p">))</span>
+</span><span id="__span-12-217"><a id="__codelineno-12-217" name="__codelineno-12-217"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">message</span><span class="p">(</span>
+</span><span id="__span-12-218"><a id="__codelineno-12-218" name="__codelineno-12-218"></a>            <span class="sa">f</span><span class="s2">"Saved result of function </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">cfg</span><span class="o">.</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/visual/func_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">_result.png"</span>
+</span><span id="__span-12-219"><a id="__codelineno-12-219" name="__codelineno-12-219"></a>        <span class="p">)</span>
+</span><span id="__span-12-220"><a id="__codelineno-12-220" name="__codelineno-12-220"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
+</span><span id="__span-12-221"><a id="__codelineno-12-221" name="__codelineno-12-221"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
 <h2 id="4-complete-code">4. Complete Code<a class="headerlink" href="#4-complete-code" title="Permanent link">&para;</a></h2>
 <div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">deeponet.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">  1</a></span>

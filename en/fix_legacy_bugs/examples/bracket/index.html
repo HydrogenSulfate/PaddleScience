@@ -6368,9 +6368,11 @@ u, v, w = f(x,y,z) \\
 <p>Next, you need to specify the number of training epochs in the configuration file. Here, based on experimental experience, 2000 training epochs are used, with 1000 optimization steps per epoch.</p>
 <div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-74">74</a></span>
 <span class="normal"><a href="#__codelineno-17-75">75</a></span>
-<span class="normal"><a href="#__codelineno-17-76">76</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-74"><a id="__codelineno-17-74" name="__codelineno-17-74"></a><span class="c1"># training settings</span>
+<span class="normal"><a href="#__codelineno-17-76">76</a></span>
+<span class="normal"><a href="#__codelineno-17-77">77</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-74"><a id="__codelineno-17-74" name="__codelineno-17-74"></a><span class="c1"># training settings</span>
 </span><span id="__span-17-75"><a id="__codelineno-17-75" name="__codelineno-17-75"></a><span class="nt">TRAIN</span><span class="p">:</span>
 </span><span id="__span-17-76"><a id="__codelineno-17-76" name="__codelineno-17-76"></a><span class="w">  </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2000</span>
+</span><span id="__span-17-77"><a id="__codelineno-17-77" name="__codelineno-17-77"></a><span class="w">  </span><span class="nt">iters_per_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="36-optimizer-construction">3.6 Optimizer Construction<a class="headerlink" href="#36-optimizer-construction" title="Permanent link">&para;</a></h3>
 <p>The training process will call the optimizer to update model parameters. Here, the more commonly used <code>Adam</code> optimizer is selected, and the ExponentialDecay learning rate adjustment strategy commonly used in machine learning is used together.</p>
