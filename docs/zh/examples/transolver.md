@@ -95,9 +95,9 @@ $$
 
 这里使用 Transolver 模型来表示这个映射函数,用 PaddleScience 代码表示如下:
 
-``` py linenums="25"
+``` py linenums="41"
 --8<--
-examples/transolver/main.py:25:27
+examples/transolver/main.py:41:43
 --8<--
 ```
 
@@ -190,9 +190,9 @@ $$
 
 本案例使用 ShapeNet Car 数据集,包含不同汽车形状的 CFD 仿真结果。数据加载代码如下:
 
-``` py linenums="29"
+``` py linenums="45"
 --8<--
-examples/transolver/main.py:29:43
+examples/transolver/main.py:45:59
 --8<--
 ```
 
@@ -216,9 +216,9 @@ examples/transolver/conf/shapenet_car.yaml:31:40
 
 本案例使用监督学习约束,通过最小化预测流场与真实流场的误差来训练模型:
 
-``` py linenums="45"
+``` py linenums="61"
 --8<--
-examples/transolver/main.py:45:76
+examples/transolver/main.py:61:92
 --8<--
 ```
 
@@ -233,9 +233,9 @@ examples/transolver/main.py:45:76
 
 使用 Adam 优化器配合指数衰减学习率策略:
 
-``` py linenums="78"
+``` py linenums="94"
 --8<--
-examples/transolver/main.py:78:89
+examples/transolver/main.py:94:105
 --8<--
 ```
 
@@ -256,9 +256,9 @@ examples/transolver/conf/shapenet_car.yaml:63:67
 
 在训练过程中使用验证集评估模型性能:
 
-``` py linenums="91"
+``` py linenums="107"
 --8<--
-examples/transolver/main.py:91:129
+examples/transolver/main.py:107:145
 --8<--
 ```
 
@@ -271,9 +271,9 @@ examples/transolver/main.py:91:129
 
 完成上述设置后,将实例化的对象传递给 `ppsci.solver.Solver`,然后启动训练和评估:
 
-``` py linenums="140"
+``` py linenums="156"
 --8<--
-examples/transolver/main.py:140:142
+examples/transolver/main.py:156:158
 --8<--
 ```
 
@@ -281,9 +281,9 @@ examples/transolver/main.py:140:142
 
 评估阶段除了计算常规的误差指标外,还会计算阻力系数的预测误差和斯皮尔曼相关系数:
 
-``` py linenums="145"
+``` py linenums="161"
 --8<--
-examples/transolver/main.py:145:241
+examples/transolver/main.py:161:257
 --8<--
 ```
 

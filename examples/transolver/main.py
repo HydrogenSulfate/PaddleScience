@@ -22,6 +22,22 @@ from ppsci.utils import save_load
 dtype = paddle.get_default_dtype()
 
 
+def masked_mse(
+    pred: paddle.Tensor, target: paddle.Tensor, mask: paddle.Tensor
+) -> paddle.Tensor:
+    """Mean squared error restricted to the True entries of a boolean mask.
+
+    Boolean-mask indexing (``pred[mask]``) lowers to ``paddle.nonzero``, whose
+    output shape depends on the data and therefore synchronizes the device.
+    That is not allowed while a CUDA Graph is capturing, so the same result is
+    computed here by weighting instead of gathering.
+    """
+    # pred/target are [B, N, C]; mask is [B, N], broadcast over the feature axis
+    weight = mask[..., None].astype(pred.dtype)
+    squared = (pred - target) ** 2
+    return (squared * weight).sum() / (weight.sum() * pred.shape[-1])
+
+
 def train(cfg: DictConfig):
     # set model
     model = ppsci.arch.Transolver(**cfg.MODEL)
@@ -47,8 +63,8 @@ def train(cfg: DictConfig):
         press_label = label[cfg.DATA.label_keys[1]]
         surf_mask = label["surf"]
         mse_velo = F.mse_loss(output[cfg.DATA.label_keys[0]], velo_label)
-        mse_press = F.mse_loss(
-            output[cfg.MODEL.output_keys[1]][surf_mask], press_label[surf_mask]
+        mse_press = masked_mse(
+            output[cfg.MODEL.output_keys[1]], press_label, surf_mask
         )
 
         return {

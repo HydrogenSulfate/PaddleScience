@@ -95,9 +95,9 @@ $$
 
 Here we use the Transolver model to represent this mapping function, expressed in PaddleScience code as follows:
 
-``` py linenums="25"
+``` py linenums="41"
 --8<--
-examples/transolver/main.py:25:27
+examples/transolver/main.py:41:43
 --8<--
 ```
 
@@ -190,9 +190,9 @@ $$
 
 This case uses the ShapeNet Car dataset, which contains CFD simulation results of different car shapes. The data loading code is as follows:
 
-``` py linenums="29"
+``` py linenums="45"
 --8<--
-examples/transolver/main.py:29:43
+examples/transolver/main.py:45:59
 --8<--
 ```
 
@@ -216,9 +216,9 @@ Where:
 
 This case uses supervised learning constraints to train the model by minimizing the error between the predicted flow field and the real flow field:
 
-``` py linenums="45"
+``` py linenums="61"
 --8<--
-examples/transolver/main.py:45:76
+examples/transolver/main.py:61:92
 --8<--
 ```
 
@@ -233,9 +233,9 @@ Total loss is: $\mathcal{L} = \mathcal{L}_{velo} + w_{press} \cdot \mathcal{L}_{
 
 Use Adam optimizer with exponential decay learning rate strategy:
 
-``` py linenums="78"
+``` py linenums="94"
 --8<--
-examples/transolver/main.py:78:89
+examples/transolver/main.py:94:105
 --8<--
 ```
 
@@ -256,9 +256,9 @@ It includes:
 
 Use validation set to evaluate model performance during training:
 
-``` py linenums="91"
+``` py linenums="107"
 --8<--
-examples/transolver/main.py:91:129
+examples/transolver/main.py:107:145
 --8<--
 ```
 
@@ -271,9 +271,9 @@ Evaluation metrics include:
 
 After completing the above settings, pass the instantiated objects to `ppsci.solver.Solver`, and then start training and evaluation:
 
-``` py linenums="140"
+``` py linenums="156"
 --8<--
-examples/transolver/main.py:140:142
+examples/transolver/main.py:156:158
 --8<--
 ```
 
@@ -281,9 +281,9 @@ examples/transolver/main.py:140:142
 
 In the evaluation phase, in addition to calculating conventional error metrics, the prediction error of drag coefficient and Spearman correlation coefficient will also be calculated:
 
-``` py linenums="145"
+``` py linenums="161"
 --8<--
-examples/transolver/main.py:145:241
+examples/transolver/main.py:161:257
 --8<--
 ```
 
