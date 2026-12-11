@@ -34,6 +34,7 @@ from ppsci.solver import printer
 from ppsci.utils import misc
 from ppsci.utils.cuda_graph import _CudaGraphStepRunner
 from ppsci.utils.cuda_graph import _move_batch_to_device
+from ppsci.utils.cuda_graph import _zero_grads_inplace
 
 if TYPE_CHECKING:
     from ppsci import solver
@@ -229,7 +230,7 @@ def train_epoch_func(solver: "solver.Solver", epoch_id: int, log_freq: int):
     # create the graph runner once and reuse it across epochs
     graph_runner = getattr(solver, "_cuda_graph_runner", None)
     if graph_runner is None and solver.cuda_graph:
-        graph_runner = _CudaGraphStepRunner(_forward_backward)
+        graph_runner = _CudaGraphStepRunner(_forward_backward, solver.update_freq)
         solver._cuda_graph_runner = graph_runner
 
     # select CUDA Graph execution or the ordinary eager path
@@ -275,6 +276,12 @@ def train_epoch_func(solver: "solver.Solver", epoch_id: int, log_freq: int):
 
                     if graph_runner is None:
                         solver.optimizer.clear_grad()
+                    elif solver.update_freq > 1:
+                        # CUDA Graph with gradient accumulation: the captured
+                        # backward accumulates into the pre-existing gradient
+                        # buffers, so zero them in place (not clear_grad, which
+                        # would release them) to start the next accumulation cycle.
+                        _zero_grads_inplace(solver)
 
                 # update learning rate by step
                 if solver.lr_scheduler is not None and not solver.lr_scheduler.by_epoch:

@@ -124,6 +124,25 @@ def _copy_cuda_mapping(
             static[key] = copy.deepcopy(new_value)
 
 
+def _zero_grads_inplace(solver: "solver.Solver") -> None:
+    """Zero every parameter's gradient in place, keeping the gradient buffers alive.
+
+    Used for gradient accumulation under CUDA Graph: the captured backward writes
+    into the *same* gradient buffers on every replay with ``+=`` semantics (they
+    already exist), so clearing must zero their contents rather than release them
+    (``clear_grad`` would set ``param.grad = None`` and break the captured writes).
+    Requires the buffers to already exist (a warmup backward has created them).
+
+    ``param.grad`` is a non-stop-gradient leaf Var, so a bare in-place ``fill_`` is
+    rejected by autograd; ``detach()`` detaches it from the autograd graph and lets
+    ``fill_(0)`` zero the storage in place (cheaper than allocating a fresh zero
+    tensor for ``set_value``).
+    """
+    for parameter in solver.model.parameters():
+        if parameter.grad is not None:
+            parameter.grad.detach().fill_(0.0)
+
+
 class _CudaGraphStepRunner:
     """Manage warmup, capture, and replay of a Solver-level CUDA Graph.
 
@@ -137,13 +156,22 @@ class _CudaGraphStepRunner:
             loss aggregation, and backward propagation.
     """
 
-    def __init__(self, forward_backward: Callable) -> None:
+    def __init__(
+        self, forward_backward: Callable, update_freq: int = 1
+    ) -> None:
         """Initialize the forward-backward callable and empty graph state.
 
         Args:
             forward_backward: Callable to invoke for eager warmup and capture.
+            update_freq: Gradient-accumulation steps. When > 1, the graph backward
+                accumulates into pre-existing zeroed gradient buffers (``+=``
+                semantics) and the buffers are zeroed in place after each optimizer
+                step, so gradients from all micro-batches survive replay. With the
+                default of 1 the graph uses overwrite semantics (grad buffers are
+                released before capture).
         """
         self.forward_backward = forward_backward
+        self.update_freq = update_freq
 
         # allocate independent batch buffers for each constraint during warmup
         self.static_inputs: Optional[Dict[str, Optional[Dict[str, Any]]]] = None
@@ -304,8 +332,15 @@ class _CudaGraphStepRunner:
             self._copy_handles(input_dicts, label_dicts, weight_dicts)
             self.graph = graphs.CUDAGraph(keep_graph=True)
 
-            # let gradients be allocated inside the graph private memory pool
-            solver.optimizer.clear_grad(set_to_zero=False)
+            # Prepare gradient buffers before capture. With gradient accumulation
+            # (update_freq>1) the graph backward must accumulate into pre-existing
+            # buffers (``+=`` semantics), so the warmup already created them; zero
+            # them *in place* to keep the buffers alive. Otherwise (update_freq==1)
+            # release them so the graph uses overwrite semantics.
+            if self.update_freq > 1:
+                _zero_grads_inplace(solver)
+            else:
+                solver.optimizer.clear_grad(set_to_zero=False)
             started = time.perf_counter()
 
             # capture forward computation, loss aggregation, and backward

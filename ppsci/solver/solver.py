@@ -383,6 +383,10 @@ class Solver:
                 raise ValueError(
                     "CUDA Graph does not support AMP yet; set use_amp=false."
                 )
+            # update_freq > 1 (gradient accumulation) is supported: the captured
+            # backward accumulates into pre-existing zeroed gradient buffers and
+            # the buffers are zeroed in place after each optimizer step (see
+            # _CudaGraphStepRunner / train.py).
             if not isinstance(self.loss_aggregator, _CUDA_GRAPH_AGGREGATORS):
                 raise ValueError(
                     "CUDA Graph supports only "
