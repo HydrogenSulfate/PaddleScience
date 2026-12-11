@@ -35,7 +35,7 @@ PaddleScience 是一个基于深度学习框架 PaddlePaddle 开发的科学计�
 ## ✨特性
 
 <!-- --8<-- [start:feature] -->
-- 支持 **[训练加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#23-训练加速)** ⚡（实验性功能）：一行配置开启 **[编译加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#231-编译加速)**、**[jet 前向微分](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#232-jet-前向微分)** 和 **[CUDA Graph](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#233-cuda-graph)**，三种方式相互独立、可叠加使用，大幅加速训练。
+- 支持 **[训练加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#23)** ⚡（实验性功能）：一行配置开启 **[编译加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#231)**、**[jet 前向微分](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#232-jet)** 和 **[CUDA Graph](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#233-cuda-graph)**，三种方式相互独立、可叠加使用，大幅加速训练。
 - 支持 **[实验源码跟踪](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#112)，[一键启动并行实验](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#114)**，提高科研效率。
 - 支持简单几何和复杂 STL 几何的采样与布尔运算。
 - 支持包括 Dirichlet、Neumann、Robin 以及自定义边界条件。
@@ -168,7 +168,7 @@ PaddleScience 是一个基于深度学习框架 PaddlePaddle 开发的科学计�
 <summary><b>点击展开</b></summary>
 
 <!-- --8<-- [start:update] -->
-- **训练加速（实验性功能）**：`Solver` 支持 [编译加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#231-编译加速)（`cinn=True`，静态图与 CINN 整图编译）、[jet 前向微分](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#232-jet-前向微分)（`jet=True`，Taylor-mode 前向微分）与 [CUDA Graph](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#233-cuda-graph)（`cuda_graph=True`，捕获并重放整个训练步），相对动态图最高可提速 **25.8 倍**。
+- **训练加速（实验性功能）**：`Solver` 支持 [编译加速](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#231)（`cinn=True`，静态图与 CINN 整图编译）、[jet 前向微分](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#232-jet)（`jet=True`，Taylor-mode 前向微分）与 [CUDA Graph](https://paddlescience-docs.readthedocs.io/zh-cn/latest//user_guide/#233-cuda-graph)（`cuda_graph=True`，捕获并重放整个训练步），相对动态图最高可提速 **25.8 倍**。
 - **新增前沿科学计算案例**：原生飞桨版大气基础模型 [Aurora](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/aurora/)（ERA5 与 Solver 全流程）、[ClimaX](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/climax/)、[KMCast](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/kmcast/)、[Transolver](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/transolver/)（汽车风阻预测）、[MeteoFormer](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/meteoformer/)、[ClimateFormer](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/climateformer/)、[Preformer](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/preformer/)、[UTAE](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/UTAE/)、[xrdmatch](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/xrdmatch/)、[CNN_UTS](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/CNN_UTS/)、[TADF](https://paddlescience-docs.readthedocs.io/zh-cn/latest//examples/tadf/) 等。
 - **文档升级**：新增完整英文文档支持，并推荐配合 [DeepWiki](https://deepwiki.com/PaddlePaddle/PaddleScience) 辅助理解代码。
 - [沐曦MetaX](https://www.metax-tech.com/) 和 [太初元碁Tecorigin](http://www.tecorigin.com/cn/index.html) 完成与 PaddleScience 的第一阶段适配工作，详见：[多硬件支持](https://paddlescience-docs.readthedocs.io/zh-cn/latest//multi_device/)。
