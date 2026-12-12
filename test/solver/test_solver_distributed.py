@@ -19,6 +19,7 @@ The heavy lifting happens in `_dist/dist_solver_init.py`, executed inside
 for real rather than being mocked.
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -29,23 +30,45 @@ import pytest
 _SCRIPT = Path(__file__).parent / "_dist" / "dist_solver_init.py"
 
 
+def _launch_devices():
+    """Return (device labels, CUDA_VISIBLE_DEVICES) for the 2-rank launch.
+
+    `paddle.distributed.launch --devices` compares against the labels parsed
+    from `CUDA_VISIBLE_DEVICES`, not against physical indices. Under
+    `pytest-xdist` the conftest narrows each worker to one GPU, so read the
+    original list saved there and hand the children the same two devices.
+    """
+    visible = os.environ.get("PPSSCI_TEST_ORIGINAL_VISIBLE_DEVICES") or os.environ.get(
+        "CUDA_VISIBLE_DEVICES"
+    )
+    if visible:
+        devices = [device.strip() for device in visible.split(",") if device.strip()]
+        return devices[:2], ",".join(devices[:2])
+    devices = [str(index) for index in range(paddle.device.cuda.device_count())]
+    return devices[:2], None
+
+
 @pytest.mark.skipif(
-    not paddle.device.is_compiled_with_cuda() or paddle.device.cuda.device_count() < 2,
+    not paddle.device.is_compiled_with_cuda() or len(_launch_devices()[0]) < 2,
     reason="needs at least 2 CUDA devices",
 )
 def test_solver_init_and_train_under_ddp(tmp_path):
     log_dir = tmp_path / "logs"
+    labels, visible = _launch_devices()
     cmd = [
         sys.executable,
         "-m",
         "paddle.distributed.launch",
         "--devices",
-        "0,1",
+        ",".join(labels),
         "--log_dir",
         str(log_dir),
         str(_SCRIPT),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    env = dict(os.environ)
+    if visible is not None:
+        env["CUDA_VISIBLE_DEVICES"] = visible
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env=env)
     combined = proc.stdout + proc.stderr
     assert proc.returncode == 0, combined[-4000:]
     for rank in (0, 1):
