@@ -15,7 +15,6 @@
 from __future__ import annotations
 
 import contextlib
-import gc
 import sys
 from typing import TYPE_CHECKING
 from typing import Any
@@ -114,19 +113,10 @@ def _fetch_batch(solver: "solver.Solver", timer: _StepTimer):
 
     for _constraint in solver.constraint.values():
         with timer.range("Data load", meter="reader_cost"):
-            try:
-                input_dict, label_dict, weight_dict = next(_constraint.data_iter)
-            except StopIteration:
-                with misc.Synchronized(solver.world_size > 1):
-                    if hasattr(_constraint, "data_iter"):
-                        del _constraint.data_iter
-                        # Preserve the distributed reader cleanup workaround
-                        # from PR #1251. Avoid full-process GC on every loader
-                        # restart in single-device training.
-                        if solver.world_size > 1:
-                            gc.collect()
-                    _constraint.data_iter = iter(_constraint.data_loader)
-                input_dict, label_dict, weight_dict = next(_constraint.data_iter)
+            # `data_loader` is an `InfiniteLoaderWrapper` for training constraints,
+            # so it never raises StopIteration; restarting the underlying finite
+            # loader happens inside it with the required cross-rank barrier.
+            input_dict, label_dict, weight_dict = next(_constraint.data_iter)
 
             # a DataLoader built with a CPU `places` stages batches on the host,
             # so transfer them here while still outside of any capture region

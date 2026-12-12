@@ -15,6 +15,7 @@
 import gc
 import math
 from contextlib import nullcontext
+from types import SimpleNamespace
 
 import numpy as np
 import paddle
@@ -180,8 +181,9 @@ def test_single_batch_loader_restart_gc_policy(
 ):
     """Skip full GC on one device, but preserve PR #1251's distributed order.
 
-    Collectives are mocked: this tests the training-loop policy, not the
-    original multi-GPU allocator failure.
+    The restart now lives in `InfiniteLoaderWrapper`, so only the distributed
+    check and `misc.Synchronized` need mocking. Collectives are mocked: this
+    tests the restart policy, not the original multi-GPU allocator failure.
     """
     model = _make_model()
     optimizer = getattr(ppsci.optimizer, optimizer_name)(1e-3)(model)
@@ -195,6 +197,7 @@ def test_single_batch_loader_restart_gc_policy(
         iters_per_epoch=3,
         device="cpu",
     )
+    from ppsci.data import dataloader as dataloader_module
     from ppsci.solver import train
 
     events = []
@@ -211,9 +214,15 @@ def test_single_batch_loader_restart_gc_policy(
             if self.enabled:
                 events.append("barrier")
 
-    solver.world_size = world_size
-    monkeypatch.setattr(train.misc, "Synchronized", Synchronized)
-    monkeypatch.setattr(gc, "collect", lambda: events.append("gc"))
+    def _make_dist(world_size):
+        return SimpleNamespace(
+            is_initialized=lambda: world_size > 1,
+            get_world_size=lambda: world_size,
+        )
+
+    monkeypatch.setattr(dataloader_module, "dist", _make_dist(world_size))
+    monkeypatch.setattr(dataloader_module.misc, "Synchronized", Synchronized)
+    monkeypatch.setattr(dataloader_module.gc, "collect", lambda: events.append("gc"))
     monkeypatch.setattr(solver, "no_sync_context_manager", lambda *args: nullcontext())
     monkeypatch.setattr(train.hpu, "fused_allreduce_gradients", lambda *args: None)
     solver.max_steps = solver.iters_per_epoch
@@ -225,7 +234,85 @@ def test_single_batch_loader_restart_gc_policy(
     train_fn(solver, 1, 100)
 
     assert solver.global_step == 3
+    # The iterable interior constraint yields one batch per epoch, so the
+    # wrapper restarts twice over three steps: synchronized + collected on the
+    # distributed path, a plain silent restart on one device.
     assert events == (["barrier", "gc", "barrier"] * 2 if world_size > 1 else [])
+
+
+def test_infinite_dataloader_restarts_and_syncs(monkeypatch):
+    """The wrapper must restart on exhaustion and only sync when distributed."""
+    from ppsci.data import dataloader as dataloader_module
+
+    events = []
+
+    class Synchronized:
+        def __init__(self, enabled):
+            self.enabled = enabled
+
+        def __enter__(self):
+            if self.enabled:
+                events.append("barrier")
+
+        def __exit__(self, *args):
+            if self.enabled:
+                events.append("barrier")
+
+    monkeypatch.setattr(dataloader_module.misc, "Synchronized", Synchronized)
+    monkeypatch.setattr(dataloader_module.gc, "collect", lambda: events.append("gc"))
+
+    class FiniteLoader:
+        dataset = None
+
+        def __init__(self):
+            self.restarts = 0
+
+        def __iter__(self):
+            self.restarts += 1
+            return iter([1, 2])
+
+        def __len__(self):
+            return 2
+
+    # single device: restart, but no barrier and no process-wide GC
+    loader = dataloader_module.InfiniteLoaderWrapper(FiniteLoader())
+    it = iter(loader)
+    assert [next(it) for _ in range(5)] == [1, 2, 1, 2, 1]
+    assert loader.dataloader.restarts == 3
+    assert events == []
+
+    # distributed: restart goes through barrier -> gc -> barrier
+    loader = dataloader_module.InfiniteLoaderWrapper(FiniteLoader())
+    monkeypatch.setattr(
+        dataloader_module,
+        "dist",
+        SimpleNamespace(is_initialized=lambda: True, get_world_size=lambda: 2),
+    )
+    it = iter(loader)
+    assert [next(it) for _ in range(3)] == [1, 2, 1]
+    assert events == ["barrier", "gc", "barrier"]
+
+
+def test_infinite_dataloader_rejects_empty_loader(monkeypatch):
+    """Never spin forever when the wrapped loader yields nothing."""
+    from ppsci.data import dataloader as dataloader_module
+
+    monkeypatch.setattr(
+        dataloader_module.misc, "Synchronized", lambda enabled: nullcontext()
+    )
+
+    class EmptyLoader:
+        dataset = None
+
+        def __iter__(self):
+            return iter(())
+
+        def __len__(self):
+            return 0
+
+    loader = dataloader_module.InfiniteLoaderWrapper(EmptyLoader())
+    with pytest.raises(RuntimeError, match="yielded no batch"):
+        next(iter(loader))
 
 
 def test_solver_predict_batch_modes_and_eval_mode_restore(tmp_path):
