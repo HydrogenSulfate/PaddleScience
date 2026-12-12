@@ -132,8 +132,9 @@ def offset(mesh, distance) -> open3d.geometry.TriangleMesh:
     mesh.remove_degenerate_triangles()
     mesh.remove_duplicated_triangles()
     mesh.remove_unreferenced_vertices()
-    triangles = np.asarray(mesh.triangles, dtype=paddle.get_default_dtype())
-
+    # keep integer indices: `triangles` is used both as vertex indices below
+    # and as an open3d integer triangle list when rebuilding the mesh
+    triangles = np.asarray(mesh.triangles).astype(np.int64)
     edges = np.vstack(
         [triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]]
     )
