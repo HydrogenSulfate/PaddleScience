@@ -88,7 +88,7 @@ class PointCloud(geometry.Geometry):
         )
 
     def on_boundary(self, x):
-        if not self.boundary:
+        if self.boundary is None:
             raise ValueError(
                 "self.boundary must be initialized" " when call 'on_boundary' function"
             )
@@ -137,7 +137,9 @@ class PointCloud(geometry.Geometry):
         """
         for i, offset in enumerate(translation):
             self.interior[:, i] += offset
-            if self.boundary:
+            # compare against None: `boundary` is an ndarray, whose truth
+            # value is ambiguous
+            if self.boundary is not None:
                 self.boundary += offset
         return self
 
@@ -176,9 +178,9 @@ class PointCloud(geometry.Geometry):
         """
         for i, _scale in enumerate(scale):
             self.interior[:, i] *= _scale
-            if self.boundary:
+            if self.boundary is not None:
                 self.boundary[:, i] *= _scale
-            if self.normal:
+            if self.normal is not None:
                 self.normal[:, i] *= _scale
         return self
 

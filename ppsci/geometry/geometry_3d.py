@@ -176,7 +176,9 @@ class Sphere(geometry_nd.Hypersphere):
         z = (2 * nl - 1) / n - 1
         x = np.sqrt(1 - z**2) * np.cos(2 * np.pi * nl * g)
         y = np.sqrt(1 - z**2) * np.sin(2 * np.pi * nl * g)
-        return np.stack((x, y, z), axis=-1)
+        # points above lie on the unit sphere; map them onto this sphere
+        X = np.stack((x, y, z), axis=-1)
+        return self.radius * X + self.center
 
     def sdf_func(self, points: np.ndarray) -> np.ndarray:
         """Compute signed distance field.
