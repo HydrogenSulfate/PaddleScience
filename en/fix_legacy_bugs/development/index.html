@@ -415,22 +415,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-tabs__link">
-        
-  
-  Practice Community
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -5593,32 +5577,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice Community
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -6887,7 +6845,7 @@ Then according to the algebraic representation formula of ellipse: <span class="
 <p>When a Hydra <code>DictConfig</code> is passed via <code>cfg=cfg</code>, <code>Solver</code> automatically parses the following settings from <code>cfg</code>:</p>
 <ul>
 <li><strong>Global &amp; runtime settings</strong>: <code>output_dir</code>, <code>log_freq</code>, <code>device</code>, <code>use_amp</code> / <code>amp_level</code>, <code>cinn</code> / <code>jet</code> / <code>cuda_graph</code>, <code>use_vdl</code> / <code>use_tbd</code> / <code>use_wandb</code> / <code>wandb_config</code>;</li>
-<li><strong>Training settings (<code>TRAIN.*</code>)</strong>: <code>epochs</code>, <code>iters_per_epoch</code>, <code>update_freq</code>, <code>save_freq</code>, <code>eval_during_train</code>, <code>start_eval_epoch</code>, <code>eval_freq</code>, <code>checkpoint_path</code>, <code>ema</code> / <code>swa</code>;</li>
+<li><strong>Training settings (<code>TRAIN.*</code>)</strong>: <code>epochs</code>, <code>iters_per_epoch</code>, <code>update_freq</code>, <code>save_freq</code>, <code>save_latest</code>, <code>eval_during_train</code>, <code>start_eval_epoch</code>, <code>eval_freq</code>, <code>checkpoint_path</code>, <code>ema</code> / <code>swa</code>;</li>
 <li><strong>Evaluation settings (<code>EVAL.*</code>)</strong>: <code>compute_metric_by_batch</code>, <code>eval_with_no_grad</code>;</li>
 <li><strong>Pretrained weights</strong>: automatically selected from <code>TRAIN.pretrained_model_path</code>, <code>EVAL.pretrained_model_path</code>, or <code>INFER.pretrained_model_path</code> according to <code>cfg.mode</code>.</li>
 </ul>

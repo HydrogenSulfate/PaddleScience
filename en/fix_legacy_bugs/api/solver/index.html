@@ -417,22 +417,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-tabs__link">
-        
-  
-  Practice Community
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -5503,32 +5487,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice Community
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -7793,6 +7751,29 @@ will be called at the start of every iteration.</p>
     </table>
 
 
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="bool">bool</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional[bool]: None; only L-BFGS training may request early termination.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
     </div>
 
 </div>
@@ -7810,6 +7791,23 @@ will be called at the start of every iteration.</p>
 
         <p>Train function for one epoch with L-BFGS optimizer.</p>
 <p>NOTE: L-BFGS training program do not support AMP now.</p>
+<p>NOTE: L-BFGS runs a double loop in PaddleScience:</p>
+<ul>
+<li>the outer loop is the regular training loop, which calls
+  <code>optimizer.step(closure)</code> once per iteration on one batch, i.e.
+  <code>epochs * iters_per_epoch</code> times in total;</li>
+<li>the inner loop lives in <code>optimizer.step</code>, where at most <code>max_iter</code>
+  L-BFGS iterations (and <code>max_eval</code> function evaluations) are performed
+  on that same batch.</li>
+</ul>
+<p>Total parameter updates are therefore bounded by
+<code>epochs * iters_per_epoch * max_iter</code>. Keep <code>max_iter</code> small (e.g. 1,
+the default) when batches are randomly sampled, since all inner iterations
+reuse the same batch; use the outer loop to control logging/evaluation/
+checkpoint granularity.</p>
+<p>Training stops early (this function returns <code>True</code>) once an outer step
+consumes no inner L-BFGS iteration, i.e. the optimizer returns straight from
+its gradient optimality check without updating parameters.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -7869,6 +7867,29 @@ will be called at the start of every iteration.</p>
             </td>
             <td>
                 <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>bool</code></td>            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether L-BFGS converged and training should stop early.</p>
+              </div>
             </td>
           </tr>
       </tbody>
