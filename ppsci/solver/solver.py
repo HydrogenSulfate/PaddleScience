@@ -771,7 +771,11 @@ class Solver:
                     self.train_time_info["eval_cost"].update(t_eval.interval)
 
                 # update learning rate by epoch
-                if self.lr_scheduler is not None and self.lr_scheduler.by_epoch:
+                # only ppsci-wrapped schedulers carry `by_epoch`; plain paddle ones
+                # are step-based and must not be stepped here
+                if self.lr_scheduler is not None and getattr(
+                    self.lr_scheduler, "by_epoch", False
+                ):
                     self.lr_scheduler.step()
 
                 # save epoch model every save_freq epochs

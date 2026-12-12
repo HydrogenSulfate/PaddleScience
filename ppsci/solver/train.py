@@ -284,7 +284,11 @@ def train_epoch_func(solver: "solver.Solver", epoch_id: int, log_freq: int):
                         _zero_grads_inplace(solver)
 
                 # update learning rate by step
-                if solver.lr_scheduler is not None and not solver.lr_scheduler.by_epoch:
+                # a plain `paddle.optimizer.lr.LRScheduler` has no `by_epoch` attribute;
+                # treat it as iter-based (Paddle steps it per iteration)
+                if solver.lr_scheduler is not None and not getattr(
+                    solver.lr_scheduler, "by_epoch", False
+                ):
                     solver.lr_scheduler.step()
 
                 # Single end-of-step D2H loss sync: drains GPU backward/step before
@@ -385,7 +389,11 @@ def train_LBFGS_epoch_func(solver: "solver.Solver", epoch_id: int, log_freq: int
             solver.optimizer.step(closure)
 
             # update learning rate by step
-            if solver.lr_scheduler is not None and not solver.lr_scheduler.by_epoch:
+            # a plain `paddle.optimizer.lr.LRScheduler` has no `by_epoch` attribute;
+            # treat it as iter-based (Paddle steps it per iteration)
+            if solver.lr_scheduler is not None and not getattr(
+                solver.lr_scheduler, "by_epoch", False
+            ):
                 solver.lr_scheduler.step()
 
             printer.update_train_loss(solver, loss_dict, total_batch_size)

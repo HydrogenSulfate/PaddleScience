@@ -84,6 +84,35 @@ def _make_supervised_validator(num_samples=20, keep_batch=False):
     )
 
 
+def test_solver_train_with_plain_paddle_scheduler(tmp_path):
+    """A raw `paddle.optimizer.lr` scheduler has no `by_epoch` attribute.
+
+    Regression test: the training loop used to read `lr_scheduler.by_epoch`
+    unconditionally and raised AttributeError for un-wrapped schedulers.
+    """
+    model = _make_model()
+    scheduler = paddle.optimizer.lr.StepDecay(
+        learning_rate=1e-2, step_size=2, gamma=0.5
+    )
+    optimizer = ppsci.optimizer.Adam(scheduler)(model)
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        output_dir=str(tmp_path),
+        optimizer=optimizer,
+        epochs=2,
+        iters_per_epoch=2,
+        log_freq=100,
+        device="cpu",
+    )
+
+    solver.train()
+
+    assert solver.global_step == 4
+    # stepped once per iteration (treated as iter-based)
+    assert scheduler.get_lr() < 1e-2
+
+
 def test_solver_train_cpu_and_latest_checkpoint(tmp_path):
     model = _make_model()
     optimizer = _make_optimizer(model)
