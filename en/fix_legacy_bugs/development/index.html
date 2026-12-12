@@ -6163,7 +6163,8 @@ to make the committed code follow the python <a href="https://pep8.org/">PEP8</a
 </span></code></pre></div>
 <p><code>test/conftest.py</code> assigns one visible GPU to each parallel worker and splits the BLAS thread count across workers. Keep the following in mind:</p>
 <ul>
-<li>Do not use more workers than visible GPUs. Several workers on one device make their CUDA Graph tests interfere with each other. Set <code>CUDA_VISIBLE_DEVICES</code> first, then set <code>-n</code> to the number of visible GPUs.</li>
+<li>Prefer <code>-n</code> no larger than the number of visible GPUs. When there are more workers than GPUs, workers that share a device skip the CUDA Graph tests, so concurrent capture cannot interfere.</li>
+<li><code>test/solver/test_solver_distributed.py</code> launches its own two-rank subprocess, so it skips itself under <code>-n</code>. Run it once serially.</li>
 <li>To run CPU tests only, set <code>CUDA_VISIBLE_DEVICES=""</code>. GPU tests are then skipped automatically.</li>
 <li>For coverage, install <code>pytest-cov</code> and add <code>--cov=ppsci --cov-report=term</code>. It works together with <code>-n</code>.</li>
 </ul>

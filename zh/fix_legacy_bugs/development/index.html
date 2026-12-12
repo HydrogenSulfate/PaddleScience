@@ -6163,7 +6163,8 @@ PaddleScience 使用了包括 <a href="https://github.com/PyCQA/isort#installing
 </span></code></pre></div>
 <p><code>test/conftest.py</code> 会为每个并行进程分配一张可见 GPU，并按进程数均分 BLAS 线程数。有几点需要注意：</p>
 <ul>
-<li>并行进程数不要超过当前可见的 GPU 数，否则多个进程会共用同一张卡，CUDA Graph 测试会互相干扰。建议先设置 <code>CUDA_VISIBLE_DEVICES</code>，再令 <code>-n</code> 取可见 GPU 数。</li>
+<li>建议令 <code>-n</code> 不超过可见 GPU 数。进程数超过 GPU 数时，共用同一张卡的进程会跳过 CUDA Graph 用例，避免并发捕获互相干扰。</li>
+<li>需要真实启动双卡子进程的 <code>test/solver/test_solver_distributed.py</code> 在 <code>-n</code> 并行时会自动跳过，请单独串行执行一次。</li>
 <li>如果只想跑 CPU 用例，可以设置 <code>CUDA_VISIBLE_DEVICES=""</code>，此时 GPU 相关用例会自动跳过。</li>
 <li>需要覆盖率时，安装 <code>pytest-cov</code> 后加上 <code>--cov=ppsci --cov-report=term</code>，可与 <code>-n</code> 同时使用。</li>
 </ul>
