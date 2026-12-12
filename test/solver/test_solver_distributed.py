@@ -1,0 +1,58 @@
+# Copyright (c) 2026 PaddlePaddle Authors. All Rights Reserved.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Forces the DDP branches of `Solver.__init__` via a real 2-GPU launch.
+
+The heavy lifting happens in `_dist/dist_solver_init.py`, executed inside
+`paddle.distributed.launch` so `fleet.init()` and `DataParallel` wrapping run
+for real rather than being mocked.
+"""
+
+import subprocess
+import sys
+from pathlib import Path
+
+import paddle
+import pytest
+
+_SCRIPT = Path(__file__).parent / "_dist" / "dist_solver_init.py"
+
+
+@pytest.mark.skipif(
+    not paddle.device.is_compiled_with_cuda() or paddle.device.cuda.device_count() < 2,
+    reason="needs at least 2 CUDA devices",
+)
+def test_solver_init_and_train_under_ddp(tmp_path):
+    log_dir = tmp_path / "logs"
+    cmd = [
+        sys.executable,
+        "-m",
+        "paddle.distributed.launch",
+        "--devices",
+        "0,1",
+        "--log_dir",
+        str(log_dir),
+        str(_SCRIPT),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    combined = proc.stdout + proc.stderr
+    assert proc.returncode == 0, combined[-4000:]
+    for rank in (0, 1):
+        worker_log = log_dir / f"workerlog.{rank}"
+        assert worker_log.is_file(), combined[-2000:]
+        assert f"RANK{rank}_OK" in worker_log.read_text(), worker_log.read_text()[-2000:]
+
+
+if __name__ == "__main__":
+    pytest.main()
