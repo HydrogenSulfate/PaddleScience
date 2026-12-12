@@ -687,7 +687,9 @@ class Solver:
 
         for epoch_id in range(start_epoch, self.epochs + 1):
             self._invoke_callbacks_on_epoch_begin()  # [optional]
-            self.train_epoch_func(self, epoch_id, self.log_freq)
+            # train_epoch_func may return True to request early termination, e.g.
+            # train_LBFGS_epoch_func does so once L-BFGS converges
+            stop_training = self.train_epoch_func(self, epoch_id, self.log_freq)
             with misc.Timer(auto_print=False, sync=False) as t_post:
                 self._invoke_callbacks_on_epoch_end()  # [optional]
 
@@ -807,6 +809,9 @@ class Solver:
                 # )
 
             self.train_time_info["post_cost"].update(t_post.interval)
+
+            if stop_training:
+                break
 
     def finetune(self, pretrained_model_path: str) -> None:
         """Finetune model based on given pretrained model path.

@@ -85,6 +85,99 @@ def _make_supervised_validator(num_samples=20, keep_batch=False):
     )
 
 
+def test_lbfgs_inner_iters_handles_tensor_and_unknown_state():
+    from ppsci.solver.train import _lbfgs_inner_iters
+
+    class _OptTensor:
+        def state_dict(self):
+            return {"state": {"n_iter": paddle.to_tensor(7, dtype="int32")}}
+
+    class _OptMissing:
+        def state_dict(self):
+            return {"state": {}}
+
+    assert _lbfgs_inner_iters(_OptTensor()) == 7
+    assert _lbfgs_inner_iters(_OptMissing()) is None
+
+
+def test_sync_stop_flag_or_reduces_across_ranks(monkeypatch):
+    from ppsci.solver import train as train_module
+
+    solver = SimpleNamespace(world_size=2)
+    seen = {}
+
+    class _FakeTensor:
+        def __init__(self, data, dtype=None):
+            self.data = data
+
+        def item(self):
+            return self.data[0]
+
+    def _all_reduce(tensor, op=None):
+        seen["op"] = op
+
+    monkeypatch.setattr(train_module, "dist", SimpleNamespace(
+        is_initialized=lambda: True,
+        all_reduce=_all_reduce,
+        ReduceOp=SimpleNamespace(MAX="max"),
+    ))
+    monkeypatch.setattr(train_module.paddle, "to_tensor",
+                        lambda data, dtype=None: _FakeTensor(data, dtype))
+
+    # any rank wanting to stop stops all ranks
+    assert train_module._sync_stop_flag(solver, True) is True
+
+
+def test_sync_stop_flag_single_process_passthrough(monkeypatch):
+    from ppsci.solver import train as train_module
+
+    solver = SimpleNamespace(world_size=1)
+    monkeypatch.setattr(train_module, "dist", SimpleNamespace(
+        is_initialized=lambda: False, all_reduce=lambda *a, **k: None,
+        ReduceOp=SimpleNamespace(MAX="max"),
+    ))
+    assert train_module._sync_stop_flag(solver, True) is True
+    assert train_module._sync_stop_flag(solver, False) is False
+
+
+def test_lbfgs_epoch_func_steps_iter_scheduler_and_allreduces(tmp_path, monkeypatch):
+    """LBFGS path covers the online-scheduler step and DDP all-reduce call."""
+    from ppsci.solver import train as train_module
+
+    model = _make_model()
+    scheduler = ppsci.optimizer.lr_scheduler.Step(
+        epochs=1, iters_per_epoch=2, learning_rate=1.0,
+        step_size=1, gamma=0.5, by_epoch=False,
+    )()
+    optimizer = ppsci.optimizer.LBFGS(max_iter=1)(model)
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        output_dir=str(tmp_path),
+        optimizer=optimizer,
+        epochs=1,
+        iters_per_epoch=2,
+        log_freq=100,
+        device="cpu",
+    )
+
+    solver.max_steps = solver.iters_per_epoch
+    calls = []
+    monkeypatch.setattr(solver, "world_size", 2)
+    monkeypatch.setattr(solver, "no_sync_context_manager", lambda *a: nullcontext())
+    monkeypatch.setattr(
+        train_module.hpu, "fused_allreduce_gradients",
+        lambda params, group: calls.append("allreduce"),
+    )
+    # keep the scheduler's by_epoch flag false so the per-step branch runs
+    solver.lr_scheduler = scheduler
+
+    train_module.train_LBFGS_epoch_func(solver, 1, 100)
+
+    assert calls  # all-reduce happened at least once
+    assert scheduler.get_lr() < 1.0
+
+
 def test_solver_train_with_plain_paddle_scheduler(tmp_path):
     """A raw `paddle.optimizer.lr` scheduler has no `by_epoch` attribute.
 
@@ -172,6 +265,45 @@ def test_solver_rejects_grad_norm_with_to_static(tmp_path):
             to_static=True,
             loss_aggregator=ppsci.loss.mtl.GradNorm(model, num_losses=1),
         )
+
+
+@pytest.mark.parametrize("max_iter", [1, 5])
+def test_lbfgs_training_stops_early_after_convergence(tmp_path, max_iter):
+    """A step that spends no inner L-BFGS iteration means convergence.
+
+    `tolerance_grad` is set large enough that the very first optimality check
+    passes, so `optimizer.step` returns without updating parameters. The outer
+    loop must then stop early instead of running the full `epochs *
+    iters_per_epoch` budget. `max_iter > 1` covers the inner iteration budget
+    not being the limiting factor.
+    """
+    model = _make_model()
+    optimizer = ppsci.optimizer.LBFGS(
+        max_iter=max_iter, tolerance_grad=1e9
+    )(model)
+    constraint = _make_interior_constraint(iters_per_epoch=1, batch_size=8)
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": constraint},
+        output_dir=str(tmp_path),
+        optimizer=optimizer,
+        epochs=5,
+        iters_per_epoch=4,
+        log_freq=100,
+        device="cpu",
+    )
+
+    before = {
+        name: param.detach().numpy().copy() for name, param in model.named_parameters()
+    }
+    solver.train()
+
+    # the first outer iteration already detects convergence and stops training
+    assert solver.global_step == 1
+    assert solver.global_step < solver.max_steps
+    # converged before any parameter update
+    for name, param in model.named_parameters():
+        np.testing.assert_array_equal(param.detach().numpy(), before[name])
 
 
 @pytest.mark.parametrize("optimizer_name", ["Adam", "LBFGS"])
