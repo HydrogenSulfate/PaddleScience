@@ -247,6 +247,89 @@ def test_solver_train_cpu_and_latest_checkpoint(tmp_path):
     assert math.isinf(states["metric"])
 
 
+def _make_solver_cfg(output_dir, *, save_latest=None, epochs=1):
+    """Build a minimal DictConfig accepted by `Solver._parse_params_from_cfg`."""
+    from omegaconf import OmegaConf
+
+    from ppsci.utils.config import EvalConfig
+    from ppsci.utils.config import InferConfig
+    from ppsci.utils.config import SolverConfig
+    from ppsci.utils.config import TrainConfig
+
+    train_kwargs = {
+        "epochs": epochs,
+        "iters_per_epoch": 1,
+        "ema": {"use_ema": False},
+        "swa": {"use_swa": False},
+    }
+    if save_latest is not None:
+        train_kwargs["save_latest"] = save_latest
+    full = SolverConfig(
+        mode="train",
+        output_dir=output_dir,
+        log_freq=100,
+        device="cpu",
+        TRAIN=TrainConfig(**train_kwargs),
+        EVAL=EvalConfig(),
+        INFER=InferConfig(),
+    )
+    return OmegaConf.create(full.model_dump())
+
+
+def test_solver_skips_latest_checkpoint_when_disabled(tmp_path):
+    """`TRAIN.save_latest=false` must not touch the disk at the end of an epoch."""
+    model = _make_model()
+    cfg = _make_solver_cfg(str(tmp_path), save_latest=False, epochs=2)
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        optimizer=_make_optimizer(model),
+        cfg=cfg,
+    )
+
+    solver.train()
+
+    assert solver.save_latest is False
+    assert solver.global_step == 2
+    ckpt_dir = tmp_path / "checkpoints"
+    assert not ckpt_dir.exists() or not any(ckpt_dir.iterdir())
+
+
+def test_solver_saves_latest_checkpoint_by_default(tmp_path):
+    model = _make_model()
+    cfg = _make_solver_cfg(str(tmp_path))
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        optimizer=_make_optimizer(model),
+        cfg=cfg,
+    )
+
+    solver.train()
+
+    assert solver.save_latest is True
+    assert (tmp_path / "checkpoints" / "latest.pdparams").is_file()
+
+
+def test_solver_save_latest_defaults_to_true_without_cfg(tmp_path):
+    """Without `cfg`, `save_latest` is on and is not a constructor argument."""
+    model = _make_model()
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        output_dir=str(tmp_path),
+        optimizer=_make_optimizer(model),
+        epochs=1,
+        iters_per_epoch=1,
+        log_freq=100,
+        device="cpu",
+    )
+    assert solver.save_latest is True
+
+    with pytest.raises(TypeError):
+        ppsci.solver.Solver(model, device="cpu", save_latest=False)
+
+
 def test_solver_rejects_grad_norm_with_to_static(tmp_path):
     model = _make_model()
     optimizer = _make_optimizer(model)

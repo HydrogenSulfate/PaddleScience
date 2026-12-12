@@ -217,6 +217,8 @@ class Solver:
             self.update_freq = update_freq
             # set checkpoint saving frequency
             self.save_freq = save_freq
+            # 'save_latest' is only configurable through cfg
+            self.save_latest = True
             # set logging frequency
             self.log_freq = log_freq
 
@@ -794,19 +796,21 @@ class Solver:
                         aggregator=self.loss_aggregator,
                     )
 
-                # save the latest model for convenient resume training
-                # save_load.save_checkpoint(
-                #     self.model,
-                #     self.optimizer,
-                #     {"metric": self.cur_metric, "epoch": epoch_id},
-                #     self.scaler,
-                #     self.output_dir,
-                #     "latest",
-                #     self.equation,
-                #     print_log=(epoch_id == start_epoch),
-                #     ema_model=self.ema_model,
-                #     aggregator=self.loss_aggregator,
-                # )
+                # save the latest model for convenient resume training, unless
+                # disabled to avoid per-epoch disk I/O (e.g. speed benchmarks)
+                if self.save_latest:
+                    save_load.save_checkpoint(
+                        self.model,
+                        self.optimizer,
+                        {"metric": self.cur_metric, "epoch": epoch_id},
+                        self.scaler,
+                        self.output_dir,
+                        "latest",
+                        self.equation,
+                        print_log=(epoch_id == start_epoch),
+                        ema_model=self.ema_model,
+                        aggregator=self.loss_aggregator,
+                    )
 
             self.train_time_info["post_cost"].update(t_post.interval)
 
@@ -1255,6 +1259,7 @@ class Solver:
         self.iters_per_epoch = cfg.TRAIN.iters_per_epoch
         self.update_freq = cfg.TRAIN.update_freq
         self.save_freq = cfg.TRAIN.save_freq
+        self.save_latest = cfg.TRAIN.get("save_latest", True)
         self.eval_during_train = cfg.TRAIN.eval_during_train
         self.start_eval_epoch = cfg.TRAIN.start_eval_epoch
         self.eval_freq = cfg.TRAIN.eval_freq
