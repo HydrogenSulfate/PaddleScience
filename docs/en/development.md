@@ -59,6 +59,27 @@ Before starting PaddleScience-related paper reproduction and API development tas
 
     For details on pre-commit, please refer to [Paddle Code Style Check Guide](https://www.paddlepaddle.org.cn/documentation/docs/en/develop/dev_guides/git_guides/codestyle_check_guide_cn.html).
 
+8. Run Unit Tests [Recommended]
+
+    Before committing, run the unit tests in the `PaddleScience/` directory to confirm you did not break existing behavior:
+
+    ``` sh
+    python -m pytest test/
+    ```
+
+    The suite is large. Run it in parallel with `pytest-xdist` to shorten the time:
+
+    ``` sh
+    python -m pip install pytest-xdist
+    python -m pytest -n 4 test/
+    ```
+
+    `test/conftest.py` assigns one visible GPU to each parallel worker and splits the BLAS thread count across workers. Keep the following in mind:
+
+    - Do not use more workers than visible GPUs. Several workers on one device make their CUDA Graph tests interfere with each other. Set `CUDA_VISIBLE_DEVICES` first, then set `-n` to the number of visible GPUs.
+    - To run CPU tests only, set `CUDA_VISIBLE_DEVICES=""`. GPU tests are then skipped automatically.
+    - For coverage, install `pytest-cov` and add `--cov=ppsci --cov-report=term`. It works together with `-n`.
+
 ## 2. Write Code
 
 After completing the above preparation work, you can start developing your own case or function based on PaddleScience.

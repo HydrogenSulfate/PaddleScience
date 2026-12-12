@@ -59,6 +59,27 @@ PaddleScience 相关的论文复现、API 开发任务开始之前需提交 RFC 
 
     关于 pre-commit 的详情请参考 [Paddle 代码风格检查指南](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/dev_guides/git_guides/codestyle_check_guide_cn.html)
 
+8. 运行单元测试[推荐]
+
+    提交代码前，请在 `PaddleScience/` 目录下执行单元测试，确认没有破坏已有功能：
+
+    ``` sh
+    python -m pytest test/
+    ```
+
+    测试用例较多，可用 `pytest-xdist` 并行执行，显著缩短耗时：
+
+    ``` sh
+    python -m pip install pytest-xdist
+    python -m pytest -n 4 test/
+    ```
+
+    `test/conftest.py` 会为每个并行进程分配一张可见 GPU，并按进程数均分 BLAS 线程数。有几点需要注意：
+
+    - 并行进程数不要超过当前可见的 GPU 数，否则多个进程会共用同一张卡，CUDA Graph 测试会互相干扰。建议先设置 `CUDA_VISIBLE_DEVICES`，再令 `-n` 取可见 GPU 数。
+    - 如果只想跑 CPU 用例，可以设置 `CUDA_VISIBLE_DEVICES=""`，此时 GPU 相关用例会自动跳过。
+    - 需要覆盖率时，安装 `pytest-cov` 后加上 `--cov=ppsci --cov-report=term`，可与 `-n` 同时使用。
+
 ## 2. 编写代码
 
 完成上述准备工作后，就可以基于 PaddleScience 开始开发自己的案例或者功能了。
