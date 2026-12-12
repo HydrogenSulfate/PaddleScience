@@ -321,7 +321,6 @@ def train_LBFGS_epoch_func(solver: "solver.Solver", epoch_id: int, log_freq: int
     expr_dicts = tuple(
         _constraint.output_expr for _constraint in solver.constraint.values()
     )
-    train_forward = solver.forward_helper.train_forward
     timer = _StepTimer(solver.train_time_info, sync=solver.benchmark_flag)
 
     for iter_id in range(1, solver.iters_per_epoch + 1):
@@ -340,33 +339,21 @@ def train_LBFGS_epoch_func(solver: "solver.Solver", epoch_id: int, log_freq: int
                 Returns:
                     paddle.Tensor: Computed loss scalar.
                 """
-                with solver.no_sync_context_manager(
-                    solver.world_size > 1, solver.model
-                ):
-                    with solver.autocast_context_manager(
-                        solver.use_amp, solver.amp_level
-                    ):
-                        # forward for every constraint, including model and equation expression
-                        losses_all, losses_constraint = train_forward(
-                            expr_dicts,
-                            input_dicts,
-                            solver.model,
-                            solver.constraint,
-                            label_dicts,
-                            weight_dicts,
-                        )
+                # LBFGS calls the closure multiple times per step (initial
+                # evaluation plus line search), and backward accumulates grads,
+                # so clear the previous call's grads before this one.
+                solver.optimizer.clear_grad()
 
-                        # accumulate all losses
-                        total_loss = solver.loss_aggregator(
-                            losses_all, solver.global_step
-                        )
-                        loss_dict.update(
-                            {"loss": total_loss.detach(), **losses_constraint}
-                        )
-
-                    # backward
-                    solver.optimizer.clear_grad()
-                    total_loss.backward()
+                # forward for every constraint, including loss aggregation, and backward
+                total_loss, losses_constraint, _ = _forward_backward(
+                    solver,
+                    expr_dicts,
+                    input_dicts,
+                    label_dicts,
+                    weight_dicts,
+                    timer,
+                )
+                loss_dict.update({"loss": total_loss.detach(), **losses_constraint})
 
                 if solver.world_size > 1:
                     # fuse + allreduce manually before optimization if use DDP model
