@@ -76,7 +76,8 @@ Before starting PaddleScience-related paper reproduction and API development tas
 
     `test/conftest.py` assigns one visible GPU to each parallel worker and splits the BLAS thread count across workers. Keep the following in mind:
 
-    - Do not use more workers than visible GPUs. Several workers on one device make their CUDA Graph tests interfere with each other. Set `CUDA_VISIBLE_DEVICES` first, then set `-n` to the number of visible GPUs.
+    - Prefer `-n` no larger than the number of visible GPUs. When there are more workers than GPUs, workers that share a device skip the CUDA Graph tests, so concurrent capture cannot interfere.
+    - `test/solver/test_solver_distributed.py` launches its own two-rank subprocess, so it skips itself under `-n`. Run it once serially.
     - To run CPU tests only, set `CUDA_VISIBLE_DEVICES=""`. GPU tests are then skipped automatically.
     - For coverage, install `pytest-cov` and add `--cov=ppsci --cov-report=term`. It works together with `-n`.
 

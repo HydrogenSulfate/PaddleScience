@@ -34,18 +34,21 @@ def _launch_devices():
     """Return (device labels, CUDA_VISIBLE_DEVICES) for the 2-rank launch.
 
     `paddle.distributed.launch --devices` compares against the labels parsed
-    from `CUDA_VISIBLE_DEVICES`, not against physical indices. Under
-    `pytest-xdist` the conftest narrows each worker to one GPU, so read the
-    original list saved there and hand the children the same two devices.
+    from `CUDA_VISIBLE_DEVICES`, not against physical indices, so pass the
+    labels of the first two visible devices.
     """
-    visible = os.environ.get("PPSSCI_TEST_ORIGINAL_VISIBLE_DEVICES") or os.environ.get(
-        "CUDA_VISIBLE_DEVICES"
-    )
+    visible = os.environ.get("CUDA_VISIBLE_DEVICES")
     if visible:
         devices = [device.strip() for device in visible.split(",") if device.strip()]
         return devices[:2], ",".join(devices[:2])
     devices = [str(index) for index in range(paddle.device.cuda.device_count())]
     return devices[:2], None
+
+
+pytestmark = pytest.mark.skipif(
+    "PYTEST_XDIST_WORKER" in os.environ,
+    reason="spawns its own multi-GPU launch; run it without -n",
+)
 
 
 @pytest.mark.skipif(
@@ -74,7 +77,9 @@ def test_solver_init_and_train_under_ddp(tmp_path):
     for rank in (0, 1):
         worker_log = log_dir / f"workerlog.{rank}"
         assert worker_log.is_file(), combined[-2000:]
-        assert f"RANK{rank}_OK" in worker_log.read_text(), worker_log.read_text()[-2000:]
+        assert f"RANK{rank}_OK" in worker_log.read_text(), worker_log.read_text()[
+            -2000:
+        ]
 
 
 if __name__ == "__main__":

@@ -26,10 +26,17 @@ import pytest
 
 from ppsci.utils import cuda_graph as cg
 
-pytestmark = pytest.mark.skipif(
-    not paddle.device.is_compiled_with_cuda() or paddle.device.cuda.device_count() == 0,
-    reason="CUDA Graph requires a CUDA device",
-)
+pytestmark = [
+    pytest.mark.skipif(
+        not paddle.device.is_compiled_with_cuda()
+        or paddle.device.cuda.device_count() == 0,
+        reason="CUDA Graph requires a CUDA device",
+    ),
+    pytest.mark.skipif(
+        os.environ.get("PPSSCI_TEST_GPU_SHARED") == "1",
+        reason="two xdist workers share this GPU; concurrent capture is unsafe",
+    ),
+]
 
 
 @pytest.fixture(autouse=True)
@@ -49,7 +56,6 @@ def test_move_batch_to_device_none_and_cpu_tensors():
     # None mapping is a no-op
     assert cg._move_batch_to_device(None, device) is None
 
-    cpu = paddle.CPUPlace()
     with paddle.device_guard("cpu"):
         data = {"x": paddle.ones([2, 3]), "n": 3}
     cg._move_batch_to_device(data, device)
@@ -114,8 +120,8 @@ def test_zero_grads_inplace_keeps_buffers():
     cg._zero_grads_inplace(SimpleNamespace(model=model))
 
     for param, old in zip(model.parameters(), grad_ref):
-        assert param.grad is not None           # buffer kept alive
-        assert param.grad.data_ptr() == old.data_ptr()   # same storage
+        assert param.grad is not None  # buffer kept alive
+        assert param.grad.data_ptr() == old.data_ptr()  # same storage
         assert float(param.grad.abs().max()) == 0.0
 
 
@@ -135,8 +141,15 @@ def _make_solver():
     return solver
 
 
-def _forward_backward(solver, expr_dicts, input_dicts, label_dicts, weight_dicts, timer,
-                      retain_graph=False):
+def _forward_backward(
+    solver,
+    expr_dicts,
+    input_dicts,
+    label_dicts,
+    weight_dicts,
+    timer,
+    retain_graph=False,
+):
     x = input_dicts[0]["x"]
     target = label_dicts[0]["u"]
     pred = solver.model({"x": x})["u"]
@@ -158,7 +171,9 @@ def _batch(seed):
 def test_cuda_graph_runner_warmup_capture_replay():
     solver = _make_solver()
     runner = cg._CudaGraphStepRunner(_forward_backward, update_freq=1)
-    timer = SimpleNamespace(range=lambda *a, **k: __import__("contextlib").nullcontext())
+    timer = SimpleNamespace(
+        range=lambda *a, **k: __import__("contextlib").nullcontext()
+    )
 
     # 1) warmup: eager, and static handles allocated
     i, l, w = _batch(0)
@@ -185,7 +200,9 @@ def test_cuda_graph_runner_warmup_capture_replay():
 def test_cuda_graph_runner_gradient_accumulation_branch():
     solver = _make_solver()
     runner = cg._CudaGraphStepRunner(_forward_backward, update_freq=2)
-    timer = SimpleNamespace(range=lambda *a, **k: __import__("contextlib").nullcontext())
+    timer = SimpleNamespace(
+        range=lambda *a, **k: __import__("contextlib").nullcontext()
+    )
 
     for seed in range(3):
         i, l, w = _batch(seed)
@@ -199,7 +216,9 @@ def test_cuda_graph_runner_gradient_accumulation_branch():
 def test_cuda_graph_runner_invalidate_then_recapture():
     solver = _make_solver()
     runner = cg._CudaGraphStepRunner(_forward_backward)
-    timer = SimpleNamespace(range=lambda *a, **k: __import__("contextlib").nullcontext())
+    timer = SimpleNamespace(
+        range=lambda *a, **k: __import__("contextlib").nullcontext()
+    )
 
     for seed in range(2):
         i, l, w = _batch(seed)
@@ -221,7 +240,9 @@ def test_cuda_graph_runner_invalidate_then_recapture():
 def test_gradient_handles_invalid_after_clear_grad():
     solver = _make_solver()
     runner = cg._CudaGraphStepRunner(_forward_backward)
-    timer = SimpleNamespace(range=lambda *a, **k: __import__("contextlib").nullcontext())
+    timer = SimpleNamespace(
+        range=lambda *a, **k: __import__("contextlib").nullcontext()
+    )
 
     for seed in range(2):
         i, l, w = _batch(seed)

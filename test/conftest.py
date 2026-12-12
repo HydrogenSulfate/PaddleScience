@@ -28,9 +28,11 @@ def _pin_gpu_per_worker() -> None:
     before Paddle initializes CUDA. Only active when `CUDA_VISIBLE_DEVICES`
     is set to more than one device; workers beyond the device count share.
 
-    Run with e.g. `CUDA_VISIBLE_DEVICES=0,1,2,3 pytest -n 4`. Under xdist the
-    DDP test resets `CUDA_VISIBLE_DEVICES` for its child processes from
-    `PPSSCI_TEST_ORIGINAL_VISIBLE_DEVICES`, because those need two devices.
+    Run with e.g. `CUDA_VISIBLE_DEVICES=0,1,2,3 pytest -n 4`. Two workers on
+    one device corrupt each other's CUDA Graph capture, so workers beyond the
+    device count mark themselves shared and skip the capture tests.
+    Multi-device tests such as `test_solver_distributed.py` skip themselves
+    under xdist, so run those separately.
     """
     worker = os.environ.get("PYTEST_XDIST_WORKER")  # e.g. "gw3", set by xdist
     visible = os.environ.get("CUDA_VISIBLE_DEVICES")
@@ -39,8 +41,10 @@ def _pin_gpu_per_worker() -> None:
     devices = [device for device in visible.split(",") if device]
     if len(devices) < 2:
         return
-    os.environ["PPSSCI_TEST_ORIGINAL_VISIBLE_DEVICES"] = visible
-    os.environ["CUDA_VISIBLE_DEVICES"] = devices[int(worker[2:]) % len(devices)]
+    index = int(worker[2:])
+    if index >= len(devices):
+        os.environ["PPSSCI_TEST_GPU_SHARED"] = "1"
+    os.environ["CUDA_VISIBLE_DEVICES"] = devices[index % len(devices)]
 
 
 # Must run before importing paddle: CUDA reads the device list on first use.
