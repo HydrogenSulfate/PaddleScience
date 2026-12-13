@@ -987,7 +987,7 @@ PaddleScience 文档基于 [Zensical](https://zensical.org/) 与 [PyMdown](https
 --8<--
 mkdocs.yml:38:58
 --8<--
-        - EXAMPLE_NAME: examples/your_example.md
+      - EXAMPLE_NAME: examples/your_example.md
 ...
 ```
 
