@@ -208,6 +208,7 @@ theme:
     - content.tooltips
     - content.footnote.tooltips
   icon:
+    repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
     annotation: fontawesome/solid/circle-question
