@@ -28,8 +28,6 @@
 
 <!-- --8<-- [start:description] -->
 PaddleScience is a scientific computing toolkit built on the deep learning framework PaddlePaddle. Leveraging deep neural networks and PaddlePaddle's automatic (higher-order) differentiation engine, it addresses problems across physics, chemistry, meteorology, and engineering. It supports physics-driven, data-driven, and physics-data hybrid solving paradigms, and provides clean APIs and comprehensive documentation for both end users and secondary development.
-
-> Recommended for exploring the codebase with AI 👉[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/PaddlePaddle/PaddleScience)
 <!-- --8<-- [end:description] -->
 
 ## ✨Feature
