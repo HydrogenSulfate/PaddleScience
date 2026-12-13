@@ -368,52 +368,35 @@ class Mesh(geometry.Geometry):
         """Approximate area with given `criteria` and `n_appr` points by Monte Carlo
         algorithm.
 
+        NOTE: Every triangle gets at least one sample (see
+        `_stratified_triangle_counts`), so the estimate does not silently drop
+        the area of triangles that receive no point, which biased small-mesh
+        areas low.
+
         Args:
             random (str, optional): Random method. Defaults to "pseudo".
             criteria (Optional[Callable]): Criteria function. Defaults to None.
-            n_appr (int): Number of points for approximating area. Defaults to 10000.
+            n_appr (int): Approximate number of points for estimating area. Defaults to 10000.
 
         Returns:
             float: Approximation area with given criteria.
         """
         triangle_areas = area_of_triangles(self.v0, self.v1, self.v2)
-        triangle_probabilities = triangle_areas / np.linalg.norm(triangle_areas, ord=1)
-        triangle_index = np.arange(triangle_probabilities.shape[0])
-        npoint_per_triangle = np.random.choice(
-            triangle_index, n_appr, p=triangle_probabilities
-        )
-        npoint_per_triangle, _ = np.histogram(
-            npoint_per_triangle,
-            np.arange(triangle_probabilities.shape[0] + 1) - 0.5,
+        counts = _stratified_triangle_counts(triangle_areas, n_appr)
+        points, triangle_index = _sample_in_triangles(
+            self.v0, self.v1, self.v2, counts, random
         )
 
-        appr_areas = []
         if criteria is not None:
-            aux_points = []
+            passed = criteria(*np.split(points, self.ndim, axis=1)).ravel()
+            passed = passed.astype(bool)
+        else:
+            passed = np.ones(points.shape[0], dtype=bool)
 
-        for i, npoint in enumerate(npoint_per_triangle):
-            if npoint == 0:
-                continue
-            # sample points for computing criteria mask if criteria is given
-            if criteria is not None:
-                points_at_triangle_i = sample_in_triangle(
-                    self.v0[i], self.v1[i], self.v2[i], npoint, random
-                )
-                aux_points.append(points_at_triangle_i)
-
-            appr_areas.append(
-                np.full(
-                    (npoint, 1), triangle_areas[i] / npoint, paddle.get_default_dtype()
-                )
-            )
-        appr_areas = np.concatenate(appr_areas, axis=0)  # [n_appr, 1]
-
-        # set invalid area to 0 by computing criteria mask with auxiliary points
-        if criteria is not None:
-            aux_points = np.concatenate(aux_points, axis=0)  # [n_appr, 3]
-            criteria_mask = criteria(*np.split(aux_points, self.ndim, 1))
-            appr_areas *= criteria_mask
-        return appr_areas.sum()
+        passed_per_triangle = np.bincount(
+            triangle_index[passed], minlength=triangle_areas.shape[0]
+        )
+        return float((triangle_areas * passed_per_triangle / counts).sum())
 
     def random_boundary_points(self, n, random="pseudo"):
         triangle_area = area_of_triangles(self.v0, self.v1, self.v2)
@@ -425,33 +408,20 @@ class Mesh(geometry.Geometry):
             npoint_per_triangle, np.arange(len(triangle_prob) + 1) - 0.5
         )
 
-        points = []
-        normal = []
-        areas = []
-        for i, npoint in enumerate(npoint_per_triangle):
-            if npoint == 0:
-                continue
-            points_at_triangle_i = sample_in_triangle(
-                self.v0[i], self.v1[i], self.v2[i], npoint, random
-            )
-            normal_at_triangle_i = np.tile(self.face_normal[i], (npoint, 1)).astype(
-                paddle.get_default_dtype()
-            )
-            areas_at_triangle_i = np.full(
-                (npoint, 1),
-                triangle_area[i] / npoint,
-                dtype=paddle.get_default_dtype(),
-            )
+        points, triangle_index = _sample_in_triangles(
+            self.v0, self.v1, self.v2, npoint_per_triangle, random
+        )
+        normal = self.face_normal[triangle_index].astype(paddle.get_default_dtype())
+        areas = (triangle_area[triangle_index] / npoint_per_triangle[triangle_index])[
+            :, None
+        ].astype(paddle.get_default_dtype())
 
-            points.append(points_at_triangle_i)
-            normal.append(normal_at_triangle_i)
-            areas.append(areas_at_triangle_i)
-
-        points = np.concatenate(points, axis=0)
-        normal = np.concatenate(normal, axis=0)
-        areas = np.concatenate(areas, axis=0)
-
-        return points, normal, areas
+        # NOTE: shuffle the output. Otherwise points are grouped by triangle
+        # index, and a caller that keeps only a prefix (e.g. `sample_boundary`
+        # when a `criteria` filters out points) would get a biased subset from
+        # low-index triangles only.
+        order = np.random.permutation(points.shape[0])
+        return points[order], normal[order], areas[order]
 
     def sample_boundary(
         self,
@@ -915,60 +885,38 @@ class SDFMesh(geometry.Geometry):
         """Approximate area with given `criteria` and `n_appr` points by Monte Carlo
         algorithm.
 
+        NOTE: Every triangle gets at least one sample (see
+        `_stratified_triangle_counts`), so the estimate does not silently drop
+        the area of triangles that receive no point, which biased small-mesh
+        areas low.
+
         Args:
             random (str, optional): Random method. Defaults to "pseudo".
             criteria (Optional[Callable]): Criteria function. Defaults to None.
-            n_appr (int): Number of points for approximating area. Defaults to 10000.
+            n_appr (int): Approximate number of points for estimating area. Defaults to 10000.
 
         Returns:
             float: Approximation area with given criteria.
         """
         triangle_areas = area_of_triangles(self.v0, self.v1, self.v2)
-        triangle_probabilities = triangle_areas / np.linalg.norm(triangle_areas, ord=1)
-        triangle_index = np.arange(triangle_probabilities.shape[0])
-        npoint_per_triangle = np.random.choice(
-            triangle_index, n_appr, p=triangle_probabilities
+        counts = _stratified_triangle_counts(triangle_areas, n_appr)
+        points, triangle_index = _sample_in_triangles(
+            self.v0, self.v1, self.v2, counts, random
         )
-        npoint_per_triangle, _ = np.histogram(
-            npoint_per_triangle,
-            np.arange(triangle_probabilities.shape[0] + 1) - 0.5,
-        )
+        normals = self.face_normal[triangle_index]
 
-        aux_points = []
-        aux_normals = []
-        appr_areas = []
-
-        for i, npoint in enumerate(npoint_per_triangle):
-            if npoint == 0:
-                continue
-            # sample points for computing criteria mask if criteria is given
-            points_at_triangle_i = sample_in_triangle(
-                self.v0[i], self.v1[i], self.v2[i], npoint, random
-            )
-            normal_at_triangle_i = np.tile(
-                self.face_normal[i].reshape(1, 3), (npoint, 1)
-            )
-            aux_points.append(points_at_triangle_i)
-            aux_normals.append(normal_at_triangle_i)
-            appr_areas.append(
-                np.full(
-                    (npoint, 1), triangle_areas[i] / npoint, paddle.get_default_dtype()
-                )
-            )
-
-        aux_points = np.concatenate(aux_points, axis=0)  # [n_appr, 3]
-        aux_normals = np.concatenate(aux_normals, axis=0)  # [n_appr, 3]
-        appr_areas = np.concatenate(appr_areas, axis=0)  # [n_appr, 1]
-        valid_mask = self.on_boundary(aux_points, aux_normals)[:, None]
-        # set invalid area to 0 by computing criteria mask with auxiliary points
+        # triangles whose sampled points are not on the boundary are invalid
+        passed = self.on_boundary(points, normals)
         if criteria is not None:
-            criteria_mask = criteria(*np.split(aux_points, self.ndim, 1))
-            assert valid_mask.shape == criteria_mask.shape
-            valid_mask = np.logical_and(valid_mask, criteria_mask)
+            passed = np.logical_and(
+                passed, criteria(*np.split(points, self.ndim, 1)).ravel()
+            )
+        passed = passed.astype(bool)
 
-        appr_areas *= valid_mask
-
-        return appr_areas.sum()
+        passed_per_triangle = np.bincount(
+            triangle_index[passed], minlength=triangle_areas.shape[0]
+        )
+        return float((triangle_areas * passed_per_triangle / counts).sum())
 
     def random_boundary_points(
         self, n, random="pseudo"
@@ -982,33 +930,20 @@ class SDFMesh(geometry.Geometry):
             npoint_per_triangle, np.arange(len(triangle_prob) + 1) - 0.5
         )
 
-        points = []
-        normal = []
-        areas = []
-        for i, npoint in enumerate(npoint_per_triangle):
-            if npoint == 0:
-                continue
-            points_at_triangle_i = sample_in_triangle(
-                self.v0[i], self.v1[i], self.v2[i], npoint, random
-            )
-            normal_at_triangle_i = np.tile(self.face_normal[i], (npoint, 1)).astype(
-                paddle.get_default_dtype()
-            )
-            areas_at_triangle_i = np.full(
-                (npoint, 1),
-                triangle_area[i] / npoint,
-                dtype=paddle.get_default_dtype(),
-            )
+        points, triangle_index = _sample_in_triangles(
+            self.v0, self.v1, self.v2, npoint_per_triangle, random
+        )
+        normal = self.face_normal[triangle_index].astype(paddle.get_default_dtype())
+        areas = (triangle_area[triangle_index] / npoint_per_triangle[triangle_index])[
+            :, None
+        ].astype(paddle.get_default_dtype())
 
-            points.append(points_at_triangle_i)
-            normal.append(normal_at_triangle_i)
-            areas.append(areas_at_triangle_i)
-
-        points = np.concatenate(points, axis=0)
-        normal = np.concatenate(normal, axis=0)
-        areas = np.concatenate(areas, axis=0)
-
-        return points, normal, areas
+        # NOTE: shuffle the output. Otherwise points are grouped by triangle
+        # index, and a caller that keeps only a prefix (e.g. `sample_boundary`
+        # when a `criteria` filters out points) would get a biased subset from
+        # low-index triangles only.
+        order = np.random.permutation(points.shape[0])
+        return points[order], normal[order], areas[order]
 
     def sample_boundary(
         self,
@@ -1277,7 +1212,11 @@ class SDFMesh(geometry.Geometry):
 
 
 def area_of_triangles(v0, v1, v2):
-    """Ref https://math.stackexchange.com/questions/128991/how-to-calculate-the-area-of-a-3d-triangle
+    """Compute the area of triangles by the cross-product formula.
+
+    NOTE: Heron's formula is not used here because the epsilon guards it needs
+    (to stay real-valued) inflate the area of tiny/thin triangles by up to
+    several times, which misallocates boundary samples across triangles.
 
     Args:
         v0 (np.ndarray): Coordinates of the first vertex of the triangle surface with shape of [N, 3].
@@ -1287,27 +1226,58 @@ def area_of_triangles(v0, v1, v2):
     Returns:
         np.ndarray: Area of each triangle with shape of [N, ].
     """
-    a = np.sqrt(
-        (v0[:, 0] - v1[:, 0]) ** 2
-        + (v0[:, 1] - v1[:, 1]) ** 2
-        + (v0[:, 2] - v1[:, 2]) ** 2
-        + 1e-10
+    return 0.5 * np.linalg.norm(np.cross(v1 - v0, v2 - v0), axis=-1)
+
+
+def _stratified_triangle_counts(triangle_areas: np.ndarray, n_appr: int) -> np.ndarray:
+    """Area-proportional sample allocation per triangle with a floor of one point.
+
+    Allocating samples to triangles by area alone leaves tiny triangles with
+    zero samples with high probability, which biases a Monte Carlo area estimate
+    low (their whole area is silently dropped). Giving every triangle at least
+    one point avoids this.
+
+    Args:
+        triangle_areas (np.ndarray): Area of each triangle with shape of [N, ].
+        n_appr (int): Approximate total number of points to allocate.
+
+    Returns:
+        np.ndarray: Number of points to sample in each triangle with shape of [N, ].
+    """
+    total_area = triangle_areas.sum()
+    return np.maximum(
+        1, np.floor(n_appr * triangle_areas / total_area).astype(np.int64)
     )
-    b = np.sqrt(
-        (v1[:, 0] - v2[:, 0]) ** 2
-        + (v1[:, 1] - v2[:, 1]) ** 2
-        + (v1[:, 2] - v2[:, 2]) ** 2
-        + 1e-10
+
+
+def _sample_in_triangles(v0, v1, v2, counts, random="pseudo"):
+    """Uniformly sample points inside many triangles in one vectorized pass.
+
+    Args:
+        v0 (np.ndarray): Coordinates of the first vertex of each triangle with shape of [N, 3].
+        v1 (np.ndarray): Coordinates of the second vertex of each triangle with shape of [N, 3].
+        v2 (np.ndarray): Coordinates of the third vertex of each triangle with shape of [N, 3].
+        counts (np.ndarray): Number of points to sample in each triangle with shape of [N, ].
+        random (Literal["pseudo", "Halton", "LHS"]): Random method. Defaults to "pseudo".
+
+    Returns:
+        Tuple[np.ndarray, np.ndarray]: Sampled points with shape of [sum(counts), 3]
+            and the triangle index of each point with shape of [sum(counts), ].
+    """
+    triangle_index = np.repeat(np.arange(counts.shape[0]), counts)
+    r1 = sampler.sample(triangle_index.shape[0], 1, random).ravel()
+    r2 = sampler.sample(triangle_index.shape[0], 1, random).ravel()
+    s1 = np.sqrt(r1)
+    _v0 = v0[triangle_index].astype(paddle.get_default_dtype())
+    _v1 = v1[triangle_index].astype(paddle.get_default_dtype())
+    _v2 = v2[triangle_index].astype(paddle.get_default_dtype())
+    # NOTE: this form keeps points on planar triangles exactly on their plane:
+    # the edge vectors (v1 - v0), (v2 - v0) have a zero component along the
+    # plane normal, so the normal coordinate of every sample equals v0's.
+    points = _v0 + s1[:, None] * (
+        (1.0 - r2)[:, None] * (_v1 - _v0) + r2[:, None] * (_v2 - _v0)
     )
-    c = np.sqrt(
-        (v0[:, 0] - v2[:, 0]) ** 2
-        + (v0[:, 1] - v2[:, 1]) ** 2
-        + (v0[:, 2] - v2[:, 2]) ** 2
-        + 1e-10
-    )
-    p = (a + b + c) / 2
-    area = np.sqrt(p * (p - a) * (p - b) * (p - c) + 1e-10)
-    return area
+    return points, triangle_index
 
 
 def sample_in_triangle(v0, v1, v2, n, random="pseudo", criteria=None):
