@@ -182,6 +182,7 @@ nav:
 # Configuration
 theme:
   name: material
+  custom_dir: overrides
   font:
     code: Roboto Mono
     text: Noto Serif SC
@@ -279,6 +280,9 @@ plugins:
           paths: [.]
           options:
             show_source: false
+            # Show classes and functions only; hide class members unless a
+            # page lists them explicitly with its own ``::: ppsci.X.Y`` block.
+            filters: ["!.*"]
   - mkdocs-video
   - git-revision-date-localized:
       enable_creation_date: true
