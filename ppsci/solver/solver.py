@@ -414,6 +414,7 @@ class Solver:
                 self.equation,
                 self.ema_model,
                 self.loss_aggregator,
+                constraint=self.constraint,
             )
             if isinstance(loaded_metric, dict):
                 self.best_metric.update(loaded_metric)
@@ -721,6 +722,7 @@ class Solver:
                                 "best_model",
                                 self.equation,
                                 aggregator=self.loss_aggregator,
+                                constraint=self.constraint,
                             )
                         logger.info(
                             f"[Eval][Epoch {epoch_id}]"
@@ -794,6 +796,7 @@ class Solver:
                         self.equation,
                         ema_model=self.ema_model,
                         aggregator=self.loss_aggregator,
+                        constraint=self.constraint,
                     )
 
                 # save the latest model for convenient resume training, unless
@@ -810,6 +813,7 @@ class Solver:
                         print_log=(epoch_id == start_epoch),
                         ema_model=self.ema_model,
                         aggregator=self.loss_aggregator,
+                        constraint=self.constraint,
                     )
 
             self.train_time_info["post_cost"].update(t_post.interval)

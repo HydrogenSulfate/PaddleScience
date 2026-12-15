@@ -14,6 +14,8 @@
 
 import gc
 import math
+import subprocess
+import sys
 from contextlib import nullcontext
 from types import SimpleNamespace
 
@@ -1322,6 +1324,132 @@ def test_solver_resume_restores_best_metric_and_epoch(tmp_path):
 
     states = paddle.load(str(tmp_path / "checkpoints" / "latest.pdstates"))
     assert states["epoch"] == 8
+
+
+def test_solver_resume_restores_data_sequence(tmp_path):
+    """A resumed run reads the same batches as an uninterrupted one.
+
+    Each run happens in its own process: Paddle names layers globally per
+    process, and loading optimizer state across differently named models in
+    one process is not supported.
+    """
+    script = tmp_path / "run.py"
+    script.write_text(
+        '''
+import sys
+
+import numpy as np
+
+import paddle
+
+paddle.device.set_device("cpu")
+
+import ppsci
+
+
+def make_constraint(seen):
+    rng = np.random.default_rng(0)
+    dataset = ppsci.data.dataset.NamedArrayDataset(
+        {"x": rng.random((24, 1), dtype="float32")},
+        {"u": rng.random((24, 1), dtype="float32")},
+    )
+    original_getitem = dataset.__getitem__
+
+    def record(idx):
+        seen.extend(np.asarray(idx).ravel().tolist())
+        return original_getitem(idx)
+
+    dataset.__getitem__ = record
+    return ppsci.constraint.SupervisedConstraint(
+        {
+            "dataset": dataset,
+            "batch_size": 4,
+            "num_workers": 0,
+            "sampler": {
+                "name": "DistributedBatchSampler",
+                "shuffle": True,
+                "drop_last": False,
+                "seed": 0,
+            },
+        },
+        ppsci.loss.MSELoss("mean"),
+        {"u": lambda out: out["u"]},
+        name="sup",
+    )
+
+
+def main(mode, output_dir, seen_path):
+    seen = []
+    model = ppsci.arch.MLP(("x",), ("u",), 2, 8)
+    solver = ppsci.solver.Solver(
+        model,
+        {"sup": make_constraint(seen)},
+        output_dir=output_dir,
+        optimizer=ppsci.optimizer.Adam(1e-3)(model),
+        epochs=1 if mode == "part" else 2,
+        iters_per_epoch=-1,
+        log_freq=100,
+        device="cpu",
+        checkpoint_path=(
+            output_dir + "/checkpoints/latest" if mode == "resume" else None
+        ),
+    )
+    if mode == "resume":
+        np.random.seed(1234)  # unrelated draws, like a new process
+    solver.train()
+    np.save(seen_path, np.array(seen))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
+        '''
+    )
+
+    def run(mode, output_dir, seen_path):
+        proc = subprocess.run(
+            [sys.executable, str(script), mode, output_dir, seen_path],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        return np.load(seen_path).tolist()
+
+    full = run("full", str(tmp_path / "full"), str(tmp_path / "full.npy"))
+    run("part", str(tmp_path / "part"), str(tmp_path / "part.npy"))
+    resumed = run("resume", str(tmp_path / "part"), str(tmp_path / "resumed.npy"))
+
+    per_epoch = len(full) // 2
+    assert resumed == full[per_epoch:]
+
+
+def test_solver_resume_without_data_state_keeps_training(tmp_path):
+    """Older checkpoints have no data state; resume must still work."""
+    source_model = _make_model()
+    save_load.save_checkpoint(
+        source_model,
+        _make_optimizer(source_model),
+        {"metric": 0.5, "epoch": 1},
+        output_dir=str(tmp_path),
+        prefix="old",
+    )
+
+    model = _make_model()
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        output_dir=str(tmp_path),
+        optimizer=_make_optimizer(model),
+        epochs=2,
+        iters_per_epoch=1,
+        log_freq=100,
+        device="cpu",
+        checkpoint_path=str(tmp_path / "checkpoints" / "old"),
+    )
+
+    solver.train()
+
+    assert solver.global_step == 2
 
 
 def test_solver_export_restores_static_mode_on_failure(tmp_path, monkeypatch):
