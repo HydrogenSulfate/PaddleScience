@@ -482,6 +482,50 @@ def test_solver_ema_and_swa_models_are_built_from_cfg(tmp_path):
     assert isinstance(solver.ema_model, ema_module.ExponentialMovingAverage)
 
 
+def test_solver_best_model_saves_and_restores_ema(tmp_path):
+    cfg = _make_solver_cfg(str(tmp_path), epochs=1)
+    cfg.TRAIN.ema.use_ema = True
+    cfg.TRAIN.ema.decay = 0.9
+    cfg.TRAIN.ema.avg_freq = 1
+    model = _make_model()
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint()},
+        optimizer=_make_optimizer(model),
+        validator={"sup": _make_supervised_validator()},
+        cfg=cfg,
+    )
+    solver.eval_during_train = True
+    solver.eval_freq = 1
+    solver.train()
+
+    ckpt_dir = tmp_path / "checkpoints"
+    assert (ckpt_dir / "best_model.pdparams").is_file()
+    assert (ckpt_dir / "best_model_ema.pdparams").is_file()
+    expected_ema = {
+        name: tensor.numpy().copy()
+        for name, tensor in solver.ema_model.state_dict().items()
+    }
+
+    resume_cfg = _make_solver_cfg(str(tmp_path), epochs=2)
+    resume_cfg.TRAIN.ema.use_ema = True
+    resume_cfg.TRAIN.ema.decay = 0.9
+    resume_cfg.TRAIN.ema.avg_freq = 1
+    resume_cfg.TRAIN.checkpoint_path = str(ckpt_dir / "best_model")
+    resumed_model = _make_model()
+    resumed = ppsci.solver.Solver(
+        resumed_model,
+        {"EQ": _make_interior_constraint()},
+        optimizer=_make_optimizer(resumed_model),
+        validator={"sup": _make_supervised_validator()},
+        cfg=resume_cfg,
+    )
+    for name, tensor in resumed.ema_model.state_dict().items():
+        np.testing.assert_allclose(
+            tensor.numpy(), expected_ema[name], rtol=1e-6, atol=1e-6
+        )
+
+
 def test_solver_train_with_ema_updates_average_model(tmp_path):
     model = _make_model()
     cfg = _make_solver_cfg(str(tmp_path))

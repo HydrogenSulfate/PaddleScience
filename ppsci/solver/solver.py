@@ -716,6 +716,7 @@ class Solver:
                                 self.output_dir,
                                 "best_model",
                                 self.equation,
+                                ema_model=self.ema_model,
                                 aggregator=self.loss_aggregator,
                                 constraint=self.constraint,
                             )
