@@ -315,6 +315,8 @@ class SolverConfig(BaseModel):
     jet: bool = False
     log_level: Literal["debug", "info", "warning", "error"] = "info"
     trace: bool = False
+    pretrain: Optional[str] = None
+    ckpt: Optional[str] = None
 
     # Training related config
     TRAIN: Optional[TrainConfig] = None
@@ -371,6 +373,8 @@ _EXCLUDE_KEYS_DEFAULT = [
     "prim",
     "log_level",
     "trace",
+    "pretrain",
+    "ckpt",
     "TRAIN.save_freq",
     "TRAIN.save_latest",
     "TRAIN.eval_during_train",
@@ -398,6 +402,35 @@ _EXCLUDE_KEYS_DEFAULT = [
     "INFER.num_cpu_threads",
     "INFER.batch_size",
 ]
+
+
+def apply_path_aliases(config) -> None:
+    """Apply the `pretrain` and `ckpt` path aliases to a composed config.
+
+    ``pretrain`` is interpolated into the pretrained-weight path of every mode,
+    and ``ckpt`` into ``TRAIN.checkpoint_path``.
+    """
+    if config.get("ckpt") is not None and "TRAIN" in config:
+        OmegaConf.update(config, "TRAIN.checkpoint_path", "${ckpt}")
+    if config.get("pretrain") is not None:
+        for section in ("TRAIN", "EVAL", "INFER"):
+            if section in config:
+                OmegaConf.update(
+                    config, f"{section}.pretrained_model_path", "${pretrain}"
+                )
+
+
+def path_aliases_in_overrides(overrides) -> set:
+    """Return the `pretrain` and `ckpt` alias names used by CLI overrides."""
+    aliases = set()
+    for override in overrides:
+        override = override.lstrip("+")
+        for name in ("pretrain", "ckpt"):
+            if override == name or override.startswith(f"{name}="):
+                value = override.split("=", 1)[1] if "=" in override else ""
+                if value.lower() not in ("", "null", "none"):
+                    aliases.add(name)
+    return aliases
 
 
 def apply_config() -> None:

@@ -34,11 +34,12 @@ VALIDATION_ERROR_EXIT_CODE = 2  # for invalid argument detected in config file
 
 class InitCallback(Callback):
     """Callback class for:
-    1. Parse config dict from given yaml file and check its validity.
-    2. Fixing random seed to 'config.seed'.
-    3. Initialize logger while creating output directory(if not exist).
-    4. Disable pinned memory for full-graph static execution.
-    5. Enable prim mode if specified.
+    1. Apply the `pretrain` and `ckpt` path aliases.
+    2. Parse config dict from given yaml file and check its validity.
+    3. Fixing random seed to 'config.seed'.
+    4. Initialize logger while creating output directory(if not exist).
+    5. Disable pinned memory for full-graph static execution.
+    6. Enable prim mode if specified.
 
     NOTE: This callback is mainly for reducing unnecessary duplicate code in each
     examples code when running with hydra.
@@ -63,6 +64,25 @@ class InitCallback(Callback):
     ...
     ```
     """
+
+    def on_run_start(self, config: DictConfig, **kwargs: Any) -> None:
+        config_module.apply_path_aliases(config)
+
+    def on_multirun_start(self, config: DictConfig, **kwargs: Any) -> None:
+        aliases = config_module.path_aliases_in_overrides(
+            config.hydra.overrides.task
+        )
+        for name in ("pretrain", "ckpt"):
+            if config.get(name) is not None:
+                aliases.add(name)
+        if "pretrain" in aliases:
+            for section in ("TRAIN", "EVAL", "INFER"):
+                if section in config:
+                    config.hydra.overrides.task.append(
+                        f"{section}.pretrained_model_path=${{pretrain}}"
+                    )
+        if "ckpt" in aliases:
+            config.hydra.overrides.task.append("TRAIN.checkpoint_path=${ckpt}")
 
     def on_job_start(self, config: DictConfig, **kwargs: Any) -> None:
         if importlib.util.find_spec("pydantic") is not None:
