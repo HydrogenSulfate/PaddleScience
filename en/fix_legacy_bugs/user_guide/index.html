@@ -6497,14 +6497,22 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 </table>
 </div>
 <h3 id="14-resume-training-from-breakpoint">1.4 Resume Training from Breakpoint<a class="headerlink" href="#14-resume-training-from-breakpoint" title="Permanent link">&para;</a></h3>
-<p>In the daily training of models, there may be cases where training is interrupted due to machine failure or user manual operation. For this situation, PaddleScience provides the function of resuming training from a breakpoint, that is, various parameters corresponding to the <strong>last trained epoch</strong> will be saved to the following 5 files by default during training:</p>
+<p>In the daily training of models, there may be cases where training is interrupted due to machine failure or user manual operation. For this situation, PaddleScience provides the function of resuming training from a breakpoint, that is, various parameters corresponding to the <strong>last trained epoch</strong> will be saved to the following 6 files by default during training:</p>
 <ol>
 <li><code>latest.pdparams</code>, this file saves all weight parameters of the neural network model.</li>
 <li><code>latest.pdopt</code>, this file saves all parameters of the optimizer (such as Adam and other optimizers with momentum recording functions).</li>
 <li><code>latest.pdeqn</code>, this file saves the parameters of all equations. In some inverse problems, if the equation itself contains parameters to be estimated (learnable), then this file will save these parameters.</li>
 <li><code>latest.pdstates</code>, this file saves all evaluation metrics and epoch numbers corresponding to latest.</li>
 <li><code>latest.pdscaler</code> (optional), when the Automatic Mixed Precision (AMP) function is enabled, this file saves the parameters inside the <code>GradScaler</code> gradient scaler.</li>
+<li><code>latest.pddata</code>, this file saves the data-reading state: the pass position and sampler state of each training dataloader, and the global NumPy and random RNG states used by datasets that do not implement <code>state_dict</code>. A resumed run restores these states and continues from the corresponding data position.</li>
 </ol>
+<div class="admonition note">
+<p class="admonition-title">Scope of the data state</p>
+<p><code>latest.pddata</code> makes a resumed run continue from the same data position as an uninterrupted run. This includes PINN datasets that generate each batch from <code>np.random</code>. A <code>shuffle=True</code> sampler uses its own random number generator, whose state is saved and restored.</p>
+<p>If the checkpoint falls in the middle of a dataloader pass, which happens when <code>TRAIN.iters_per_epoch</code> is smaller than the dataloader length, the resumed run replays that pass and skips the batches already read, so the batch order matches an uninterrupted run. Skipped batches are not fetched for map-style datasets, so random operations inside their <code>Dataset.__getitem__</code> or transforms are not replayed. An iterable dataset can implement <code>state_dict</code> and <code>load_state_dict</code> to restore its own state.</p>
+<p>When <code>num_workers &gt; 0</code>, dataset state and randomness inside worker processes are not saved. If data reading depends on them, a resumed run may differ.</p>
+<p>Checkpoints from older versions have no <code>latest.pddata</code>. Resuming then restores only the model and optimizer, and data restarts from the first epoch, as before.</p>
+</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_5_2">Method 2: Modify Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -7417,7 +7425,7 @@ TODO -->
 <p>Limitations:</p>
 <ul>
 <li>Requires FP32; cannot be combined with <code>use_amp=True</code>;</li>
-<li>The loss aggregator must be <code>mtl.Sum()</code>, <code>mtl.NTK()</code>, <code>mtl.Relobralo()</code> or <code>mtl.GradNorm()</code>; <code>mtl.AGDA()</code> and <code>mtl.PCGrad()</code> build tensors from gradients while a capture is active and cannot be captured;</li>
+<li>Only the <code>mtl.Sum()</code> loss aggregator is supported. <code>mtl.NTK()</code> and <code>mtl.GradNorm()</code> update their weights inside Python control flow (<code>step % update_freq</code>), which a replayed graph never re-executes, so the weights would stay frozen at their capture-time values; <code>mtl.Relobralo()</code> relies on random sampling that is not re-drawn on replay; <code>mtl.AGDA()</code> and <code>mtl.PCGrad()</code> build tensors from gradients while a capture is active. Using any of these raises an error when the <code>Solver</code> is constructed;</li>
 <li>Input shapes must stay fixed for the whole training run.</li>
 </ul>
 <p>When enabled, <code>Solver</code> builds every training constraint's DataLoader with a CPU output so that its background GPU prefetch does not run concurrently with graph capture, then moves each batch back to the GPU outside of the capture region; DataLoaders used for evaluation are unaffected and still output directly to the GPU. <code>cuda_graph</code> therefore adds one extra H2D copy per training batch, but that cost is far smaller than the dispatch time it saves.</p>

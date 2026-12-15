@@ -5338,7 +5338,7 @@
 
 
 <h4 id="ppsci.utils.save_load.load_checkpoint" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">load_checkpoint</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">grad_scaler</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">equation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ema_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">aggregator</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">load_checkpoint</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">grad_scaler</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">equation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ema_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">aggregator</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">constraint</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#ppsci.utils.save_load.load_checkpoint" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -5471,6 +5471,24 @@
                   <code>None</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>constraint</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="&lt;code&gt;Constraint&lt;/code&gt; (&lt;code&gt;ppsci.constraint.Constraint&lt;/code&gt;)" href="../../constraint/#ppsci.constraint.Constraint">Constraint</a>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Named training constraints.
+When given, also restore the data state saved next to the checkpoint.
+Defaults to None.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -5506,7 +5524,7 @@
 
 
 <h4 id="ppsci.utils.save_load.save_checkpoint" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">save_checkpoint</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grad_scaler</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'model'</span><span class="p">,</span> <span class="n">equation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">print_log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ema_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">aggregator</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">save_checkpoint</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grad_scaler</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'model'</span><span class="p">,</span> <span class="n">equation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">print_log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ema_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">aggregator</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">constraint</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#ppsci.utils.save_load.save_checkpoint" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -5683,6 +5701,23 @@ Defaults to True.</p>
             <td>
               <div class="doc-md-description">
                 <p>Loss aggregator. Defaults to None.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>constraint</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="&lt;code&gt;Constraint&lt;/code&gt; (&lt;code&gt;ppsci.constraint.Constraint&lt;/code&gt;)" href="../../constraint/#ppsci.constraint.Constraint">Constraint</a>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Named training constraints.
+When given, also save the data-reading state. Defaults to None.</p>
               </div>
             </td>
             <td>
