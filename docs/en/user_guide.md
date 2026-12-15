@@ -1430,7 +1430,7 @@ python example.py {++cinn=1 jet=1 cuda_graph=1++}
 Limitations:
 
 - Requires FP32; cannot be combined with `use_amp=True`;
-- The loss aggregator must be `mtl.Sum()`, `mtl.NTK()`, `mtl.Relobralo()` or `mtl.GradNorm()`; `mtl.AGDA()` and `mtl.PCGrad()` build tensors from gradients while a capture is active and cannot be captured;
+- Only the `mtl.Sum()` loss aggregator is supported. `mtl.NTK()` and `mtl.GradNorm()` update their weights inside Python control flow (`step % update_freq`), which a replayed graph never re-executes, so the weights would stay frozen at their capture-time values; `mtl.Relobralo()` relies on random sampling that is not re-drawn on replay; `mtl.AGDA()` and `mtl.PCGrad()` build tensors from gradients while a capture is active. Using any of these raises an error when the `Solver` is constructed;
 - Input shapes must stay fixed for the whole training run.
 
 When enabled, `Solver` builds every training constraint's DataLoader with a CPU output so that its background GPU prefetch does not run concurrently with graph capture, then moves each batch back to the GPU outside of the capture region; DataLoaders used for evaluation are unaffected and still output directly to the GPU. `cuda_graph` therefore adds one extra H2D copy per training batch, but that cost is far smaller than the dispatch time it saves.

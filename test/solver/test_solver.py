@@ -675,13 +675,53 @@ def test_solver_rejects_amp_with_unsupported_aggregator_and_cuda_graph(tmp_path)
     cfg = _make_solver_cfg(str(tmp_path))
     cfg.cuda_graph = True
     cfg.use_amp = False
-    with pytest.raises(ValueError, match="CUDA Graph supports only"):
+    with pytest.raises(ValueError, match="CUDA Graph supports only Sum"):
         ppsci.solver.Solver(
             model, {"EQ": _make_interior_constraint()},
             optimizer=_make_optimizer(model),
             loss_aggregator=ppsci.loss.mtl.AGDA(model),
             cfg=cfg,
         )
+
+
+@pytest.mark.parametrize(
+    "aggregator_factory",
+    [
+        lambda m: ppsci.loss.mtl.AGDA(m),
+        lambda m: ppsci.loss.mtl.PCGrad(m),
+        lambda m: ppsci.loss.mtl.NTK(m, num_losses=1),
+        lambda m: ppsci.loss.mtl.GradNorm(m, num_losses=1),
+        lambda m: ppsci.loss.mtl.Relobralo(num_losses=1),
+    ],
+)
+def test_solver_cuda_graph_rejects_non_sum_aggregators(tmp_path, aggregator_factory):
+    """Only mtl.Sum is safe to capture: the other MTL weights are updated behind
+    Python control flow or random sampling that a replayed graph never re-runs."""
+    model = _make_model()
+    cfg = _make_solver_cfg(str(tmp_path))
+    cfg.cuda_graph = True
+    cfg.use_amp = False
+    with pytest.raises(ValueError, match="CUDA Graph supports only Sum"):
+        ppsci.solver.Solver(
+            model, {"EQ": _make_interior_constraint()},
+            optimizer=_make_optimizer(model),
+            loss_aggregator=aggregator_factory(model),
+            cfg=cfg,
+        )
+
+
+def test_solver_cuda_graph_accepts_sum_aggregator(tmp_path):
+    model = _make_model()
+    cfg = _make_solver_cfg(str(tmp_path))
+    cfg.cuda_graph = True
+    cfg.use_amp = False
+    solver = ppsci.solver.Solver(
+        model, {"EQ": _make_interior_constraint()},
+        optimizer=_make_optimizer(model),
+        loss_aggregator=ppsci.loss.mtl.Sum(),
+        cfg=cfg,
+    )
+    assert isinstance(solver.loss_aggregator, ppsci.loss.mtl.Sum)
 
 
 def test_solver_loads_pretrained_model_path(tmp_path):

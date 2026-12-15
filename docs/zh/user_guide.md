@@ -1264,7 +1264,7 @@ python example.py {++cinn=1 jet=1 cuda_graph=1++}
 使用限制：
 
 - 需要 FP32 精度，不能与 `use_amp=True` 同时使用；
-- 损失聚合器需为 `mtl.Sum()`、`mtl.NTK()`、`mtl.Relobralo()` 或 `mtl.GradNorm()`，其中 `mtl.AGDA()` 和 `mtl.PCGrad()` 会在图捕获期间从梯度构造张量，无法捕获；
+- 损失聚合器只支持 `mtl.Sum()`。`mtl.NTK()`、`mtl.GradNorm()` 的权重更新位于 Python 控制流（`step % update_freq`）内，重放图不会重新执行，权重会一直停在捕获时的值；`mtl.Relobralo()` 依赖随机采样，重放时也不会重新抽样；`mtl.AGDA()`、`mtl.PCGrad()` 会在捕获期间从梯度构造张量，无法捕获。这几类聚合器都会在构造 `Solver` 时直接报错；
 - 输入 shape 在整个训练期间必须固定。
 
 开启后，`Solver` 会把各训练约束的 DataLoader 构造为 CPU 输出，使其后台 GPU 预取不与图捕获并发，再在捕获区间之外把每个 batch 搬回 GPU；验证用的 DataLoader 不受影响，仍直接输出到 GPU。因此 `cuda_graph` 会让训练 DataLoader 额外多做一次 H2D 拷贝，但这一开销远小于省下的调度时间。
