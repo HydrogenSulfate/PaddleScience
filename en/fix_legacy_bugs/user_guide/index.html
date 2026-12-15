@@ -6516,8 +6516,10 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_5_2">Method 2: Modify Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.checkpoint_path</code> as the path where <code>latest.*</code> is located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code.</p>
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.checkpoint_path</code> as the path where <code>latest.*</code> is located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code. The shorter alias <code>ckpt</code> is equivalent and is interpolated into <code>TRAIN.checkpoint_path</code> during config parsing.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.checkpoint_path<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="c1"># or</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">ckpt<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6543,8 +6545,10 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_6_2">Method 2: Manually Load Pre-trained Model</label><label for="__tabbed_6_3">Method 3: Call <code>Solver.finetune</code> Interface</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.pretrained_model_path</code> as the path where pre-trained weights are located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code.</p>
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.pretrained_model_path</code> as the path where pre-trained weights are located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code. The shorter alias <code>pretrain</code> is equivalent and is interpolated into the <code>pretrained_model_path</code> field during config parsing.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="c1"># or</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">pretrain<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6587,8 +6591,10 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_7_2">Method 2: Modify Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>EVAL.pretrained_model_path</code> as the path where the model weights to be evaluated are located (recommended to wrap with <code>\'</code>) through the command line, and specify the mode as <code>eval</code>, then execute the evaluation command, avoiding modifying the case code.</p>
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>EVAL.pretrained_model_path</code> as the path where the model weights to be evaluated are located (recommended to wrap with <code>\'</code>) through the command line, and specify the mode as <code>eval</code>, then execute the evaluation command, avoiding modifying the case code. The shorter alias <code>pretrain</code> is equivalent and is interpolated into <code>EVAL.pretrained_model_path</code> during config parsing.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span>EVAL.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="c1"># or</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span><span class="nv">pretrain</span><span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">

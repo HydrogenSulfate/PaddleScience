@@ -6516,8 +6516,10 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_5_2">方式2: 修改代码</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.checkpoint_path</code> 为 <code>latest.*</code> 的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。</p>
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.checkpoint_path</code> 为 <code>latest.*</code> 的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。也可以使用等价的短参数 <code>ckpt</code>。配置解析时会把 <code>ckpt</code> 插值到 <code>TRAIN.checkpoint_path</code>。</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.checkpoint_path<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="c1"># or</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">ckpt<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6543,8 +6545,10 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_6_2">方式2: 手动载入预训练模型</label><label for="__tabbed_6_3">方式3: 调用 <code>Solver.finetune</code> 接口</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.pretrained_model_path</code> 为预训练权重的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。</p>
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.pretrained_model_path</code> 为预训练权重的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。也可以使用等价的短参数 <code>pretrain</code>。配置解析时会把 <code>pretrain</code> 插值到 <code>TRAIN/EVAL/INFER</code> 的 <code>pretrained_model_path</code>。</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="c1"># or</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">pretrain<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6587,8 +6591,10 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_7_2">方式2: 修改代码</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以通过命令行指定 <code>EVAL.pretrained_model_path</code> 为待评估模型权重的所在路径（建议用<code>\'</code>包裹），并指定模式为<code>eval</code>后，执行评估命令即可，免去修改案例代码。</p>
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以通过命令行指定 <code>EVAL.pretrained_model_path</code> 为待评估模型权重的所在路径（建议用<code>\'</code>包裹），并指定模式为<code>eval</code>后，执行评估命令即可，免去修改案例代码。也可以使用等价的短参数 <code>pretrain</code>，配置解析时会把 <code>pretrain</code> 插值到 <code>EVAL.pretrained_model_path</code>。</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span>EVAL.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="c1"># or</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span><span class="nv">pretrain</span><span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
