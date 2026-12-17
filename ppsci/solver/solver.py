@@ -24,6 +24,7 @@ from os import path as osp
 from typing import TYPE_CHECKING
 from typing import Callable
 from typing import Dict
+from typing import Iterator
 from typing import List
 from typing import Mapping
 from typing import Optional
@@ -33,6 +34,7 @@ from typing import Union
 import numpy as np
 import paddle
 import paddle.distributed as dist
+import paddle.profiler as paddle_profiler
 import sympy as sp
 from omegaconf import DictConfig
 from omegaconf import OmegaConf
@@ -643,8 +645,12 @@ class Solver:
         self.benchmark_flag: bool = os.getenv("BENCHMARK_ROOT", None) is not None
 
         # set up nvtx flag for nsight analysis
-        self.nvtx_flag: bool = os.getenv("NVTX", None) is not None
+        self.nvtx_flag: bool = misc.check_flag_enabled("NVTX")
         self.forward_helper.nvtx_flag = self.nvtx_flag
+
+        # set up paddle profiler flag for performance analysis
+        self.profiler_flag: bool = misc.check_flag_enabled("PROFILER")
+        self._profiler: Optional[paddle_profiler.Profiler] = None
 
         # for callbacks
         self.callbacks_on_epoch_begin: List[Callable[[Solver]]] = []
@@ -687,7 +693,10 @@ class Solver:
             self._invoke_callbacks_on_epoch_begin()  # [optional]
             # train_epoch_func may return True to request early termination, e.g.
             # train_LBFGS_epoch_func does so once L-BFGS converges
-            stop_training = self.train_epoch_func(self, epoch_id, self.log_freq)
+            with self.profiler_context_manager(
+                self.profiler_flag and epoch_id == start_epoch
+            ):
+                stop_training = self.train_epoch_func(self, epoch_id, self.log_freq)
             with misc.Timer(auto_print=False, sync=False) as t_post:
                 self._invoke_callbacks_on_epoch_end()  # [optional]
 
@@ -1202,6 +1211,66 @@ class Solver:
                 else contextlib.suppress()
             )
         return ctx_manager
+
+    @contextlib.contextmanager
+    def profiler_context_manager(
+        self,
+        enable: bool,
+    ) -> Iterator[None]:
+        """Smart Paddle profiler context manager.
+
+        Args:
+            enable (bool): Enable Paddle profiler.
+
+        Yields:
+            None: Control to the wrapped training block.
+        """
+        if not enable:
+            yield
+            return
+
+        # If no training steps remain in this epoch, skip profiling.
+        available = min(self.iters_per_epoch, self.max_steps - self.global_step)
+        if available <= 0:
+            yield
+            return
+
+        # Match targets to self.device so CPU runs do not trace idle GPUs.
+        targets = [paddle_profiler.ProfilerTarget.CPU]
+        if self.device.is_gpu_place():
+            targets.append(paddle_profiler.ProfilerTarget.GPU)
+        elif self.device.is_xpu_place():
+            targets.append(paddle_profiler.ProfilerTarget.XPU)
+
+        # Warm up for up to 2 steps, then record up to 5 steps.
+        # Reserve at least 1 step because make_scheduler requires record > 0.
+        ready = min(2, available - 1)
+        record = min(5, available - ready)
+
+        profiler = paddle_profiler.Profiler(
+            targets=targets,
+            scheduler=paddle_profiler.make_scheduler(
+                closed=0, ready=ready, record=record, repeat=1
+            ),
+            on_trace_ready=paddle_profiler.export_chrome_tracing(
+                osp.join(self.output_dir or ".", "profiler_log")
+            ),
+        )
+        # If another Profiler is alive, Paddle leaves profiler.profiler as None.
+        if profiler.profiler is None:
+            raise RuntimeError(
+                "Failed to create paddle.profiler.Profiler: a Profiler instance "
+                "is already alive in this process."
+            )
+
+        self._profiler = profiler
+        self.forward_helper.profiler_flag = True
+        try:
+            with profiler:
+                yield
+        finally:
+            self.forward_helper.profiler_flag = False
+            self._profiler = None
 
     def plot_loss_history(
         self,

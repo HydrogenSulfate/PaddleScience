@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import gc
+import json
 import math
 import subprocess
 import sys
@@ -859,6 +860,48 @@ def test_solver_nvtx_flag_starts_profiler(tmp_path, monkeypatch, device):
     )
     solver.train()
     assert started == ["start"]
+
+
+@pytest.mark.parametrize("iters_per_epoch", [1, 5])
+def test_solver_profiler_flag_writes_stage_trace(
+    tmp_path, monkeypatch, device, iters_per_epoch
+):
+    """PROFILER=1 records the first epoch, exports one trace, and finishes training."""
+    monkeypatch.setenv("PROFILER", "1")
+    model = _make_model()
+    solver = ppsci.solver.Solver(
+        model,
+        {"EQ": _make_interior_constraint(iters_per_epoch=iters_per_epoch)},
+        output_dir=str(tmp_path),
+        optimizer=_make_optimizer(model),
+        epochs=2,
+        iters_per_epoch=iters_per_epoch,
+        log_freq=100,
+        device=device,
+    )
+    solver.train()
+
+    assert solver.global_step == 2 * iters_per_epoch
+    assert solver._profiler is None
+    assert not solver.forward_helper.profiler_flag
+    trace_files = list((tmp_path / "profiler_log").glob("*.paddle_trace.json"))
+    assert len(trace_files) == 1
+    trace = json.loads(trace_files[0].read_text())
+    events = [e for e in trace["traceEvents"] if e and e.get("ph") == "X"]
+    stage_names = {
+        e["name"].split("[")[0]
+        for e in events
+        if e.get("cat") == "PythonUserDefined"
+    }
+    assert {
+        "Training iteration",
+        "Data load",
+        "Loss computation",
+        "Constraint EQ",
+        "Loss aggregator",
+        "Loss backward",
+        "Optimizer update",
+    } <= stage_names
 
 
 def test_lbfgs_epoch_func_steps_iter_scheduler_and_allreduces(tmp_path, monkeypatch, device):
