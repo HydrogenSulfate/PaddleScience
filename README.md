@@ -18,7 +18,7 @@
 [🛠️ 安装使用](https://paddlescience-docs.readthedocs.io/zh-cn/latest/install_setup/) |
 [📘 快速开始](https://paddlescience-docs.readthedocs.io/zh-cn/latest/quickstart/) |
 [👀 案例列表](https://paddlescience-docs.readthedocs.io/zh-cn/latest/examples/allen_cahn/) |
-[🆕 最近更新](https://paddlescience-docs.readthedocs.io/zh-cn/latest/#_4) |
+[🆕 最近更新](https://paddlescience-docs.readthedocs.io/zh-cn/latest/#_5) |
 [🤔 问题反馈](https://github.com/PaddlePaddle/PaddleScience/issues/new/choose)
 
 <!-- --8<-- [start:announcement] -->
@@ -249,7 +249,7 @@ python -c "import paddle; paddle.utils.run_check()"
       </details>
 
     - <details>
-      <summary>PyPI 安装</summary>
+      <summary>PyPI 安装（uv）</summary>
 
         执行以下命令安装 release / nightly build 版本的 PaddleScience。
         <!-- --8<-- [start:pip_install] -->

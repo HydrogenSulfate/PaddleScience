@@ -18,7 +18,7 @@
 [🛠️ Installation](https://paddlescience-docs.readthedocs.io/en/latest/install_setup/) |
 [📘 Quick Start](https://paddlescience-docs.readthedocs.io/en/latest/quickstart/) |
 [👀 Case Studies](https://paddlescience-docs.readthedocs.io/en/latest/examples/allen_cahn/) |
-[🆕 Recent Updates](#recent-updates) |
+[🆕 Recent Updates](https://paddlescience-docs.readthedocs.io/en/latest/#recent-updates) |
 [🤔 Feedback](https://github.com/PaddlePaddle/PaddleScience/issues/new/choose)
 
 <!-- --8<-- [start:announcement] -->
@@ -156,7 +156,7 @@ PaddleScience is a scientific computing toolkit built on the deep learning frame
 | Atmospheric Pollutants | [STAFNet Pollutant Concentration Prediction](https://paddlescience-docs.readthedocs.io/en/latest/examples/stafnet/) | Data-driven | STAFNet | Supervised Learning | [Data](https://quotsoft.net/air) | [Paper](https://link.springer.com/chapter/10.1007/978-3-031-78186-5_22) |
 | Weather Forecasting | [DGMR Weather Forecasting](https://paddlescience-docs.readthedocs.io/en/latest/examples/dgmr/) | Data-driven | GAN | Supervised Learning | [UK dataset](https://huggingface.co/datasets/openclimatefix/nimrod-uk-1km) | [Paper](https://arxiv.org/pdf/2104.00954.pdf) |
 | Seismic Waveform Inversion | [VelocityGAN Seismic Waveform Inversion](https://paddlescience-docs.readthedocs.io/en/latest/examples/velocity_gan/) | Data-driven | VelocityGAN | Supervised Learning | [OpenFWI](https://openfwi-lanl.github.io/docs/data.html#vel) | [Paper](https://arxiv.org/abs/1809.10262v6) |
-| Remote Sensing Image Segmentation | [UNetFormer Image Segmentation](https://paddlescience-docs.readthedocs.io/en/latest/examples/unetformer/) | Data-driven | UNetformer | Supervised Learning | [Vaihingen](https://paperswithcode.com/dataset/isprs-vaihingen) | [Paper](https://github.com/WangLibo1995/GeoSeg) |
+| Remote Sensing Image Segmentation | [UNetFormer Remote Sensing Image Segmentation](https://paddlescience-docs.readthedocs.io/en/latest/examples/unetformer/) | Data-driven | UNetFormer | Supervised Learning | [Vaihingen](https://paperswithcode.com/dataset/isprs-vaihingen) | [Paper](https://github.com/WangLibo1995/GeoSeg) |
 | Traffic Prediction | [TGCN Traffic Flow Prediction](https://paddlescience-docs.readthedocs.io/en/latest/examples/tgcn/) | Data-driven | GCN & CNN | Supervised Learning | [PEMSD4 & PEMSD8](https://paddle-org.bj.bcebos.com/paddlescience/datasets/tgcn/tgcn_data.zip) | - |
 | Weather Forecasting | [Meteoformer Multi-Meteorological Element Prediction](https://paddlescience-docs.readthedocs.io/en/latest/examples/meteoformer/) | Data-driven | Transformer | Supervised Learning | [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels?tab=download) | - |
 | Weather Forecasting | [Preformer Short-Term Precipitation Prediction](https://paddlescience-docs.readthedocs.io/en/latest/examples/preformer/) | Data-driven | Transformer | Supervised Learning | [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels?tab=download) | [Paper](https://ieeexplore.ieee.org/document/10288072) |
@@ -188,9 +188,9 @@ PaddleScience is a scientific computing toolkit built on the deep learning frame
 <summary><b>Click to expand</b></summary>
 
 <!-- --8<-- [start:update] -->
-- **Training Acceleration (Experimental)**: `Solver` supports [Graph Compilation](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#22-training-acceleration) (`cinn=True`, static graph and CINN full-graph compilation), [jet Forward-Mode Differentiation](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#__tabbed_15_3) (`jet=True`, Taylor-mode forward differentiation) and [CUDA Graph](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#__tabbed_15_4) (`cuda_graph=True`, capturing and replaying the whole training step); up to **25.8x** speedup over eager execution.
+- **Training Acceleration (Experimental)**: `Solver` supports [Graph Compilation](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#__tabbed_15_2) (`cinn=True`, static graph and CINN full-graph compilation), [jet Forward-Mode Differentiation](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#__tabbed_15_3) (`jet=True`, Taylor-mode forward differentiation) and [CUDA Graph](https://paddlescience-docs.readthedocs.io/en/latest/user_guide/#__tabbed_15_4) (`cuda_graph=True`, capturing and replaying the whole training step); up to **25.8x** speedup over eager execution.
 - **New Frontier Scientific Computing Examples**: Added native PaddlePaddle [Aurora](https://paddlescience-docs.readthedocs.io/en/latest/examples/aurora/) foundation atmospheric model (ERA5 & Solver workflows), [ClimaX](https://paddlescience-docs.readthedocs.io/en/latest/examples/climax/), [KMCast](https://paddlescience-docs.readthedocs.io/en/latest/examples/kmcast/), [Transolver](https://paddlescience-docs.readthedocs.io/en/latest/examples/transolver/) (car aerodynamics), [MeteoFormer](https://paddlescience-docs.readthedocs.io/en/latest/examples/meteoformer/), [ClimateFormer](https://paddlescience-docs.readthedocs.io/en/latest/examples/climateformer/), [Preformer](https://paddlescience-docs.readthedocs.io/en/latest/examples/preformer/), [UTAE](https://paddlescience-docs.readthedocs.io/en/latest/examples/UTAE/), [xrdmatch](https://paddlescience-docs.readthedocs.io/en/latest/examples/xrdmatch/), [CNN_UTS](https://paddlescience-docs.readthedocs.io/en/latest/examples/CNN_UTS/), [TADF](https://paddlescience-docs.readthedocs.io/en/latest/examples/tadf/), and more.
-- **Documentation Upgrade**: Added full English documentation support and [DeepWiki](https://deepwiki.com/PaddlePaddle/PaddleScience) integration.
+- **Documentation Upgrade**: Added full English documentation support, and recommend using [DeepWiki](https://deepwiki.com/PaddlePaddle/PaddleScience) to help explore the codebase.
 - [MetaX](https://www.metax-tech.com/) and [Tecorigin](http://www.tecorigin.com/cn/index.html) completed phase-1 adaptation with PaddleScience; see [Multi-Hardware Support](https://paddlescience-docs.readthedocs.io/en/latest/multi_device/).
 <!-- --8<-- [end:update] -->
 </details>
@@ -246,7 +246,7 @@ If you see `PaddlePaddle is installed successfully! Let's start deep learning wi
     - <details>
       <summary>PyPI installation (uv)</summary>
 
-        Install the release or nightly build of PaddleScience from PyPI using `uv`:
+        Install the release or nightly build of PaddleScience using `uv`:
         <!-- --8<-- [start:pip_install] -->
         ``` shell
         # release
@@ -326,7 +326,34 @@ If you have questions or suggestions while using PaddleScience, please start a t
 - Parts of PaddleScience's modules and example designs are inspired by outstanding open-source toolkits including [NVIDIA-Modulus](https://github.com/NVIDIA/modulus/tree/main), [DeepXDE](https://github.com/lululxvi/deepxde/tree/master), [PaddleNLP](https://github.com/PaddlePaddle/PaddleNLP/tree/develop), and [PaddleClas](https://github.com/PaddlePaddle/PaddleClas/tree/develop).
 <!-- --8<-- [end:thanks] -->
 
-- Part of PaddleScience's code and examples are contributed by community developers (see the full list in [Contributors](https://github.com/PaddlePaddle/PaddleScience/graphs/contributors)).
+- Part of PaddleScience's code and examples are contributed by the following outstanding community developers (see the full list in [Contributors](https://github.com/PaddlePaddle/PaddleScience/graphs/contributors)):
+    [Asthestarsfalll](https://github.com/Asthestarsfalll),
+    [co63oc](https://github.com/co63oc),
+    [MayYouBeProsperous](https://github.com/MayYouBeProsperous),
+    [AndPuQing](https://github.com/AndPuQing),
+    [lknt](https://github.com/lknt),
+    [mrcangye](https://github.com/mrcangye),
+    [yangguohao](https://github.com/yangguohao),
+    [ooooo-create](https://github.com/ooooo-create),
+    [megemini](https://github.com/megemini),
+    [DUCH714](https://github.com/DUCH714),
+    [zlynna](https://github.com/zlynna),
+    [jjyaoao](https://github.com/jjyaoao),
+    [jiamingkong](https://github.com/jiamingkong),
+    [Liyulingyue](https://github.com/Liyulingyue),
+    [DrRyanHuang](https://github.com/DrRyanHuang),
+    [zbt78](https://github.com/zbt78),
+    [Gxinhu](https://github.com/Gxinhu),
+    [XYM](https://github.com/XYM),
+    [xusuyong](https://github.com/xusuyong),
+    [DrownFish19](https://github.com/DrownFish19),
+    [NKNaN](https://github.com/NKNaN),
+    [ruoyunbai](https://github.com/ruoyunbai),
+    [sanbuphy](https://github.com/sanbuphy),
+    [ccsuzzh](https://github.com/ccsuzzh),
+    [enkilee](https://github.com/enkilee),
+    [GreatV](https://github.com/GreatV)
+    ...
 
 ## 🤝Partner Organizations
 
