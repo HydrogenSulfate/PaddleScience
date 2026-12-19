@@ -5700,7 +5700,7 @@ u(x) = x + \tanh(x)\tanh(\pi - x)N(x)
 </span><span id="__span-7-60"><a id="__codelineno-7-60" name="__codelineno-7-60"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="s2">"res1"</span><span class="p">,</span> <span class="o">-</span><span class="n">dy_xx</span> <span class="o">-</span> <span class="n">f</span><span class="p">)</span>
 </span><span id="__span-7-61"><a id="__codelineno-7-61" name="__codelineno-7-61"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">add_equation</span><span class="p">(</span><span class="s2">"res2"</span><span class="p">,</span> <span class="o">-</span><span class="n">dy_xxx</span> <span class="o">-</span> <span class="n">df_x</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<p><code>res1</code> 是原方程的残差，<code>res2</code> 是其对 <span class="arithmatex">\(x\)</span> 求导后的残差。方程对整个试探解求导，而不是对网络输出求导，这样网络输出的导数最高为三阶，可以通过 <code>jet=True</code> 开启 <a href="../../user_guide/#232-jet">jet 前向微分</a> 来加速。</p>
+<p><code>res1</code> 是原方程的残差，<code>res2</code> 是其对 <span class="arithmatex">\(x\)</span> 求导后的残差。方程对整个试探解求导，而不是对网络输出求导，这样网络输出的导数最高为三阶，可以通过 <code>jet=True</code> 开启 <a href="../../user_guide/#__tabbed_15_3">jet 前向微分</a> 来加速。</p>
 <h3 id="34">3.4 计算域构建<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
 <p>本案例作用在 <span class="arithmatex">\((0, \pi)\)</span> 的一维区域上，因此可以直接使用 PaddleScience 内置的空间几何 <code>Interval</code> 作为计算域。</p>
 <div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-90">90</a></span>
