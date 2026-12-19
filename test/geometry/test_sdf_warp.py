@@ -115,5 +115,92 @@ def test_sdfmesh_from_warp_sdf():
     np.testing.assert_array_equal(np.asarray(inside).ravel(), [True, False])
 
 
+def test_signed_distance_field_validation_and_miss_returns_nan():
+    """Empty/invalid meshes must raise ValueError; max_dist misses return NaN and -1."""
+    with pytest.raises(ValueError, match="mesh_vertices"):
+        sdf_module.signed_distance_field([], np.array([], dtype="int32"), [(0.5, 0.5, 0.5)])
+
+    with pytest.raises(ValueError, match="mesh_indices"):
+        sdf_module.signed_distance_field(
+            _CUBE_VERTICES, np.array([0, 1], dtype="int32"), [(0.5, 0.5, 0.5)]
+        )
+
+    with pytest.raises(ValueError, match="out-of-range"):
+        sdf_module.signed_distance_field(
+            _CUBE_VERTICES, np.array([0, 1, 99], dtype="int32"), [(0.5, 0.5, 0.5)]
+        )
+
+    # Empty query batch returns empty arrays cleanly.
+    empty_sdf, empty_hits, empty_ids = sdf_module.signed_distance_field(
+        _CUBE_VERTICES,
+        _CUBE_INDICES,
+        np.empty((0, 3), dtype="float32"),
+        include_hit_points=True,
+        include_hit_points_id=True,
+    )
+    assert empty_sdf.numpy().shape == (0,)
+    assert empty_hits.numpy().shape == (0, 3)
+    assert empty_ids.numpy().shape == (0,)
+
+    # Invalid empty shape (0, 2) must be rejected.
+    with pytest.raises(ValueError, match="input_points"):
+        sdf_module.signed_distance_field(
+            _CUBE_VERTICES, _CUBE_INDICES, np.empty((0, 2), dtype="float32")
+        )
+
+    # Miss beyond max_dist must return NaN and face id -1, never silent 0.0.
+    for use_wn in (False, True):
+        sdf, hits, hit_ids = sdf_module.signed_distance_field(
+            _CUBE_VERTICES,
+            _CUBE_INDICES,
+            [(5.0, 5.0, 5.0)],
+            max_dist=0.1,
+            include_hit_points=True,
+            include_hit_points_id=True,
+            use_sign_winding_number=use_wn,
+        )
+        assert np.isnan(sdf.numpy()[0])
+        assert np.all(np.isnan(hits.numpy()[0]))
+        assert int(hit_ids.numpy()[0]) == -1
+
+
+def _analytic_unit_cube_sdf(pts: np.ndarray) -> np.ndarray:
+    q = np.abs(pts - 0.5) - 0.5
+    outside = np.linalg.norm(np.maximum(q, 0.0), axis=-1)
+    inside = np.minimum(np.max(q, axis=-1), 0.0)
+    return outside + inside
+
+
+def test_warp_mesh_sdf_winding_and_parallel_cpu():
+    """Cached WarpMeshSDF matches analytical unit-cube SDF across parallel CPU chunks."""
+    rng = np.random.default_rng(0)
+    pts = rng.uniform(-0.5, 1.5, size=(6000, 3)).astype("float32")
+
+    verts_mut = np.asarray(_CUBE_VERTICES, dtype="float32").copy()
+    idx_mut = _CUBE_INDICES.copy()
+    cached = sdf_module.WarpMeshSDF(verts_mut, idx_mut, use_sign_winding_number=True)
+    # Mutating caller arrays must not corrupt cached BVH geometry.
+    verts_mut[:] = 999.0
+    idx_mut[:] = 0
+
+    sdf_cached, _, _ = cached.query(pts)
+    sdf_exact = _analytic_unit_cube_sdf(pts.astype("float64"))
+    np.testing.assert_allclose(sdf_cached, sdf_exact, atol=1e-5)
+
+    # 10000:1 thin watertight plate: winding number stays exact where sign_normal flips.
+    thin_verts = np.asarray(_CUBE_VERTICES, dtype="float32").copy()
+    thin_verts[:, 2] *= 1e-4
+    thin_sdf = sdf_module.WarpMeshSDF(
+        thin_verts, _CUBE_INDICES, use_sign_winding_number=True
+    )
+    probe = np.array(
+        [[0.5, 0.5, 5e-5], [0.5, 0.5, -0.01], [0.5, 0.5, 1.0], [0.5, 0.5, 10.0]],
+        dtype="float32",
+    )
+    vals, _, _ = thin_sdf.query(probe)
+    assert vals[0] < 0.0
+    assert np.all(vals[1:] > 0.0)
+
+
 if __name__ == "__main__":
     pytest.main()

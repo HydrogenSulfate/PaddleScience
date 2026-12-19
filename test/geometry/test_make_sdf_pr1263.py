@@ -120,11 +120,11 @@ def test_sdf_derivatives_return_unit_vectors(sdf_func):
     assert values.shape == (3,)
     assert grads.shape == (3, 3)
     np.testing.assert_allclose(np.linalg.norm(grads, axis=1), 1.0, atol=1e-5)
-    # each point is closest to the face it is near, so the gradient points
-    # along that axis towards the face
+    # each point is closest to the +x/+y/+z face, so outward grad(sdf) points
+    # along that positive axis towards the nearest face
     np.testing.assert_allclose(
         grads,
-        [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]],
+        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
         atol=1e-4,
     )
 

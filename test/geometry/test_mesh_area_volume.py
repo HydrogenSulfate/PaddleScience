@@ -200,6 +200,56 @@ def test_sample_boundary_matches_full_area_without_criteria():
     # the sampler returns single-precision data (training inputs rely on it)
     assert data["x"].dtype == paddle.get_default_dtype()
     assert data["area"].dtype == paddle.get_default_dtype()
+    # Output order must be shuffled across faces, not grouped by triangle index.
+    prefix_normals = np.hstack(
+        [data["normal_x"][:600], data["normal_y"][:600], data["normal_z"][:600]]
+    )
+    prefix_faces = np.argmax(np.abs(prefix_normals), axis=1) * 2 + (
+        prefix_normals.sum(1) > 0
+    )
+    assert len(np.unique(prefix_faces)) == 6
+
+
+def test_sample_boundary_interior_disk_criteria_and_unsatisfiable():
+    # A small disk on the z=1 face excludes all vertices and centroids of both
+    # top triangles, ensuring sample_boundary never drops valid triangles.
+    cube = geometry.Mesh(_unit_cube())
+    criteria = (
+        lambda x, y, z: (z == 1.0) & (((x - 0.5) ** 2 + (y - 0.5) ** 2) < 0.04)  # noqa: E731
+    )
+    np.random.seed(0)
+    data = cube.sample_boundary(4_000, criteria=criteria)
+    pts = np.hstack([data["x"], data["y"], data["z"]])
+    normals = np.hstack([data["normal_x"], data["normal_y"], data["normal_z"]])
+    assert pts.shape == (4_000, 3)
+    assert np.all(pts[:, 2] == 1.0)
+    assert np.all((pts[:, 0] - 0.5) ** 2 + (pts[:, 1] - 0.5) ** 2 < 0.04)
+    np.testing.assert_allclose(
+        normals, np.broadcast_to([0.0, 0.0, 1.0], normals.shape), atol=1e-6
+    )
+
+    with pytest.raises(ValueError, match="Sample boundary points failed"):
+        cube.sample_boundary(4, criteria=lambda x, y, z: x > 10.0)
+
+
+def test_sample_boundary_curved_criteria_preserves_smooth_normals():
+    # Keep ~25% of a unit icosphere (x > 0.5) so sample_boundary runs multiple
+    # filtered batches plus final truncation, verifying deferred barycentric
+    # normal interpolation stays aligned with sampled points.
+    sphere = geometry.Mesh(pymesh.generate_icosphere(1.0, np.zeros(3), 3))
+    np.random.seed(0)
+    data = sphere.sample_boundary(10_000, criteria=lambda x, y, z: x > 0.5)
+    pts = np.hstack([data["x"], data["y"], data["z"]]).astype(np.float64)
+    normals = np.hstack([data["normal_x"], data["normal_y"], data["normal_z"]]).astype(
+        np.float64
+    )
+    assert pts.shape == (10_000, 3)
+    assert np.all(pts[:, 0] > 0.5)
+    radial = pts / np.linalg.norm(pts, axis=-1, keepdims=True)
+    cos = np.clip(np.sum(normals * radial, axis=-1), -1.0, 1.0)
+    angle_deg = np.degrees(np.arccos(cos))
+    assert angle_deg.mean() < 0.25
+    assert angle_deg.max() < 0.5
 
 
 # ---------------------------------------------------------------------------
