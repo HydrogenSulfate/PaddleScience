@@ -6304,18 +6304,18 @@ this config dict, not as arguments of <code>Solver.__init__</code>.</p>
     <table>
       <thead>
         <tr>
-          <th>Type</th>
+<th>Name</th>          <th>Type</th>
           <th>Description</th>
         </tr>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="bool">bool</span>]</code>
+<td><code>bool</code></td>            <td>
+                  <code><span title="bool">bool</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Optional[bool]: None; only L-BFGS training may request early termination.</p>
+                <p>Whether training reached <code>solver.max_steps</code> and should stop early.</p>
               </div>
             </td>
           </tr>
@@ -6356,7 +6356,8 @@ reuse the same batch; use the outer loop to control logging/evaluation/
 checkpoint granularity.</p>
 <p>Training stops early (this function returns <code>True</code>) once an outer step
 consumes no inner L-BFGS iteration, i.e. the optimizer returns straight from
-its gradient optimality check without updating parameters.</p>
+its gradient optimality check without updating parameters, or when
+<code>solver.global_step</code> reaches <code>solver.max_steps</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6437,7 +6438,8 @@ its gradient optimality check without updating parameters.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Whether L-BFGS converged and training should stop early.</p>
+                <p>Whether training should stop early because L-BFGS converged or
+<code>solver.global_step</code> reached <code>solver.max_steps</code>.</p>
               </div>
             </td>
           </tr>
