@@ -38,7 +38,7 @@ class InitCallback(Callback):
     2. Parse config dict from given yaml file and check its validity.
     3. Fixing random seed to 'config.seed'.
     4. Initialize logger while creating output directory(if not exist).
-    5. Disable pinned memory for full-graph static execution.
+    5. Disable pinned memory for full-graph static execution or when 'config.pin_mem' is False.
     6. Enable prim mode if specified.
 
     NOTE: This callback is mainly for reducing unnecessary duplicate code in each
@@ -150,20 +150,26 @@ class InitCallback(Callback):
 
         # PIR FastGC cannot yet guarantee the lifetime of asynchronous H2D copies
         # from CUDA pinned tensors. Disable pinned DataLoader batches in the mode
-        # that exercises this path.
-        if bool(full_cfg.to_static) and bool(full_cfg.full_graph):
+        # that exercises this path, or when explicitly disabled via `pin_mem=0`.
+        if (bool(full_cfg.to_static) and bool(full_cfg.full_graph)) or (
+            not bool(full_cfg.pin_mem)
+        ):
             from paddle.io import reader as paddle_io_reader
 
             if hasattr(paddle_io_reader, "use_pinned_memory"):
                 paddle_io_reader.use_pinned_memory(False)
+                reason = (
+                    "pin_mem is disabled"
+                    if not bool(full_cfg.pin_mem)
+                    else "to_static with full_graph is enabled"
+                )
                 logger.message(
-                    "Pinned memory is disabled for DataLoaders in to_static with "
-                    "full_graph."
+                    f"Pinned memory is disabled for DataLoaders because {reason}."
                 )
             else:
                 logger.warning(
-                    "Unable to disable pinned memory for to_static with full_graph "
-                    "because paddle.io.reader.use_pinned_memory is unavailable."
+                    "Unable to disable pinned memory because "
+                    "paddle.io.reader.use_pinned_memory is unavailable."
                 )
 
         # enable prim if specified

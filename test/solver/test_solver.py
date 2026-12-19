@@ -1109,6 +1109,25 @@ def test_solver_save_latest_defaults_to_true_without_cfg(tmp_path):
         ppsci.solver.Solver(model, device="cpu", save_latest=False)
 
 
+def test_solver_find_unused_parameters_from_cfg(tmp_path):
+    """`find_unused_parameters` defaults to False and is only configurable via `cfg.TRAIN`."""
+    model = _make_model()
+    solver_default = ppsci.solver.Solver(model, output_dir=str(tmp_path), device="cpu")
+    assert solver_default.find_unused_parameters is False
+
+    with pytest.raises(TypeError):
+        ppsci.solver.Solver(model, device="cpu", find_unused_parameters=True)
+
+    cfg = _make_solver_cfg(str(tmp_path), device="cpu")
+    assert cfg.TRAIN.find_unused_parameters is False
+    solver_cfg_default = ppsci.solver.Solver(model, cfg=cfg)
+    assert solver_cfg_default.find_unused_parameters is False
+
+    cfg.TRAIN.find_unused_parameters = True
+    solver_cfg = ppsci.solver.Solver(model, cfg=cfg)
+    assert solver_cfg.find_unused_parameters is True
+
+
 def test_solver_rejects_grad_norm_with_to_static(tmp_path):
     model = _make_model()
     optimizer = _make_optimizer(model)

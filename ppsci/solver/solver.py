@@ -222,6 +222,8 @@ class Solver:
             self.eval_during_train = eval_during_train
             self.start_eval_epoch = start_eval_epoch
             self.eval_freq = eval_freq
+            # 'find_unused_parameters' is only configurable through cfg
+            self.find_unused_parameters = False
 
         if self.iters_per_epoch == -1 and self.constraint is not None:
             if len(self.constraint) != 1:
@@ -331,8 +333,9 @@ class Solver:
         self.world_size = dist.get_world_size()
         # initialize distributed environment
         if self.world_size > 1:
-            # TODO(sensen): Support different kind of DistributedStrategy
-            fleet.init(is_collective=True)
+            strategy = fleet.DistributedStrategy()
+            strategy.find_unused_parameters = bool(self.find_unused_parameters)
+            fleet.init(is_collective=True, strategy=strategy)
             logger.warning(
                 f"Detected 'world_size'({self.world_size}) > 1, it is recommended to "
                 "scale up the learning rate and reduce the 'epochs' or "
@@ -462,7 +465,10 @@ class Solver:
             else:
                 self.model = dist_wrapper(self.model)
 
-            if self.optimizer is not None:
+            # Skip fleet.distributed_optimizer for L-BFGS because
+            # HybridParallelOptimizer.step() rejects a closure;
+            # train_LBFGS_epoch_func syncs DDP gradients.
+            if self.optimizer is not None and misc.typename(self.optimizer) != "LBFGS":
                 self.optimizer = fleet.distributed_optimizer(self.optimizer)
 
         # set VisualDL tool
@@ -661,7 +667,14 @@ class Solver:
     def train(self) -> None:
         """Training."""
         self.global_step = self.best_metric["epoch"] * self.iters_per_epoch
-        self.max_steps = self.epochs * self.iters_per_epoch
+        if self.cfg is not None and self.cfg.TRAIN.get("max_steps"):
+            self.max_steps = self.cfg.TRAIN.max_steps
+            logger.warning(
+                f"Using specified TRAIN.max_steps={self.max_steps}, "
+                f"training will stop early after {self.max_steps} steps."
+            )
+        else:
+            self.max_steps = self.epochs * self.iters_per_epoch
 
         start_epoch = self.best_metric["epoch"] + 1
 
@@ -1333,6 +1346,7 @@ class Solver:
         self.start_eval_epoch = cfg.TRAIN.start_eval_epoch
         self.eval_freq = cfg.TRAIN.eval_freq
         self.checkpoint_path = cfg.TRAIN.checkpoint_path
+        self.find_unused_parameters = cfg.TRAIN.get("find_unused_parameters", False)
 
         if "ema" in cfg.TRAIN and cfg.TRAIN.ema.get("use_ema", False):
             self.avg_freq = cfg.TRAIN.ema.avg_freq

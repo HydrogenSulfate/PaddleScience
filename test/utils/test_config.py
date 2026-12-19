@@ -104,6 +104,7 @@ def test_apply_config_registers_defaults_idempotently(
         "hydra/job/config/override_dirname/exclude_keys/exclude_keys_default.yaml"
     ).node
     assert "TRAIN.save_freq" in excluded
+    assert "TRAIN.find_unused_parameters" in excluded
     assert "INFER.batch_size" in excluded
 
     def fail_on_store(*args, **kwargs):
@@ -209,6 +210,11 @@ def test_cinn_sets_compilation_defaults(overrides, expected):
             config_module.TrainConfig,
             {"save_latest": "not-a-bool"},
             "save_latest",
+        ),
+        (
+            config_module.TrainConfig,
+            {"find_unused_parameters": "not-a-bool"},
+            "find_unused_parameters",
         ),
         (
             config_module.TrainConfig,
@@ -380,11 +386,14 @@ def test_invalid_epochs(tmp_path, epochs, mode, seed):
 
 
 @pytest.mark.parametrize(
-    "to_static,full_graph,expect_disabled",
+    "to_static,full_graph,overrides,expect_disabled",
     [
-        (True, True, True),
-        (True, False, False),
-        (False, True, False),
+        (True, True, [], True),
+        (True, False, [], False),
+        (False, True, [], False),
+        (False, False, ["pin_mem=0"], True),
+        (False, False, ["pin_mem=1"], False),
+        (False, False, ["pin_mem=false"], True),
     ],
 )
 def test_init_callback_pinned_memory_for_full_graph(
@@ -392,9 +401,12 @@ def test_init_callback_pinned_memory_for_full_graph(
     monkeypatch,
     to_static,
     full_graph,
+    overrides,
     expect_disabled,
 ):
+    config_module.apply_config()
     cfg_dict = {
+        "defaults": ["ppsci_default", "_self_"],
         "mode": "train",
         "seed": 42,
         "to_static": to_static,
@@ -420,7 +432,7 @@ def test_init_callback_pinned_memory_for_full_graph(
         ),
     )
     with hydra.initialize_config_dir(config_dir=str(tmp_path), version_base=None):
-        cfg = hydra.compose(config_name="test_config.yaml")
+        cfg = hydra.compose(config_name="test_config.yaml", overrides=overrides)
         InitCallback().on_job_start(config=cfg)
 
     assert calls == ([False] if expect_disabled else [])
