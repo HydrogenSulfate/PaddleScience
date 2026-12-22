@@ -5847,7 +5847,7 @@
 <td style="text-align: left;">burgers_sine.mat</td>
 <td style="text-align: left;">burgers_sine.mat</td>
 <td style="text-align: left;"><a href="https://paddle-org.bj.bcebos.com/paddlescience/models/DeepHPMs/burgers_same_pretrained.pdparams">burgers_same_pretrained.pdparams</a></td>
-<td style="text-align: left;">l2 error: 0.0088</td>
+<td style="text-align: left;">l2 error: 0.0042</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -5855,7 +5855,7 @@
 <td style="text-align: left;">burgers_sine.mat</td>
 <td style="text-align: left;">burgers.mat</td>
 <td style="text-align: left;"><a href="https://paddle-org.bj.bcebos.com/paddlescience/models/DeepHPMs/burgers_diff_pretrained.pdparams">burgers_diff_pretrained.pdparams</a></td>
-<td style="text-align: left;">l2 error: 0.0379</td>
+<td style="text-align: left;">l2 error: 0.0789</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
@@ -5863,7 +5863,7 @@
 <td style="text-align: left;">burgers.mat</td>
 <td style="text-align: left;">burgers_sine.mat</td>
 <td style="text-align: left;"><a href="https://paddle-org.bj.bcebos.com/paddlescience/models/DeepHPMs/burgers_diff_swap_pretrained.pdparams">burgers_diff_swap_pretrained.pdparams</a></td>
-<td style="text-align: left;">l2 error: 0.2904</td>
+<td style="text-align: left;">l2 error: 0.2278</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
@@ -5871,7 +5871,7 @@
 <td style="text-align: left;">KdV_sine.mat</td>
 <td style="text-align: left;">KdV_sine.mat</td>
 <td style="text-align: left;"><a href="https://paddle-org.bj.bcebos.com/paddlescience/models/DeepHPMs/kdv_same_pretrained.pdparams">kdv_same_pretrained.pdparams</a></td>
-<td style="text-align: left;">l2 error: 0.0567</td>
+<td style="text-align: left;">l2 error: 0.0613</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
@@ -5879,7 +5879,7 @@
 <td style="text-align: left;">KdV_sine.mat</td>
 <td style="text-align: left;">KdV_cos.mat</td>
 <td style="text-align: left;"><a href="https://paddle-org.bj.bcebos.com/paddlescience/models/DeepHPMs/kdv_diff_pretrained.pdparams">kdv_diff_pretrained.pdparams</a></td>
-<td style="text-align: left;">l2 error: 0.1142</td>
+<td style="text-align: left;">l2 error: 0.0938</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
@@ -5887,7 +5887,7 @@
 <td style="text-align: left;">KS.mat</td>
 <td style="text-align: left;">KS.mat</td>
 <td style="text-align: left;"><a href="https://paddle-org.bj.bcebos.com/paddlescience/models/DeepHPMs/ks_pretrained.pdparams">ks_pretrained.pdparams</a></td>
-<td style="text-align: left;">l2 error: 0.1166</td>
+<td style="text-align: left;">l2 error: 0.0771</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
@@ -6013,7 +6013,8 @@ u_t = \mathcal{N}(u, u_x, u_{xx})
 <span class="normal"><a href="#__codelineno-8-34">34</a></span>
 <span class="normal"><a href="#__codelineno-8-35">35</a></span>
 <span class="normal"><a href="#__codelineno-8-36">36</a></span>
-<span class="normal"><a href="#__codelineno-8-37">37</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29"></a><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${hydra:run.dir}</span>
+<span class="normal"><a href="#__codelineno-8-37">37</a></span>
+<span class="normal"><a href="#__codelineno-8-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29"></a><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${hydra:run.dir}</span>
 </span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="nt">log_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 </span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31"></a><span class="nt">DATASET_PATH</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./datasets/burgers_sine.mat</span>
 </span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32"></a><span class="nt">DATASET_PATH_SOL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./datasets/burgers_sine.mat</span>
@@ -6022,6 +6023,7 @@ u_t = \mathcal{N}(u, u_x, u_{xx})
 </span><span id="__span-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35"></a><span class="nt">T_LB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </span><span id="__span-8-36"><a id="__codelineno-8-36" name="__codelineno-8-36"></a><span class="nt">T_UB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span>
 </span><span id="__span-8-37"><a id="__codelineno-8-37" name="__codelineno-8-37"></a><span class="nt">X_LB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-8.0</span>
+</span><span id="__span-8-38"><a id="__codelineno-8-38" name="__codelineno-8-38"></a><span class="nt">X_UB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
 </span></code></pre></div></td></tr></table></div>
 <p>同时需要指定训练轮数和学习率等超参数</p>
 <div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-61">61</a></span>
@@ -6974,7 +6976,7 @@ u_t = \mathcal{N}(u, u_x, u_{xx})
 </span><span id="__span-25-61"><a id="__codelineno-25-61" name="__codelineno-25-61"></a>    <span class="n">t_lb</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">T_LB</span><span class="p">)</span>
 </span><span id="__span-25-62"><a id="__codelineno-25-62" name="__codelineno-25-62"></a>    <span class="n">t_ub</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">T_UB</span><span class="p">)</span>
 </span><span id="__span-25-63"><a id="__codelineno-25-63" name="__codelineno-25-63"></a>    <span class="n">x_lb</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">X_LB</span><span class="p">)</span>
-</span><span id="__span-25-64"><a id="__codelineno-25-64" name="__codelineno-25-64"></a>    <span class="n">x_ub</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">T_UB</span><span class="p">)</span>
+</span><span id="__span-25-64"><a id="__codelineno-25-64" name="__codelineno-25-64"></a>    <span class="n">x_ub</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">X_UB</span><span class="p">)</span>
 </span><span id="__span-25-65"><a id="__codelineno-25-65" name="__codelineno-25-65"></a>
 </span><span id="__span-25-66"><a id="__codelineno-25-66" name="__codelineno-25-66"></a>    <span class="c1"># initialize models</span>
 </span><span id="__span-25-67"><a id="__codelineno-25-67" name="__codelineno-25-67"></a>    <span class="n">model_idn</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">idn_net</span><span class="p">)</span>
@@ -7246,7 +7248,7 @@ u_t = \mathcal{N}(u, u_x, u_{xx})
 </span><span id="__span-25-333"><a id="__codelineno-25-333" name="__codelineno-25-333"></a>    <span class="n">t_lb</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">T_LB</span><span class="p">)</span>
 </span><span id="__span-25-334"><a id="__codelineno-25-334" name="__codelineno-25-334"></a>    <span class="n">t_ub</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">T_UB</span><span class="p">)</span>
 </span><span id="__span-25-335"><a id="__codelineno-25-335" name="__codelineno-25-335"></a>    <span class="n">x_lb</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">X_LB</span><span class="p">)</span>
-</span><span id="__span-25-336"><a id="__codelineno-25-336" name="__codelineno-25-336"></a>    <span class="n">x_ub</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">T_UB</span><span class="p">)</span>
+</span><span id="__span-25-336"><a id="__codelineno-25-336" name="__codelineno-25-336"></a>    <span class="n">x_ub</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">to_tensor</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">X_UB</span><span class="p">)</span>
 </span><span id="__span-25-337"><a id="__codelineno-25-337" name="__codelineno-25-337"></a>
 </span><span id="__span-25-338"><a id="__codelineno-25-338" name="__codelineno-25-338"></a>    <span class="c1"># initialize models</span>
 </span><span id="__span-25-339"><a id="__codelineno-25-339" name="__codelineno-25-339"></a>    <span class="n">model_idn</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">idn_net</span><span class="p">)</span>
@@ -7511,7 +7513,7 @@ u_t = \mathcal{N}(u, u_x, u_{xx})
 </span><span id="__span-26-74"><a id="__codelineno-26-74" name="__codelineno-26-74"></a>        <span class="n">fig</span><span class="p">,</span>
 </span><span id="__span-26-75"><a id="__codelineno-26-75" name="__codelineno-26-75"></a>        <span class="n">gs</span><span class="p">,</span>
 </span><span id="__span-26-76"><a id="__codelineno-26-76" name="__codelineno-26-76"></a>        <span class="s2">"seismic"</span><span class="p">,</span>
-</span><span id="__span-26-77"><a id="__codelineno-26-77" name="__codelineno-26-77"></a>        <span class="p">[</span><span class="n">lb_x</span><span class="p">,</span> <span class="n">lb_y</span><span class="p">,</span> <span class="n">ub_x</span><span class="p">,</span> <span class="n">ub_y</span><span class="p">],</span>
+</span><span id="__span-26-77"><a id="__codelineno-26-77" name="__codelineno-26-77"></a>        <span class="p">[</span><span class="n">lb_x</span><span class="p">,</span> <span class="n">ub_x</span><span class="p">,</span> <span class="n">lb_y</span><span class="p">,</span> <span class="n">ub_y</span><span class="p">],</span>
 </span><span id="__span-26-78"><a id="__codelineno-26-78" name="__codelineno-26-78"></a>        <span class="n">loc</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
 </span><span id="__span-26-79"><a id="__codelineno-26-79" name="__codelineno-26-79"></a>    <span class="p">)</span>
 </span><span id="__span-26-80"><a id="__codelineno-26-80" name="__codelineno-26-80"></a>    <span class="c1"># Predicted p(t,x,y)</span>
@@ -7527,7 +7529,7 @@ u_t = \mathcal{N}(u, u_x, u_{xx})
 </span><span id="__span-26-90"><a id="__codelineno-26-90" name="__codelineno-26-90"></a>        <span class="n">fig</span><span class="p">,</span>
 </span><span id="__span-26-91"><a id="__codelineno-26-91" name="__codelineno-26-91"></a>        <span class="n">gs</span><span class="p">,</span>
 </span><span id="__span-26-92"><a id="__codelineno-26-92" name="__codelineno-26-92"></a>        <span class="s2">"seismic"</span><span class="p">,</span>
-</span><span id="__span-26-93"><a id="__codelineno-26-93" name="__codelineno-26-93"></a>        <span class="p">[</span><span class="n">lb_x</span><span class="p">,</span> <span class="n">lb_y</span><span class="p">,</span> <span class="n">ub_x</span><span class="p">,</span> <span class="n">ub_y</span><span class="p">],</span>
+</span><span id="__span-26-93"><a id="__codelineno-26-93" name="__codelineno-26-93"></a>        <span class="p">[</span><span class="n">lb_x</span><span class="p">,</span> <span class="n">ub_x</span><span class="p">,</span> <span class="n">lb_y</span><span class="p">,</span> <span class="n">ub_y</span><span class="p">],</span>
 </span><span id="__span-26-94"><a id="__codelineno-26-94" name="__codelineno-26-94"></a>        <span class="n">loc</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 </span><span id="__span-26-95"><a id="__codelineno-26-95" name="__codelineno-26-95"></a>    <span class="p">)</span>
 </span><span id="__span-26-96"><a id="__codelineno-26-96" name="__codelineno-26-96"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">osp</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">figname</span><span class="p">))</span>

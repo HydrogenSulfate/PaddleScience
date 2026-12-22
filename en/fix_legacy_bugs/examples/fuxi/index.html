@@ -5941,7 +5941,7 @@ The dataset is divided into training, validation, and test sets. The training se
 <h2 id="6-result-display">6. Result Display<a class="headerlink" href="#6-result-display" title="Permanent link">&para;</a></h2>
 <p>The model inference result contains 60 NetCDF files, representing meteorological data for 20 time steps of each model within the next 15 days starting from the prediction time point.</p>
 <p>Use <code>examples/fuxi/visualize.py</code> for plotting and result visualization.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">python3</span> <span class="n">visualize</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">data_dir</span> <span class="n">outputs_fuxi</span><span class="o">/</span> <span class="o">--</span><span class="n">save_dir</span> <span class="n">outputs_fuxi</span><span class="o">/</span> <span class="o">--</span><span class="n">step</span> <span class="mi">6</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span>visualize.py<span class="w"> </span>--data_dir<span class="w"> </span>outputs_fuxi/<span class="w"> </span>--save_dir<span class="w"> </span>outputs_fuxi/<span class="w"> </span>--step<span class="w"> </span><span class="m">6</span>
 </span></code></pre></div>
 <p>The figure below shows:</p>
 <figure>

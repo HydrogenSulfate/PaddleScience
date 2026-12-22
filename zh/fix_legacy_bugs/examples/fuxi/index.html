@@ -5941,7 +5941,7 @@
 <h2 id="6">6. 结果展示<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>模型推理结果包含 60 个 NetCDF 文件，表示从预测时间点开始，未来 15 天内每个模型20个时间步的气象数据。</p>
 <p>使用 <code>examples/fuxi/visualize.py</code> 进行画图，进行结果可视化。</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">python3</span> <span class="n">visualize</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">data_dir</span> <span class="n">outputs_fuxi</span><span class="o">/</span> <span class="o">--</span><span class="n">save_dir</span> <span class="n">outputs_fuxi</span><span class="o">/</span> <span class="o">--</span><span class="n">step</span> <span class="mi">6</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span>visualize.py<span class="w"> </span>--data_dir<span class="w"> </span>outputs_fuxi/<span class="w"> </span>--save_dir<span class="w"> </span>outputs_fuxi/<span class="w"> </span>--step<span class="w"> </span><span class="m">6</span>
 </span></code></pre></div>
 <p>下图展示了</p>
 <figure>

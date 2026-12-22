@@ -5646,7 +5646,7 @@
 <p class="admonition-title">Note</p>
 <ol>
 <li>开始训练、评估前，请先下载 <a href="https://tianchi.aliyun.com/dataset/98942">ICAR-ENSO数据集</a>，并对应修改 yaml 配置文件中的 <code>FILE_PATH</code> 为解压后的数据集路径。</li>
-<li>开始训练、评估前，请安装 <code>xarray</code> 和 <code>h5netcdf</code>：<code>pip install requirements.txt</code></li>
+<li>开始训练、评估前，请安装 <code>xarray</code> 和 <code>h5netcdf</code>：<code>pip install -r requirements.txt</code></li>
 <li>若训练时显存不足，可指定 <code>MODEL.checkpoint_level</code> 为 <code>1</code> 或 <code>2</code>，此时使用 recompute 模式运行，以训练时间换取显存。</li>
 </ol>
 </div>
@@ -5824,7 +5824,7 @@
 </span><span id="__span-4-92"><a id="__codelineno-4-92" name="__codelineno-4-92"></a><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>网络模型的参数通过配置文件进行设置如下：</p>
-<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/earthformer/conf/earthformer_enso_pretrain.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-47"> 47</a></span>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/extformer_moe/conf/extformer_moe_enso_pretrain.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-47"> 47</a></span>
 <span class="normal"><a href="#__codelineno-5-48"> 48</a></span>
 <span class="normal"><a href="#__codelineno-5-49"> 49</a></span>
 <span class="normal"><a href="#__codelineno-5-50"> 50</a></span>

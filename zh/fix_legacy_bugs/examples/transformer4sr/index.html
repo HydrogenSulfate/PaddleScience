@@ -5652,8 +5652,7 @@
 <span class="normal"><a href="#__codelineno-4-44">44</a></span>
 <span class="normal"><a href="#__codelineno-4-45">45</a></span>
 <span class="normal"><a href="#__codelineno-4-46">46</a></span>
-<span class="normal"><a href="#__codelineno-4-47">47</a></span>
-<span class="normal"><a href="#__codelineno-4-48">48</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="nt">DATA_GENERATE</span><span class="p">:</span>
+<span class="normal"><a href="#__codelineno-4-47">47</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="nt">DATA_GENERATE</span><span class="p">:</span>
 </span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33"></a><span class="w">  </span><span class="c1"># output path</span>
 </span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34"></a><span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"./data_generated/"</span>
 </span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35"></a><span class="w">  </span><span class="c1"># filters</span>
@@ -5669,11 +5668,10 @@
 </span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45"></a><span class="w">  </span><span class="nt">sampling_times</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span><span class="w"> </span><span class="c1"># the number of observations</span>
 </span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46"></a><span class="w">  </span><span class="nt">var_type</span><span class="p">:</span><span class="w"> </span><span class="s">"normal"</span><span class="w"> </span><span class="c1"># variable representation, 'normal' is (y, x1, x2, ...), 'log' is log(abs(y, x1, x2, ...)), or 'both'</span>
 </span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47"></a><span class="w">  </span><span class="nt">num_zfill</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
-</span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48"></a><span class="nt">DATA</span><span class="p">:</span>
 </span></code></pre></div></td></tr></table></div>
 <p>其中<code>num_init_trials</code>为随机产生的初始方程数，这个值越大生成的数据越多，在原论文中这个值为 1000000。</p>
 <p>设置相关参数后，可使用如下命令生成数据集：</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">python</span> <span class="n">generate_datasets</span><span class="o">.</span><span class="n">py</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>generate_datasets.py
 </span></code></pre></div>
 <h4 id="312">3.1.2 数据下载<a class="headerlink" href="#312" title="Permanent link">&para;</a></h4>
 <p>我们也提前生成了一个比原始训练数据规模小 10 倍的数据集（即<code>num_init_trials</code>为 100000），以便简单的进行模型训练，并提供了下载链接：</p>
@@ -5724,7 +5722,9 @@
 </span><span id="__span-9-142"><a id="__codelineno-9-142" name="__codelineno-9-142"></a><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>数据相关参数定义在 yaml 文件中：</p>
-<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-50">50</a></span>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-48">48</a></span>
+<span class="normal"><a href="#__codelineno-10-49">49</a></span>
+<span class="normal"><a href="#__codelineno-10-50">50</a></span>
 <span class="normal"><a href="#__codelineno-10-51">51</a></span>
 <span class="normal"><a href="#__codelineno-10-52">52</a></span>
 <span class="normal"><a href="#__codelineno-10-53">53</a></span>
@@ -5732,15 +5732,49 @@
 <span class="normal"><a href="#__codelineno-10-55">55</a></span>
 <span class="normal"><a href="#__codelineno-10-56">56</a></span>
 <span class="normal"><a href="#__codelineno-10-57">57</a></span>
-<span class="normal"><a href="#__codelineno-10-58">58</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-50"><a id="__codelineno-10-50" name="__codelineno-10-50"></a><span class="nt">data_path_srsd</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./srsd-feynman_easy/"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-10-51"><a id="__codelineno-10-51" name="__codelineno-10-51"></a><span class="nt">ratio</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">]</span>
-</span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52"></a><span class="nt">sampling_times</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DATA_GENERATE.sampling_times}</span>
-</span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53"></a><span class="nt">seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span><span class="w"> </span><span class="c1"># ${DATA_GENERATE.seq_length_max}</span>
-</span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54"></a><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"y"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x2"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x3"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x4"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x5"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x6"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># maximum number of variables is len(response_variable)=7</span>
-</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55"></a><span class="nt">vocab_library</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
-</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56"></a><span class="w">    </span><span class="s">"add"</span><span class="p p-Indicator">,</span>
-</span><span id="__span-10-57"><a id="__codelineno-10-57" name="__codelineno-10-57"></a><span class="w">    </span><span class="s">"mul"</span><span class="p p-Indicator">,</span>
-</span><span id="__span-10-58"><a id="__codelineno-10-58" name="__codelineno-10-58"></a><span class="w">    </span><span class="s">"sin"</span><span class="p p-Indicator">,</span>
+<span class="normal"><a href="#__codelineno-10-58">58</a></span>
+<span class="normal"><a href="#__codelineno-10-59">59</a></span>
+<span class="normal"><a href="#__codelineno-10-60">60</a></span>
+<span class="normal"><a href="#__codelineno-10-61">61</a></span>
+<span class="normal"><a href="#__codelineno-10-62">62</a></span>
+<span class="normal"><a href="#__codelineno-10-63">63</a></span>
+<span class="normal"><a href="#__codelineno-10-64">64</a></span>
+<span class="normal"><a href="#__codelineno-10-65">65</a></span>
+<span class="normal"><a href="#__codelineno-10-66">66</a></span>
+<span class="normal"><a href="#__codelineno-10-67">67</a></span>
+<span class="normal"><a href="#__codelineno-10-68">68</a></span>
+<span class="normal"><a href="#__codelineno-10-69">69</a></span>
+<span class="normal"><a href="#__codelineno-10-70">70</a></span>
+<span class="normal"><a href="#__codelineno-10-71">71</a></span>
+<span class="normal"><a href="#__codelineno-10-72">72</a></span>
+<span class="normal"><a href="#__codelineno-10-73">73</a></span>
+<span class="normal"><a href="#__codelineno-10-74">74</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-48"><a id="__codelineno-10-48" name="__codelineno-10-48"></a><span class="nt">DATA</span><span class="p">:</span>
+</span><span id="__span-10-49"><a id="__codelineno-10-49" name="__codelineno-10-49"></a><span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="s">"./data_generated/"</span><span class="w"> </span><span class="c1"># ${DATA_GENERATE.data_path}</span>
+</span><span id="__span-10-50"><a id="__codelineno-10-50" name="__codelineno-10-50"></a><span class="w">  </span><span class="nt">data_path_srsd</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./srsd-feynman_easy/"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-10-51"><a id="__codelineno-10-51" name="__codelineno-10-51"></a><span class="w">  </span><span class="nt">ratio</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.1</span><span class="p p-Indicator">]</span>
+</span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52"></a><span class="w">  </span><span class="nt">sampling_times</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DATA_GENERATE.sampling_times}</span>
+</span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53"></a><span class="w">  </span><span class="nt">seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span><span class="w"> </span><span class="c1"># ${DATA_GENERATE.seq_length_max}</span>
+</span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54"></a><span class="w">  </span><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"y"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x2"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x3"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x4"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x5"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"x6"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># maximum number of variables is len(response_variable)=7</span>
+</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55"></a><span class="w">  </span><span class="nt">vocab_library</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56"></a><span class="w">      </span><span class="s">"add"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-57"><a id="__codelineno-10-57" name="__codelineno-10-57"></a><span class="w">      </span><span class="s">"mul"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-58"><a id="__codelineno-10-58" name="__codelineno-10-58"></a><span class="w">      </span><span class="s">"sin"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-59"><a id="__codelineno-10-59" name="__codelineno-10-59"></a><span class="w">      </span><span class="s">"cos"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-60"><a id="__codelineno-10-60" name="__codelineno-10-60"></a><span class="w">      </span><span class="s">"log"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-61"><a id="__codelineno-10-61" name="__codelineno-10-61"></a><span class="w">      </span><span class="s">"exp"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-62"><a id="__codelineno-10-62" name="__codelineno-10-62"></a><span class="w">      </span><span class="s">"neg"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-63"><a id="__codelineno-10-63" name="__codelineno-10-63"></a><span class="w">      </span><span class="s">"inv"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-64"><a id="__codelineno-10-64" name="__codelineno-10-64"></a><span class="w">      </span><span class="s">"sqrt"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-65"><a id="__codelineno-10-65" name="__codelineno-10-65"></a><span class="w">      </span><span class="s">"sq"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-66"><a id="__codelineno-10-66" name="__codelineno-10-66"></a><span class="w">      </span><span class="s">"cb"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-67"><a id="__codelineno-10-67" name="__codelineno-10-67"></a><span class="w">      </span><span class="s">"C"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-68"><a id="__codelineno-10-68" name="__codelineno-10-68"></a><span class="w">      </span><span class="s">"x1"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-69"><a id="__codelineno-10-69" name="__codelineno-10-69"></a><span class="w">      </span><span class="s">"x2"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-70"><a id="__codelineno-10-70" name="__codelineno-10-70"></a><span class="w">      </span><span class="s">"x3"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-71"><a id="__codelineno-10-71" name="__codelineno-10-71"></a><span class="w">      </span><span class="s">"x4"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-72"><a id="__codelineno-10-72" name="__codelineno-10-72"></a><span class="w">      </span><span class="s">"x5"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-73"><a id="__codelineno-10-73" name="__codelineno-10-73"></a><span class="w">      </span><span class="s">"x6"</span><span class="p p-Indicator">,</span>
+</span><span id="__span-10-74"><a id="__codelineno-10-74" name="__codelineno-10-74"></a><span class="w">    </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># vocab_size=len(vocab_library)+2(because add and mul are binary operators)</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="33">3.3 模型构建<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
 <p>在本问题中，我们使用神经网络 <code>Transformer</code> 作为模型。</p>
@@ -5942,19 +5976,45 @@
 </span></code></pre></div></td></tr></table></div>
 <h3 id="37">3.7 超参数设定<a class="headerlink" href="#37" title="Permanent link">&para;</a></h3>
 <p>设置训练轮数等参数，如下所示。</p>
-<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-71">71</a></span>
-<span class="normal"><a href="#__codelineno-18-72">72</a></span>
-<span class="normal"><a href="#__codelineno-18-73">73</a></span>
-<span class="normal"><a href="#__codelineno-18-74">74</a></span>
-<span class="normal"><a href="#__codelineno-18-75">75</a></span>
-<span class="normal"><a href="#__codelineno-18-76">76</a></span>
-<span class="normal"><a href="#__codelineno-18-77">77</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-71"><a id="__codelineno-18-71" name="__codelineno-18-71"></a><span class="w">      </span><span class="s">"x4"</span><span class="err">,</span>
-</span><span id="__span-18-72"><a id="__codelineno-18-72" name="__codelineno-18-72"></a><span class="w">      </span><span class="s">"x5"</span><span class="err">,</span>
-</span><span id="__span-18-73"><a id="__codelineno-18-73" name="__codelineno-18-73"></a><span class="w">      </span><span class="s">"x6"</span><span class="err">,</span>
-</span><span id="__span-18-74"><a id="__codelineno-18-74" name="__codelineno-18-74"></a><span class="w">    </span><span class="err">]</span><span class="w"> </span><span class="c1"># vocab_size=len(vocab_library)+2(because add and mul are binary operators)</span>
-</span><span id="__span-18-75"><a id="__codelineno-18-75" name="__codelineno-18-75"></a><span class="c1"># model settings</span>
-</span><span id="__span-18-76"><a id="__codelineno-18-76" name="__codelineno-18-76"></a><span class="nt">MODEL</span><span class="p">:</span>
-</span><span id="__span-18-77"><a id="__codelineno-18-77" name="__codelineno-18-77"></a><span class="w">  </span><span class="nt">input_keys</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"input"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"target_seq"</span><span class="p p-Indicator">]</span>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-86"> 86</a></span>
+<span class="normal"><a href="#__codelineno-18-87"> 87</a></span>
+<span class="normal"><a href="#__codelineno-18-88"> 88</a></span>
+<span class="normal"><a href="#__codelineno-18-89"> 89</a></span>
+<span class="normal"><a href="#__codelineno-18-90"> 90</a></span>
+<span class="normal"><a href="#__codelineno-18-91"> 91</a></span>
+<span class="normal"><a href="#__codelineno-18-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-18-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-18-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-18-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-18-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-18-97"> 97</a></span>
+<span class="normal"><a href="#__codelineno-18-98"> 98</a></span>
+<span class="normal"><a href="#__codelineno-18-99"> 99</a></span>
+<span class="normal"><a href="#__codelineno-18-100">100</a></span>
+<span class="normal"><a href="#__codelineno-18-101">101</a></span>
+<span class="normal"><a href="#__codelineno-18-102">102</a></span>
+<span class="normal"><a href="#__codelineno-18-103">103</a></span>
+<span class="normal"><a href="#__codelineno-18-104">104</a></span>
+<span class="normal"><a href="#__codelineno-18-105">105</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-86"><a id="__codelineno-18-86" name="__codelineno-18-86"></a><span class="c1"># training settings</span>
+</span><span id="__span-18-87"><a id="__codelineno-18-87" name="__codelineno-18-87"></a><span class="nt">TRAIN</span><span class="p">:</span>
+</span><span id="__span-18-88"><a id="__codelineno-18-88" name="__codelineno-18-88"></a><span class="w">  </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+</span><span id="__span-18-89"><a id="__codelineno-18-89" name="__codelineno-18-89"></a><span class="w">  </span><span class="nt">iters_per_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span>
+</span><span id="__span-18-90"><a id="__codelineno-18-90" name="__codelineno-18-90"></a><span class="w">  </span><span class="nt">save_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+</span><span id="__span-18-91"><a id="__codelineno-18-91" name="__codelineno-18-91"></a><span class="w">  </span><span class="nt">eval_during_train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-18-92"><a id="__codelineno-18-92" name="__codelineno-18-92"></a><span class="w">  </span><span class="nt">eval_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+</span><span id="__span-18-93"><a id="__codelineno-18-93" name="__codelineno-18-93"></a><span class="w">  </span><span class="nt">lr_warmup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4000</span>
+</span><span id="__span-18-94"><a id="__codelineno-18-94" name="__codelineno-18-94"></a><span class="w">  </span><span class="nt">lr_scheduler</span><span class="p">:</span>
+</span><span id="__span-18-95"><a id="__codelineno-18-95" name="__codelineno-18-95"></a><span class="w">    </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${TRAIN.epochs}</span>
+</span><span id="__span-18-96"><a id="__codelineno-18-96" name="__codelineno-18-96"></a><span class="w">    </span><span class="nt">iters_per_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${TRAIN.iters_per_epoch}</span>
+</span><span id="__span-18-97"><a id="__codelineno-18-97" name="__codelineno-18-97"></a><span class="w">    </span><span class="nt">learning_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</span><span id="__span-18-98"><a id="__codelineno-18-98" name="__codelineno-18-98"></a><span class="w">    </span><span class="nt">by_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-18-99"><a id="__codelineno-18-99" name="__codelineno-18-99"></a><span class="w">  </span><span class="nt">adam</span><span class="p">:</span>
+</span><span id="__span-18-100"><a id="__codelineno-18-100" name="__codelineno-18-100"></a><span class="w">    </span><span class="nt">beta1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span>
+</span><span id="__span-18-101"><a id="__codelineno-18-101" name="__codelineno-18-101"></a><span class="w">    </span><span class="nt">beta2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.98</span>
+</span><span id="__span-18-102"><a id="__codelineno-18-102" name="__codelineno-18-102"></a><span class="w">    </span><span class="nt">epsilon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-9</span>
+</span><span id="__span-18-103"><a id="__codelineno-18-103" name="__codelineno-18-103"></a><span class="w">  </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
+</span><span id="__span-18-104"><a id="__codelineno-18-104" name="__codelineno-18-104"></a><span class="w">  </span><span class="nt">pretrained_model_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+</span><span id="__span-18-105"><a id="__codelineno-18-105" name="__codelineno-18-105"></a><span class="w">  </span><span class="nt">checkpoint_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="38">3.8 模型训练、评估<a class="headerlink" href="#38" title="Permanent link">&para;</a></h3>
 <p>完成上述设置之后，只需要将上述实例化的对象按顺序传递给 <code>ppsci.solver.Solver</code>，然后启动训练、评估。</p>
@@ -6014,7 +6074,26 @@
 <span class="normal"><a href="#__codelineno-20-180">180</a></span>
 <span class="normal"><a href="#__codelineno-20-181">181</a></span>
 <span class="normal"><a href="#__codelineno-20-182">182</a></span>
-<span class="normal"><a href="#__codelineno-20-183">183</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-157"><a id="__codelineno-20-157" name="__codelineno-20-157"></a><span class="n">num_repeat</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">EVAL</span><span class="o">.</span><span class="n">num_repeat</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data_funcs</span><span class="p">,</span> <span class="n">SRSDDataFuncs</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span>
+<span class="normal"><a href="#__codelineno-20-183">183</a></span>
+<span class="normal"><a href="#__codelineno-20-184">184</a></span>
+<span class="normal"><a href="#__codelineno-20-185">185</a></span>
+<span class="normal"><a href="#__codelineno-20-186">186</a></span>
+<span class="normal"><a href="#__codelineno-20-187">187</a></span>
+<span class="normal"><a href="#__codelineno-20-188">188</a></span>
+<span class="normal"><a href="#__codelineno-20-189">189</a></span>
+<span class="normal"><a href="#__codelineno-20-190">190</a></span>
+<span class="normal"><a href="#__codelineno-20-191">191</a></span>
+<span class="normal"><a href="#__codelineno-20-192">192</a></span>
+<span class="normal"><a href="#__codelineno-20-193">193</a></span>
+<span class="normal"><a href="#__codelineno-20-194">194</a></span>
+<span class="normal"><a href="#__codelineno-20-195">195</a></span>
+<span class="normal"><a href="#__codelineno-20-196">196</a></span>
+<span class="normal"><a href="#__codelineno-20-197">197</a></span>
+<span class="normal"><a href="#__codelineno-20-198">198</a></span>
+<span class="normal"><a href="#__codelineno-20-199">199</a></span>
+<span class="normal"><a href="#__codelineno-20-200">200</a></span>
+<span class="normal"><a href="#__codelineno-20-201">201</a></span>
+<span class="normal"><a href="#__codelineno-20-202">202</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-157"><a id="__codelineno-20-157" name="__codelineno-20-157"></a><span class="n">num_repeat</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">EVAL</span><span class="o">.</span><span class="n">num_repeat</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data_funcs</span><span class="p">,</span> <span class="n">SRSDDataFuncs</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span>
 </span><span id="__span-20-158"><a id="__codelineno-20-158" name="__codelineno-20-158"></a><span class="n">num_samples</span> <span class="o">=</span> <span class="n">data_funcs</span><span class="o">.</span><span class="n">values_test</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </span><span id="__span-20-159"><a id="__codelineno-20-159" name="__codelineno-20-159"></a><span class="n">zss_dist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_repeat</span><span class="p">,</span> <span class="n">num_samples</span><span class="p">))</span>
 </span><span id="__span-20-160"><a id="__codelineno-20-160" name="__codelineno-20-160"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">num_repeat</span><span class="p">),</span> <span class="n">desc</span><span class="o">=</span><span class="s2">"Evaluating"</span><span class="p">):</span>
@@ -6041,6 +6120,25 @@
 </span><span id="__span-20-181"><a id="__codelineno-20-181" name="__codelineno-20-181"></a><span class="n">zss_dist_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">zss_dist</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </span><span id="__span-20-182"><a id="__codelineno-20-182" name="__codelineno-20-182"></a>
 </span><span id="__span-20-183"><a id="__codelineno-20-183" name="__codelineno-20-183"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-20-184"><a id="__codelineno-20-184" name="__codelineno-20-184"></a>    <span class="n">keys</span> <span class="o">=</span> <span class="n">data_funcs</span><span class="o">.</span><span class="n">keys_test</span>
+</span><span id="__span-20-185"><a id="__codelineno-20-185" name="__codelineno-20-185"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="o">==</span> <span class="n">num_samples</span>
+</span><span id="__span-20-186"><a id="__codelineno-20-186" name="__codelineno-20-186"></a><span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span id="__span-20-187"><a id="__codelineno-20-187" name="__codelineno-20-187"></a>    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"sample_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_samples</span><span class="p">)]</span>
+</span><span id="__span-20-188"><a id="__codelineno-20-188" name="__codelineno-20-188"></a>
+</span><span id="__span-20-189"><a id="__codelineno-20-189" name="__codelineno-20-189"></a><span class="nb">print</span><span class="p">(</span>
+</span><span id="__span-20-190"><a id="__codelineno-20-190" name="__codelineno-20-190"></a>    <span class="sa">f</span><span class="s2">"zss_distance and accuracy in </span><span class="si">{</span><span class="n">num_repeat</span><span class="si">}</span><span class="s2"> attempts of </span><span class="si">{</span><span class="n">num_samples</span><span class="si">}</span><span class="s2"> samples with format: name =&gt; mean +- std | min ~ max"</span>
+</span><span id="__span-20-191"><a id="__codelineno-20-191" name="__codelineno-20-191"></a><span class="p">)</span>
+</span><span id="__span-20-192"><a id="__codelineno-20-192" name="__codelineno-20-192"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_samples</span><span class="p">):</span>
+</span><span id="__span-20-193"><a id="__codelineno-20-193" name="__codelineno-20-193"></a>    <span class="n">key</span> <span class="o">=</span> <span class="n">keys</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span id="__span-20-194"><a id="__codelineno-20-194" name="__codelineno-20-194"></a>    <span class="nb">print</span><span class="p">(</span>
+</span><span id="__span-20-195"><a id="__codelineno-20-195" name="__codelineno-20-195"></a>        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> =&gt; </span><span class="si">{</span><span class="n">zss_dist_mean</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> +- </span><span class="si">{</span><span class="n">zss_dist_std</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">zss_dist_min</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">zss_dist_max</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-20-196"><a id="__codelineno-20-196" name="__codelineno-20-196"></a>    <span class="p">)</span>
+</span><span id="__span-20-197"><a id="__codelineno-20-197" name="__codelineno-20-197"></a>
+</span><span id="__span-20-198"><a id="__codelineno-20-198" name="__codelineno-20-198"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"-----------"</span><span class="p">)</span>
+</span><span id="__span-20-199"><a id="__codelineno-20-199" name="__codelineno-20-199"></a><span class="nb">print</span><span class="p">(</span>
+</span><span id="__span-20-200"><a id="__codelineno-20-200" name="__codelineno-20-200"></a>    <span class="sa">f</span><span class="s2">"=&gt; Mean ZSS distance: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">zss_dist</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> +- </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">nanstd</span><span class="p">(</span><span class="n">zss_dist</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="__span-20-201"><a id="__codelineno-20-201" name="__codelineno-20-201"></a><span class="p">)</span>
+</span><span id="__span-20-202"><a id="__codelineno-20-202" name="__codelineno-20-202"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"=&gt; Hit rate: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">zss_dist</span><span class="o">==</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">zss_dist</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>可视化的代码定义在文件 functions_vis.py 中，除了对验证集中的结果进行可视化外，还提供了一个公式为 <span class="arithmatex">\(25*x1+x2*log(x1)\)</span> 的 demo 的可视化结果：</p>
 <div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-205">205</a></span>
@@ -6610,7 +6708,7 @@
 </span><span id="__span-22-242"><a id="__codelineno-22-242" name="__codelineno-22-242"></a>        <span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">,</span>
 </span><span id="__span-22-243"><a id="__codelineno-22-243" name="__codelineno-22-243"></a>        <span class="n">num_var_max</span><span class="o">=</span><span class="n">num_var_max</span><span class="p">,</span>
 </span><span id="__span-22-244"><a id="__codelineno-22-244" name="__codelineno-22-244"></a>        <span class="n">vocab_size</span><span class="o">=</span><span class="n">vocab_size</span><span class="p">,</span>
-</span><span id="__span-22-245"><a id="__codelineno-22-245" name="__codelineno-22-245"></a>        <span class="n">seq_length_max</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">DATA</span><span class="o">.</span><span class="n">seq_length_max</span><span class="p">,</span>
+</span><span id="__span-22-245"><a id="__codelineno-22-245" name="__codelineno-22-245"></a>        <span class="n">seq_length</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">DATA</span><span class="o">.</span><span class="n">seq_length_max</span><span class="p">,</span>
 </span><span id="__span-22-246"><a id="__codelineno-22-246" name="__codelineno-22-246"></a>        <span class="n">complete_func</span><span class="o">=</span><span class="n">temporary_complete_func</span><span class="p">,</span>
 </span><span id="__span-22-247"><a id="__codelineno-22-247" name="__codelineno-22-247"></a>    <span class="p">)</span>
 </span><span id="__span-22-248"><a id="__codelineno-22-248" name="__codelineno-22-248"></a>    <span class="n">warpped_model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>

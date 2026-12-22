@@ -5725,7 +5725,12 @@ u(x) = x + \tanh(x)\tanh(\pi - x)N(x)
 <span class="normal"><a href="#__codelineno-10-104">104</a></span>
 <span class="normal"><a href="#__codelineno-10-105">105</a></span>
 <span class="normal"><a href="#__codelineno-10-106">106</a></span>
-<span class="normal"><a href="#__codelineno-10-107">107</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-99"><a id="__codelineno-10-99" name="__codelineno-10-99"></a><span class="c1"># set constraint</span>
+<span class="normal"><a href="#__codelineno-10-107">107</a></span>
+<span class="normal"><a href="#__codelineno-10-108">108</a></span>
+<span class="normal"><a href="#__codelineno-10-109">109</a></span>
+<span class="normal"><a href="#__codelineno-10-110">110</a></span>
+<span class="normal"><a href="#__codelineno-10-111">111</a></span>
+<span class="normal"><a href="#__codelineno-10-112">112</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-99"><a id="__codelineno-10-99" name="__codelineno-10-99"></a><span class="c1"># set constraint</span>
 </span><span id="__span-10-100"><a id="__codelineno-10-100" name="__codelineno-10-100"></a><span class="n">pde_constraint</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">InteriorConstraint</span><span class="p">(</span>
 </span><span id="__span-10-101"><a id="__codelineno-10-101" name="__codelineno-10-101"></a>    <span class="n">equation</span><span class="p">[</span><span class="s2">"gPINN"</span><span class="p">]</span><span class="o">.</span><span class="n">equations</span><span class="p">,</span>
 </span><span id="__span-10-102"><a id="__codelineno-10-102" name="__codelineno-10-102"></a>    <span class="p">{</span><span class="s2">"res1"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"res2"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
@@ -5734,6 +5739,11 @@ u(x) = x + \tanh(x)\tanh(\pi - x)N(x)
 </span><span id="__span-10-105"><a id="__codelineno-10-105" name="__codelineno-10-105"></a>    <span class="n">ppsci</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="p">{</span><span class="s2">"res2"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">}),</span>
 </span><span id="__span-10-106"><a id="__codelineno-10-106" name="__codelineno-10-106"></a>    <span class="n">evenly</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-10-107"><a id="__codelineno-10-107" name="__codelineno-10-107"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"EQ"</span><span class="p">,</span>
+</span><span id="__span-10-108"><a id="__codelineno-10-108" name="__codelineno-10-108"></a><span class="p">)</span>
+</span><span id="__span-10-109"><a id="__codelineno-10-109" name="__codelineno-10-109"></a><span class="c1"># wrap constraints together</span>
+</span><span id="__span-10-110"><a id="__codelineno-10-110" name="__codelineno-10-110"></a><span class="n">constraint</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-10-111"><a id="__codelineno-10-111" name="__codelineno-10-111"></a>    <span class="n">pde_constraint</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">pde_constraint</span><span class="p">,</span>
+</span><span id="__span-10-112"><a id="__codelineno-10-112" name="__codelineno-10-112"></a><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <p><code>res2</code> 是残差的导数项，其数值通常比 <code>res1</code> 大一个量级，因此损失函数中给 <code>res2</code> 设置了 0.01 的权重，避免梯度项主导训练。</p>
 <h3 id="36">3.6 超参数设定<a class="headerlink" href="#36" title="Permanent link">&para;</a></h3>
@@ -6638,7 +6648,7 @@ u(x) = x + \tanh(x)\tanh(\pi - x)N(x)
 </span><span id="__span-17-246"><a id="__codelineno-17-246" name="__codelineno-17-246"></a>        <span class="n">geom</span><span class="p">[</span><span class="s2">"line"</span><span class="p">],</span>
 </span><span id="__span-17-247"><a id="__codelineno-17-247" name="__codelineno-17-247"></a>        <span class="p">{</span>
 </span><span id="__span-17-248"><a id="__codelineno-17-248" name="__codelineno-17-248"></a>            <span class="s2">"dataset"</span><span class="p">:</span> <span class="s2">"NamedArrayDataset"</span><span class="p">,</span>
-</span><span id="__span-17-249"><a id="__codelineno-17-249" name="__codelineno-17-249"></a>            <span class="s2">"total_size"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">NPOINT_PDE</span><span class="p">,</span>
+</span><span id="__span-17-249"><a id="__codelineno-17-249" name="__codelineno-17-249"></a>            <span class="s2">"total_size"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">NPOINT_PDE_EVAL</span><span class="p">,</span>
 </span><span id="__span-17-250"><a id="__codelineno-17-250" name="__codelineno-17-250"></a>            <span class="s2">"batch_size"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">EVAL</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span>
 </span><span id="__span-17-251"><a id="__codelineno-17-251" name="__codelineno-17-251"></a>            <span class="s2">"sampler"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"BatchSampler"</span><span class="p">},</span>
 </span><span id="__span-17-252"><a id="__codelineno-17-252" name="__codelineno-17-252"></a>        <span class="p">},</span>

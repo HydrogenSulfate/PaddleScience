@@ -5761,19 +5761,19 @@ In order to quickly understand PaddleScience, only key steps such as model const
 <p>It is particularly important to note that some techniques are used in this case, such as Moving Mean Square Error (MMSE), Optimality Criteria method based on multiple batches (OC), and filtering. Their related parameters and the <code>iters_per_epoch</code> of training need to be set carefully. It is not that the larger a certain parameter is, the better. Different parameter settings may lead to different optimization results.</p>
 <h3 id="33-optimizer-construction">3.3 Optimizer Construction<a class="headerlink" href="#33-optimizer-construction" title="Permanent link">&para;</a></h3>
 <p>The training process will call the optimizer to update model parameters. Here, the <code>Adam</code> optimizer is selected.</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-45">45</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-41">41</a></span>
+<span class="normal"><a href="#__codelineno-4-42">42</a></span>
+<span class="normal"><a href="#__codelineno-4-43">43</a></span>
+<span class="normal"><a href="#__codelineno-4-44">44</a></span>
+<span class="normal"><a href="#__codelineno-4-45">45</a></span>
 <span class="normal"><a href="#__codelineno-4-46">46</a></span>
-<span class="normal"><a href="#__codelineno-4-47">47</a></span>
-<span class="normal"><a href="#__codelineno-4-48">48</a></span>
-<span class="normal"><a href="#__codelineno-4-49">49</a></span>
-<span class="normal"><a href="#__codelineno-4-50">50</a></span>
-<span class="normal"><a href="#__codelineno-4-51">51</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45"></a><span class="n">optimizer_density</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">density_net</span><span class="o">.</span><span class="n">optimizer</span><span class="p">)(</span>
+<span class="normal"><a href="#__codelineno-4-47">47</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41"></a><span class="c1"># set optimizer</span>
+</span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42"></a><span class="n">optimizer_disp</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">disp_net</span><span class="o">.</span><span class="n">optimizer</span><span class="p">)(</span>
+</span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43"></a>    <span class="n">problem</span><span class="o">.</span><span class="n">disp_net</span>
+</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44"></a><span class="p">)</span>
+</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45"></a><span class="n">optimizer_density</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">density_net</span><span class="o">.</span><span class="n">optimizer</span><span class="p">)(</span>
 </span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46"></a>    <span class="n">problem</span><span class="o">.</span><span class="n">density_net</span>
 </span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47"></a><span class="p">)</span>
-</span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48"></a>
-</span><span id="__span-4-49"><a id="__codelineno-4-49" name="__codelineno-4-49"></a><span class="c1"># set stratified sampler</span>
-</span><span id="__span-4-50"><a id="__codelineno-4-50" name="__codelineno-4-50"></a><span class="n">bounds</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="__span-4-51"><a id="__codelineno-4-51" name="__codelineno-4-51"></a>    <span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">geo_origin</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">problem</span><span class="o">.</span><span class="n">geo_dim</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="34-equation-construction">3.4 Equation Construction<a class="headerlink" href="#34-equation-construction" title="Permanent link">&para;</a></h3>
 <p>As described in <a href="#2-problem-definition">Problem Definition</a>, formulas such as the elastic modulus interpolation formula are needed during model training, so equations need to be defined. For specific code, please refer to the equation.py file in <a href="#4-complete-code">Complete Code</a>.</p>
@@ -5784,7 +5784,13 @@ In order to quickly understand PaddleScience, only key steps such as model const
 <p>There are 1 type of interior point constraint and 1 type of supervised constraint in the code of this case (but actually the label is not used when calculating loss. Since the API is called, it is introduced here according to the constraint method).</p>
 <h4 id="361-interior-point-constraint">3.6.1 Interior Point Constraint<a class="headerlink" href="#361-interior-point-constraint" title="Permanent link">&para;</a></h4>
 <p>There is constraint <code>InteriorConstraint</code> for points inside the geometry:</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-75">75</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-69">69</a></span>
+<span class="normal"><a href="#__codelineno-5-70">70</a></span>
+<span class="normal"><a href="#__codelineno-5-71">71</a></span>
+<span class="normal"><a href="#__codelineno-5-72">72</a></span>
+<span class="normal"><a href="#__codelineno-5-73">73</a></span>
+<span class="normal"><a href="#__codelineno-5-74">74</a></span>
+<span class="normal"><a href="#__codelineno-5-75">75</a></span>
 <span class="normal"><a href="#__codelineno-5-76">76</a></span>
 <span class="normal"><a href="#__codelineno-5-77">77</a></span>
 <span class="normal"><a href="#__codelineno-5-78">78</a></span>
@@ -5796,7 +5802,14 @@ In order to quickly understand PaddleScience, only key steps such as model const
 <span class="normal"><a href="#__codelineno-5-84">84</a></span>
 <span class="normal"><a href="#__codelineno-5-85">85</a></span>
 <span class="normal"><a href="#__codelineno-5-86">86</a></span>
-<span class="normal"><a href="#__codelineno-5-87">87</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-75"><a id="__codelineno-5-75" name="__codelineno-5-75"></a>        <span class="o">**</span><span class="n">train_dataloader_cfg</span><span class="p">,</span>
+<span class="normal"><a href="#__codelineno-5-87">87</a></span>
+<span class="normal"><a href="#__codelineno-5-88">88</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-69"><a id="__codelineno-5-69" name="__codelineno-5-69"></a><span class="c1"># set constraint</span>
+</span><span id="__span-5-70"><a id="__codelineno-5-70" name="__codelineno-5-70"></a><span class="n">interior_disp</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">InteriorConstraint</span><span class="p">(</span>
+</span><span id="__span-5-71"><a id="__codelineno-5-71" name="__codelineno-5-71"></a>    <span class="n">problem</span><span class="o">.</span><span class="n">equation</span><span class="p">[</span><span class="s2">"EEquation"</span><span class="p">]</span><span class="o">.</span><span class="n">equations</span><span class="p">,</span>
+</span><span id="__span-5-72"><a id="__codelineno-5-72" name="__codelineno-5-72"></a>    <span class="p">{</span><span class="s2">"E_xyz"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span> <span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"E_xy"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+</span><span id="__span-5-73"><a id="__codelineno-5-73" name="__codelineno-5-73"></a>    <span class="n">problem</span><span class="o">.</span><span class="n">geom</span><span class="p">[</span><span class="s2">"geo"</span><span class="p">],</span>
+</span><span id="__span-5-74"><a id="__codelineno-5-74" name="__codelineno-5-74"></a>    <span class="p">{</span>
+</span><span id="__span-5-75"><a id="__codelineno-5-75" name="__codelineno-5-75"></a>        <span class="o">**</span><span class="n">train_dataloader_cfg</span><span class="p">,</span>
 </span><span id="__span-5-76"><a id="__codelineno-5-76" name="__codelineno-5-76"></a>        <span class="s2">"batch_size"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">batch_size</span><span class="o">.</span><span class="n">constraint</span><span class="p">,</span>
 </span><span id="__span-5-77"><a id="__codelineno-5-77" name="__codelineno-5-77"></a>        <span class="s2">"iters_per_epoch"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">disp_net</span><span class="o">.</span><span class="n">iters_per_epoch</span><span class="p">,</span>
 </span><span id="__span-5-78"><a id="__codelineno-5-78" name="__codelineno-5-78"></a>    <span class="p">},</span>
@@ -5809,6 +5822,7 @@ In order to quickly understand PaddleScience, only key steps such as model const
 </span><span id="__span-5-85"><a id="__codelineno-5-85" name="__codelineno-5-85"></a>    <span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">disp_net</span><span class="o">.</span><span class="n">iters_per_epoch</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">interior_disp</span><span class="o">.</span><span class="n">data_loader</span><span class="p">)</span>
 </span><span id="__span-5-86"><a id="__codelineno-5-86" name="__codelineno-5-86"></a>
 </span><span id="__span-5-87"><a id="__codelineno-5-87" name="__codelineno-5-87"></a><span class="c1"># wrap constraints together</span>
+</span><span id="__span-5-88"><a id="__codelineno-5-88" name="__codelineno-5-88"></a><span class="n">constraint_disp</span> <span class="o">=</span> <span class="p">{</span><span class="n">interior_disp</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">interior_disp</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The first parameter of <code>InteriorConstraint</code> is the equation (system) expression, used to describe how to calculate the constraint target. Here, fill in <code>problem.equation["EEquation"].equations</code> instantiated in the <a href="#34-equation-construction">3.4 Equation Construction</a> chapter;</p>
 <p>The second parameter is the target value of the constraint variable. In this problem, it is hoped that the <span class="arithmatex">\(E\)</span> value <code>E_xyz</code> or <code>E_xy</code> related to the equation is optimized to 0;</p>
@@ -5818,7 +5832,13 @@ In order to quickly understand PaddleScience, only key steps such as model const
 <p>The sixth is the name of the constraint condition. Each constraint condition needs to be named for subsequent indexing. Here it is named "INTERIOR_DISP".</p>
 <h4 id="362-supervised-constraint">3.6.2 Supervised Constraint<a class="headerlink" href="#362-supervised-constraint" title="Permanent link">&para;</a></h4>
 <p>Since a custom sampling method is defined in this case, the supervised constraint <code>SupervisedConstraint</code> is called here, and the sampling points are passed to it in the form of input:</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-96"> 96</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-90"> 90</a></span>
+<span class="normal"><a href="#__codelineno-6-91"> 91</a></span>
+<span class="normal"><a href="#__codelineno-6-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-6-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-6-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-6-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-6-96"> 96</a></span>
 <span class="normal"><a href="#__codelineno-6-97"> 97</a></span>
 <span class="normal"><a href="#__codelineno-6-98"> 98</a></span>
 <span class="normal"><a href="#__codelineno-6-99"> 99</a></span>
@@ -5832,12 +5852,13 @@ In order to quickly understand PaddleScience, only key steps such as model const
 <span class="normal"><a href="#__codelineno-6-107">107</a></span>
 <span class="normal"><a href="#__codelineno-6-108">108</a></span>
 <span class="normal"><a href="#__codelineno-6-109">109</a></span>
-<span class="normal"><a href="#__codelineno-6-110">110</a></span>
-<span class="normal"><a href="#__codelineno-6-111">111</a></span>
-<span class="normal"><a href="#__codelineno-6-112">112</a></span>
-<span class="normal"><a href="#__codelineno-6-113">113</a></span>
-<span class="normal"><a href="#__codelineno-6-114">114</a></span>
-<span class="normal"><a href="#__codelineno-6-115">115</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-96"><a id="__codelineno-6-96" name="__codelineno-6-96"></a>        <span class="s2">"dataset"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"NamedArrayDataset"</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">:</span> <span class="n">input_</span><span class="p">},</span>
+<span class="normal"><a href="#__codelineno-6-110">110</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-90"><a id="__codelineno-6-90" name="__codelineno-6-90"></a><span class="n">input_</span><span class="p">,</span> <span class="n">mask</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">sample_interior_stratified</span><span class="p">(</span>
+</span><span id="__span-6-91"><a id="__codelineno-6-91" name="__codelineno-6-91"></a>    <span class="n">n_samples</span><span class="o">=</span><span class="n">problem</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span>
+</span><span id="__span-6-92"><a id="__codelineno-6-92" name="__codelineno-6-92"></a>    <span class="n">n_iter</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">density_net</span><span class="o">.</span><span class="n">iters_per_epoch</span><span class="p">,</span>
+</span><span id="__span-6-93"><a id="__codelineno-6-93" name="__codelineno-6-93"></a><span class="p">)</span>
+</span><span id="__span-6-94"><a id="__codelineno-6-94" name="__codelineno-6-94"></a><span class="n">interior_density</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">SupervisedConstraint</span><span class="p">(</span>
+</span><span id="__span-6-95"><a id="__codelineno-6-95" name="__codelineno-6-95"></a>    <span class="p">{</span>
+</span><span id="__span-6-96"><a id="__codelineno-6-96" name="__codelineno-6-96"></a>        <span class="s2">"dataset"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"NamedArrayDataset"</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">:</span> <span class="n">input_</span><span class="p">},</span>
 </span><span id="__span-6-97"><a id="__codelineno-6-97" name="__codelineno-6-97"></a>        <span class="s2">"sampler"</span><span class="p">:</span> <span class="p">{</span>
 </span><span id="__span-6-98"><a id="__codelineno-6-98" name="__codelineno-6-98"></a>            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"BatchSampler"</span><span class="p">,</span>
 </span><span id="__span-6-99"><a id="__codelineno-6-99" name="__codelineno-6-99"></a>            <span class="s2">"drop_last"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
@@ -5852,11 +5873,6 @@ In order to quickly understand PaddleScience, only key steps such as model const
 </span><span id="__span-6-108"><a id="__codelineno-6-108" name="__codelineno-6-108"></a><span class="p">)</span>
 </span><span id="__span-6-109"><a id="__codelineno-6-109" name="__codelineno-6-109"></a>
 </span><span id="__span-6-110"><a id="__codelineno-6-110" name="__codelineno-6-110"></a><span class="n">constraint_density</span> <span class="o">=</span> <span class="p">{</span><span class="n">interior_density</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">interior_density</span><span class="p">}</span>
-</span><span id="__span-6-111"><a id="__codelineno-6-111" name="__codelineno-6-111"></a>
-</span><span id="__span-6-112"><a id="__codelineno-6-112" name="__codelineno-6-112"></a><span class="c1"># set visualizer(optional)</span>
-</span><span id="__span-6-113"><a id="__codelineno-6-113" name="__codelineno-6-113"></a><span class="n">pred_input_keys</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
-</span><span id="__span-6-114"><a id="__codelineno-6-114" name="__codelineno-6-114"></a><span class="k">if</span> <span class="n">problem</span><span class="o">.</span><span class="n">dim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-</span><span id="__span-6-115"><a id="__codelineno-6-115" name="__codelineno-6-115"></a>    <span class="n">pred_input_keys</span> <span class="o">+=</span> <span class="p">(</span><span class="s2">"z"</span><span class="p">,)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The first parameter of <code>SupervisedConstraint</code> is the reading configuration of the supervised constraint, where the <code>dataset</code> field represents the training dataset information used, and each field represents:</p>
 <ol>
@@ -9281,7 +9297,7 @@ In order to quickly understand PaddleScience, only key steps such as model const
 </span><span id="__span-12-218"><a id="__codelineno-12-218" name="__codelineno-12-218"></a>                <span class="ow">and</span> <span class="n">epoch_id</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">eval_freq</span> <span class="o">==</span> <span class="mi">0</span>
 </span><span id="__span-12-219"><a id="__codelineno-12-219" name="__codelineno-12-219"></a>                <span class="ow">and</span> <span class="n">epoch_id</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">start_eval_epoch</span>
 </span><span id="__span-12-220"><a id="__codelineno-12-220" name="__codelineno-12-220"></a>            <span class="p">):</span>
-</span><span id="__span-12-221"><a id="__codelineno-12-221" name="__codelineno-12-221"></a>                <span class="n">cur_metric</span><span class="p">,</span> <span class="n">metric_dict_group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">epoch_id</span><span class="p">)</span>
+</span><span id="__span-12-221"><a id="__codelineno-12-221" name="__codelineno-12-221"></a>                <span class="n">cur_metric</span><span class="p">,</span> <span class="n">metric_dict_group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">epoch_id</span><span class="p">)</span>
 </span><span id="__span-12-222"><a id="__codelineno-12-222" name="__codelineno-12-222"></a>                <span class="k">if</span> <span class="n">cur_metric</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">best_metric</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]:</span>
 </span><span id="__span-12-223"><a id="__codelineno-12-223" name="__codelineno-12-223"></a>                    <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">best_metric</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cur_metric</span>
 </span><span id="__span-12-224"><a id="__codelineno-12-224" name="__codelineno-12-224"></a>                    <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">best_metric</span><span class="p">[</span><span class="s2">"epoch"</span><span class="p">]</span> <span class="o">=</span> <span class="n">epoch_id</span>
@@ -9301,11 +9317,11 @@ In order to quickly understand PaddleScience, only key steps such as model const
 </span><span id="__span-12-238"><a id="__codelineno-12-238" name="__codelineno-12-238"></a>                    <span class="sa">f</span><span class="s2">"[current metric: </span><span class="si">{</span><span class="n">cur_metric</span><span class="si">}</span><span class="s2">]"</span>
 </span><span id="__span-12-239"><a id="__codelineno-12-239" name="__codelineno-12-239"></a>                <span class="p">)</span>
 </span><span id="__span-12-240"><a id="__codelineno-12-240" name="__codelineno-12-240"></a>                <span class="k">for</span> <span class="n">metric_dict</span> <span class="ow">in</span> <span class="n">metric_dict_group</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-</span><span id="__span-12-241"><a id="__codelineno-12-241" name="__codelineno-12-241"></a>                    <span class="n">logger</span><span class="o">.</span><span class="n">scaler</span><span class="p">(</span>
+</span><span id="__span-12-241"><a id="__codelineno-12-241" name="__codelineno-12-241"></a>                    <span class="n">logger</span><span class="o">.</span><span class="n">scalar</span><span class="p">(</span>
 </span><span id="__span-12-242"><a id="__codelineno-12-242" name="__codelineno-12-242"></a>                        <span class="p">{</span><span class="sa">f</span><span class="s2">"eval/</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">metric_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
 </span><span id="__span-12-243"><a id="__codelineno-12-243" name="__codelineno-12-243"></a>                        <span class="n">epoch_id</span><span class="p">,</span>
-</span><span id="__span-12-244"><a id="__codelineno-12-244" name="__codelineno-12-244"></a>                        <span class="bp">self</span><span class="o">.</span><span class="n">vdl_writer</span><span class="p">,</span>
-</span><span id="__span-12-245"><a id="__codelineno-12-245" name="__codelineno-12-245"></a>                        <span class="bp">self</span><span class="o">.</span><span class="n">wandb_writer</span><span class="p">,</span>
+</span><span id="__span-12-244"><a id="__codelineno-12-244" name="__codelineno-12-244"></a>                        <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">vdl_writer</span><span class="p">,</span>
+</span><span id="__span-12-245"><a id="__codelineno-12-245" name="__codelineno-12-245"></a>                        <span class="bp">self</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">wandb_writer</span><span class="p">,</span>
 </span><span id="__span-12-246"><a id="__codelineno-12-246" name="__codelineno-12-246"></a>                    <span class="p">)</span>
 </span><span id="__span-12-247"><a id="__codelineno-12-247" name="__codelineno-12-247"></a>
 </span><span id="__span-12-248"><a id="__codelineno-12-248" name="__codelineno-12-248"></a>                <span class="c1"># visualize after evaluation</span>

@@ -5640,7 +5640,7 @@
 <p>为节约篇幅，接下来将以 <code>heat equation</code> 为例讲解如何使用 PaddleScience 进行实现。</p>
 <h3 id="31">3.1 模型构建<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
 <p>本案例使用提出的 USCNN 模型进行训练，该模型的构建入方式如下所示。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23"></a>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">USCNN</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>其中，构建模型所需的参数可以从对应的配置文件中获取。</p>
 <div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-35">35</a></span>
@@ -5665,19 +5665,19 @@
 </span></code></pre></div></td></tr></table></div>
 <h3 id="32">3.2 数据读取<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
 <p>本案例使用的数据集存储在 <code>.npz</code> 文件中，使用如下的代码进行读取。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-15">15</a></span>
-<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-16">16</a></span>
 <span class="normal"><a href="#__codelineno-6-17">17</a></span>
 <span class="normal"><a href="#__codelineno-6-18">18</a></span>
 <span class="normal"><a href="#__codelineno-6-19">19</a></span>
 <span class="normal"><a href="#__codelineno-6-20">20</a></span>
-<span class="normal"><a href="#__codelineno-6-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">data_dir</span><span class="p">)</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17"></a>    <span class="n">coords</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"coords"</span><span class="p">]</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18"></a>    <span class="n">jinvs</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"jinvs"</span><span class="p">]</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19"></a>    <span class="n">dxdxis</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dxdxis"</span><span class="p">]</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20"></a>    <span class="n">dydxis</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dydxis"</span><span class="p">]</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21"></a>    <span class="n">dxdetas</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dxdetas"</span><span class="p">]</span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">data_dir</span><span class="p">)</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17"></a><span class="n">coords</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"coords"</span><span class="p">]</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="n">jinvs</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"jinvs"</span><span class="p">]</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="n">dxdxis</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dxdxis"</span><span class="p">]</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="n">dydxis</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dydxis"</span><span class="p">]</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="n">dxdetas</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dxdetas"</span><span class="p">]</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="n">dydetas</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dydetas"</span><span class="p">]</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="33">3.3 输出转化函数构建<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
 <p>本文为强制边界约束，在训练时使用相对应的输出转化函数对模型的输出结果计算微分。</p>
@@ -5710,7 +5710,9 @@
 <span class="normal"><a href="#__codelineno-7-80">80</a></span>
 <span class="normal"><a href="#__codelineno-7-81">81</a></span>
 <span class="normal"><a href="#__codelineno-7-82">82</a></span>
-<span class="normal"><a href="#__codelineno-7-83">83</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-54"><a id="__codelineno-7-54" name="__codelineno-7-54"></a><span class="k">def</span><span class="w"> </span><span class="nf">_transform_out</span><span class="p">(</span>
+<span class="normal"><a href="#__codelineno-7-83">83</a></span>
+<span class="normal"><a href="#__codelineno-7-84">84</a></span>
+<span class="normal"><a href="#__codelineno-7-85">85</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-54"><a id="__codelineno-7-54" name="__codelineno-7-54"></a><span class="k">def</span><span class="w"> </span><span class="nf">_transform_out</span><span class="p">(</span>
 </span><span id="__span-7-55"><a id="__codelineno-7-55" name="__codelineno-7-55"></a>    <span class="n">_input</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">paddle</span><span class="o">.</span><span class="n">Tensor</span><span class="p">],</span>
 </span><span id="__span-7-56"><a id="__codelineno-7-56" name="__codelineno-7-56"></a>    <span class="n">_output</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">paddle</span><span class="o">.</span><span class="n">Tensor</span><span class="p">],</span>
 </span><span id="__span-7-57"><a id="__codelineno-7-57" name="__codelineno-7-57"></a>    <span class="n">pad_singleside</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="o">.</span><span class="n">pad_singleside</span><span class="p">,</span>
@@ -5740,6 +5742,8 @@
 </span><span id="__span-7-81"><a id="__codelineno-7-81" name="__codelineno-7-81"></a>    <span class="n">d2vdy2</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">dfdy</span><span class="p">(</span><span class="n">dvdy</span><span class="p">,</span> <span class="n">dxdxi</span><span class="p">,</span> <span class="n">dxdeta</span><span class="p">,</span> <span class="n">jinv</span><span class="p">)</span>
 </span><span id="__span-7-82"><a id="__codelineno-7-82" name="__codelineno-7-82"></a>    <span class="n">continuity</span> <span class="o">=</span> <span class="n">d2vdy2</span> <span class="o">+</span> <span class="n">d2vdx2</span>
 </span><span id="__span-7-83"><a id="__codelineno-7-83" name="__codelineno-7-83"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"residual"</span><span class="p">:</span> <span class="n">paddle</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">continuity</span><span class="o">**</span><span class="mi">2</span><span class="p">)}</span>
+</span><span id="__span-7-84"><a id="__codelineno-7-84" name="__codelineno-7-84"></a>
+</span><span id="__span-7-85"><a id="__codelineno-7-85" name="__codelineno-7-85"></a><span class="n">model</span><span class="o">.</span><span class="n">register_output_transform</span><span class="p">(</span><span class="n">_transform_out</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="34">3.4 约束构建<a class="headerlink" href="#34" title="Permanent link">&para;</a></h3>
 <p>构建相对应约束条件，由于边界约束为强制约束，约束条件主要为残差约束。</p>
@@ -5764,7 +5768,10 @@
 <span class="normal"><a href="#__codelineno-8-46">46</a></span>
 <span class="normal"><a href="#__codelineno-8-47">47</a></span>
 <span class="normal"><a href="#__codelineno-8-48">48</a></span>
-<span class="normal"><a href="#__codelineno-8-49">49</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28"></a><span class="n">iters_per_epoch</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="normal"><a href="#__codelineno-8-49">49</a></span>
+<span class="normal"><a href="#__codelineno-8-50">50</a></span>
+<span class="normal"><a href="#__codelineno-8-51">51</a></span>
+<span class="normal"><a href="#__codelineno-8-52">52</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28"></a><span class="n">iters_per_epoch</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29"></a><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">iters_per_epoch</span> <span class="o">=</span> <span class="n">iters_per_epoch</span>
 </span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="n">sup_constraint_res</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">SupervisedConstraint</span><span class="p">(</span>
 </span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31"></a>    <span class="p">{</span>
@@ -5786,36 +5793,34 @@
 </span><span id="__span-8-47"><a id="__codelineno-8-47" name="__codelineno-8-47"></a>    <span class="n">ppsci</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">FunctionalLoss</span><span class="p">(</span>
 </span><span id="__span-8-48"><a id="__codelineno-8-48" name="__codelineno-8-48"></a>        <span class="k">lambda</span> <span class="n">out</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="p">{</span><span class="s2">"residual"</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="s2">"residual"</span><span class="p">]}</span>
 </span><span id="__span-8-49"><a id="__codelineno-8-49" name="__codelineno-8-49"></a>    <span class="p">),</span>
+</span><span id="__span-8-50"><a id="__codelineno-8-50" name="__codelineno-8-50"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"residual"</span><span class="p">,</span>
+</span><span id="__span-8-51"><a id="__codelineno-8-51" name="__codelineno-8-51"></a><span class="p">)</span>
+</span><span id="__span-8-52"><a id="__codelineno-8-52" name="__codelineno-8-52"></a><span class="n">sup_constraint</span> <span class="o">=</span> <span class="p">{</span><span class="n">sup_constraint_res</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">sup_constraint_res</span><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="35">3.5 优化器构建<a class="headerlink" href="#35" title="Permanent link">&para;</a></h3>
 <p>与论文中描述相同，我们使用恒定学习率 0.001 构造 Adam 优化器。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-25">25</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25"></a>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">learning_rate</span><span class="p">)(</span><span class="n">model</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="36">3.6 模型训练<a class="headerlink" href="#36" title="Permanent link">&para;</a></h3>
 <p>完成上述设置之后，只需要将上述实例化的对象按顺序传递给 <code>ppsci.solver.Solver</code>。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-83">83</a></span>
-<span class="normal"><a href="#__codelineno-10-84">84</a></span>
-<span class="normal"><a href="#__codelineno-10-85">85</a></span>
-<span class="normal"><a href="#__codelineno-10-86">86</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-86">86</a></span>
 <span class="normal"><a href="#__codelineno-10-87">87</a></span>
 <span class="normal"><a href="#__codelineno-10-88">88</a></span>
-<span class="normal"><a href="#__codelineno-10-89">89</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-83"><a id="__codelineno-10-83" name="__codelineno-10-83"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"residual"</span><span class="p">:</span> <span class="n">paddle</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">continuity</span><span class="o">**</span><span class="mi">2</span><span class="p">)}</span>
-</span><span id="__span-10-84"><a id="__codelineno-10-84" name="__codelineno-10-84"></a>
-</span><span id="__span-10-85"><a id="__codelineno-10-85" name="__codelineno-10-85"></a><span class="n">model</span><span class="o">.</span><span class="n">register_output_transform</span><span class="p">(</span><span class="n">_transform_out</span><span class="p">)</span>
-</span><span id="__span-10-86"><a id="__codelineno-10-86" name="__codelineno-10-86"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+<span class="normal"><a href="#__codelineno-10-89">89</a></span>
+<span class="normal"><a href="#__codelineno-10-90">90</a></span>
+<span class="normal"><a href="#__codelineno-10-91">91</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-86"><a id="__codelineno-10-86" name="__codelineno-10-86"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
 </span><span id="__span-10-87"><a id="__codelineno-10-87" name="__codelineno-10-87"></a>    <span class="n">model</span><span class="p">,</span>
 </span><span id="__span-10-88"><a id="__codelineno-10-88" name="__codelineno-10-88"></a>    <span class="n">sup_constraint</span><span class="p">,</span>
 </span><span id="__span-10-89"><a id="__codelineno-10-89" name="__codelineno-10-89"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
+</span><span id="__span-10-90"><a id="__codelineno-10-90" name="__codelineno-10-90"></a>    <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+</span><span id="__span-10-91"><a id="__codelineno-10-91" name="__codelineno-10-91"></a><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <p>最后启动训练即可：</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-89">89</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-89"><a id="__codelineno-11-89" name="__codelineno-11-89"></a><span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-92">92</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-92"><a id="__codelineno-11-92" name="__codelineno-11-92"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="37">3.7 模型评估<a class="headerlink" href="#37" title="Permanent link">&para;</a></h3>
 <p>在模型训练完成之后，可以使用 evaluate() 函数对训练好的模型进行评估，并可视化。</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-12-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-12-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-12-96"> 96</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-96"> 96</a></span>
 <span class="normal"><a href="#__codelineno-12-97"> 97</a></span>
 <span class="normal"><a href="#__codelineno-12-98"> 98</a></span>
 <span class="normal"><a href="#__codelineno-12-99"> 99</a></span>
@@ -5869,10 +5874,10 @@
 <span class="normal"><a href="#__codelineno-12-147">147</a></span>
 <span class="normal"><a href="#__codelineno-12-148">148</a></span>
 <span class="normal"><a href="#__codelineno-12-149">149</a></span>
-<span class="normal"><a href="#__codelineno-12-150">150</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-93"><a id="__codelineno-12-93" name="__codelineno-12-93"></a>    <span class="n">solver</span><span class="o">.</span><span class="n">plot_loss_history</span><span class="p">()</span>
-</span><span id="__span-12-94"><a id="__codelineno-12-94" name="__codelineno-12-94"></a>
-</span><span id="__span-12-95"><a id="__codelineno-12-95" name="__codelineno-12-95"></a>
-</span><span id="__span-12-96"><a id="__codelineno-12-96" name="__codelineno-12-96"></a><span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
+<span class="normal"><a href="#__codelineno-12-150">150</a></span>
+<span class="normal"><a href="#__codelineno-12-151">151</a></span>
+<span class="normal"><a href="#__codelineno-12-152">152</a></span>
+<span class="normal"><a href="#__codelineno-12-153">153</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-96"><a id="__codelineno-12-96" name="__codelineno-12-96"></a><span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
 </span><span id="__span-12-97"><a id="__codelineno-12-97" name="__codelineno-12-97"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">data_dir</span><span class="p">)</span>
 </span><span id="__span-12-98"><a id="__codelineno-12-98" name="__codelineno-12-98"></a>    <span class="n">coords</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"coords"</span><span class="p">]</span>
 </span><span id="__span-12-99"><a id="__codelineno-12-99" name="__codelineno-12-99"></a>
@@ -5927,6 +5932,9 @@
 </span><span id="__span-12-148"><a id="__codelineno-12-148" name="__codelineno-12-148"></a>    <span class="n">utils</span><span class="o">.</span><span class="n">set_axis_label</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">)</span>
 </span><span id="__span-12-149"><a id="__codelineno-12-149" name="__codelineno-12-149"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
 </span><span id="__span-12-150"><a id="__codelineno-12-150" name="__codelineno-12-150"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"FV "</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">"$T$"</span><span class="p">)</span>
+</span><span id="__span-12-151"><a id="__codelineno-12-151" name="__codelineno-12-151"></a>    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-12-152"><a id="__codelineno-12-152" name="__codelineno-12-152"></a>    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cfg</span><span class="o">.</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">/result.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+</span><span id="__span-12-153"><a id="__codelineno-12-153" name="__codelineno-12-153"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <h2 id="4">4. 完整代码<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">heat_equation.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">  1</a></span>

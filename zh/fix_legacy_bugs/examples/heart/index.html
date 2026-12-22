@@ -6009,9 +6009,11 @@
 </span></code></pre></div></td></tr></table></div>
 <h4 id="315">3.1.5 超参数设定<a class="headerlink" href="#315" title="Permanent link">&para;</a></h4>
 <p>接下来需要在配置文件中指定训练轮数，此处按实验经验，使用 200 轮训练轮数，每轮进行 1000 步优化。</p>
-<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-64">64</a></span>
-<span class="normal"><a href="#__codelineno-8-65">65</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-64"><a id="__codelineno-8-64" name="__codelineno-8-64"></a><span class="w">  </span><span class="nt">by_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-8-65"><a id="__codelineno-8-65" name="__codelineno-8-65"></a><span class="nt">batch_size</span><span class="p">:</span>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-55">55</a></span>
+<span class="normal"><a href="#__codelineno-8-56">56</a></span>
+<span class="normal"><a href="#__codelineno-8-57">57</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-55"><a id="__codelineno-8-55" name="__codelineno-8-55"></a><span class="nt">TRAIN</span><span class="p">:</span>
+</span><span id="__span-8-56"><a id="__codelineno-8-56" name="__codelineno-8-56"></a><span class="w">  </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+</span><span id="__span-8-57"><a id="__codelineno-8-57" name="__codelineno-8-57"></a><span class="w">  </span><span class="nt">iters_per_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 </span></code></pre></div></td></tr></table></div>
 <h4 id="316">3.1.6 约束构建<a class="headerlink" href="#316" title="Permanent link">&para;</a></h4>
 <p>本问题共涉及到<a href="#2">2. 问题定义</a>中的 4 个约束，在具体约束构建之前，可以先构建数据读取配置，以便后续构建多个约束时复用该配置。</p>
@@ -6055,8 +6057,7 @@
 <span class="normal"><a href="#__codelineno-10-98"> 98</a></span>
 <span class="normal"><a href="#__codelineno-10-99"> 99</a></span>
 <span class="normal"><a href="#__codelineno-10-100">100</a></span>
-<span class="normal"><a href="#__codelineno-10-101">101</a></span>
-<span class="normal"><a href="#__codelineno-10-102">102</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-85"><a id="__codelineno-10-85" name="__codelineno-10-85"></a><span class="n">interior</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">InteriorConstraint</span><span class="p">(</span>
+<span class="normal"><a href="#__codelineno-10-101">101</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-85"><a id="__codelineno-10-85" name="__codelineno-10-85"></a><span class="n">interior</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">InteriorConstraint</span><span class="p">(</span>
 </span><span id="__span-10-86"><a id="__codelineno-10-86" name="__codelineno-10-86"></a>    <span class="n">equation</span><span class="p">[</span><span class="s2">"Hooke"</span><span class="p">]</span><span class="o">.</span><span class="n">equations</span><span class="p">,</span>
 </span><span id="__span-10-87"><a id="__codelineno-10-87" name="__codelineno-10-87"></a>    <span class="p">{</span><span class="s2">"hooke_x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"hooke_y"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"hooke_z"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
 </span><span id="__span-10-88"><a id="__codelineno-10-88" name="__codelineno-10-88"></a>    <span class="n">geom</span><span class="p">[</span><span class="s2">"geo"</span><span class="p">],</span>
@@ -6073,21 +6074,20 @@
 </span><span id="__span-10-99"><a id="__codelineno-10-99" name="__codelineno-10-99"></a>    <span class="n">weight_dict</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">interior</span><span class="p">,</span>
 </span><span id="__span-10-100"><a id="__codelineno-10-100" name="__codelineno-10-100"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"INTERIOR"</span><span class="p">,</span>
 </span><span id="__span-10-101"><a id="__codelineno-10-101" name="__codelineno-10-101"></a><span class="p">)</span>
-</span><span id="__span-10-102"><a id="__codelineno-10-102" name="__codelineno-10-102"></a><span class="n">data</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">SupervisedConstraint</span><span class="p">(</span>
 </span></code></pre></div></td></tr></table></div>
 <p><code>InteriorConstraint</code> 的第一个参数是方程（组）表达式，用于描述如何计算约束目标，此处填入在 <a href="#313">3.1.3 方程构建</a> 章节中实例化好的 <code>equation["Hooke"].equations</code>；</p>
 <p>第二个参数是约束变量的目标值，在本问题为 <code>hooke_x</code>, <code>hooke_y</code>, <code>hooke_z</code> 被优化至 0；</p>
 <p>第三个参数是约束方程作用的计算域，此处填入在 <a href="#314">3.1.4 计算域构建</a> 章节实例化好的 <code>geom["geo"]</code> 即可；</p>
 <p>第四个参数是在计算域上的采样配置，此处设置 <code>batch_size</code> 为：</p>
-<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-73">73</a></span>
-<span class="normal"><a href="#__codelineno-11-74">74</a></span>
-<span class="normal"><a href="#__codelineno-11-75">75</a></span>
-<span class="normal"><a href="#__codelineno-11-76">76</a></span>
-<span class="normal"><a href="#__codelineno-11-77">77</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-73"><a id="__codelineno-11-73" name="__codelineno-11-73"></a><span class="w">  </span><span class="nt">bc_epi</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">"traction"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="nv">0.2</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-11-74"><a id="__codelineno-11-74" name="__codelineno-11-74"></a><span class="w">  </span><span class="nt">interior</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">"hooke_x"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"hooke_y"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"hooke_z"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="nv">0.2</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-11-75"><a id="__codelineno-11-75" name="__codelineno-11-75"></a><span class="nt">save_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
-</span><span id="__span-11-76"><a id="__codelineno-11-76" name="__codelineno-11-76"></a><span class="nt">eval_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
-</span><span id="__span-11-77"><a id="__codelineno-11-77" name="__codelineno-11-77"></a><span class="nt">eval_during_train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-65">65</a></span>
+<span class="normal"><a href="#__codelineno-11-66">66</a></span>
+<span class="normal"><a href="#__codelineno-11-67">67</a></span>
+<span class="normal"><a href="#__codelineno-11-68">68</a></span>
+<span class="normal"><a href="#__codelineno-11-69">69</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-65"><a id="__codelineno-11-65" name="__codelineno-11-65"></a><span class="nt">batch_size</span><span class="p">:</span>
+</span><span id="__span-11-66"><a id="__codelineno-11-66" name="__codelineno-11-66"></a><span class="w">  </span><span class="nt">bc_base</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+</span><span id="__span-11-67"><a id="__codelineno-11-67" name="__codelineno-11-67"></a><span class="w">  </span><span class="nt">bc_endo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2048</span>
+</span><span id="__span-11-68"><a id="__codelineno-11-68" name="__codelineno-11-68"></a><span class="w">  </span><span class="nt">bc_epi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+</span><span id="__span-11-69"><a id="__codelineno-11-69" name="__codelineno-11-69"></a><span class="w">  </span><span class="nt">interior</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
 </span></code></pre></div></td></tr></table></div>
 <p>第五个参数是损失函数，此处选用常用的 MSE 函数，且 <code>reduction</code> 设置为 <code>"mean"</code>，即会将参与计算的所有数据点产生的损失项求均值；</p>
 <p>第六个参数是几何点筛选，需要对 geo 上采样出的点进行筛选，此处传入一个 lambda 筛选函数即可，其接受点集构成的张量 <code>x, y, z</code>，返回布尔值张量，表示每个点是否符合筛选条件，不符合为 <code>False</code>，符合为 <code>True</code>，因为本案例结构来源于网络，参数不完全精确，因此增加 <code>1e-1</code> 作为可容忍的采样误差；</p>
@@ -7468,7 +7468,7 @@
 </span><span id="__span-23-91"><a id="__codelineno-23-91" name="__codelineno-23-91"></a>        <span class="n">geom</span><span class="p">[</span><span class="s2">"epi"</span><span class="p">],</span>
 </span><span id="__span-23-92"><a id="__codelineno-23-92" name="__codelineno-23-92"></a>        <span class="p">{</span><span class="o">**</span><span class="n">train_dataloader_cfg</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">batch_size</span><span class="o">.</span><span class="n">bc_epi</span><span class="p">},</span>
 </span><span id="__span-23-93"><a id="__codelineno-23-93" name="__codelineno-23-93"></a>        <span class="n">ppsci</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">(</span><span class="s2">"sum"</span><span class="p">),</span>
-</span><span id="__span-23-94"><a id="__codelineno-23-94" name="__codelineno-23-94"></a>        <span class="n">weight_dict</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">bc_endo</span><span class="p">,</span>
+</span><span id="__span-23-94"><a id="__codelineno-23-94" name="__codelineno-23-94"></a>        <span class="n">weight_dict</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">bc_epi</span><span class="p">,</span>
 </span><span id="__span-23-95"><a id="__codelineno-23-95" name="__codelineno-23-95"></a>        <span class="n">name</span><span class="o">=</span><span class="s2">"BC_EPI"</span><span class="p">,</span>
 </span><span id="__span-23-96"><a id="__codelineno-23-96" name="__codelineno-23-96"></a>    <span class="p">)</span>
 </span><span id="__span-23-97"><a id="__codelineno-23-97" name="__codelineno-23-97"></a>    <span class="n">interior</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">InteriorConstraint</span><span class="p">(</span>

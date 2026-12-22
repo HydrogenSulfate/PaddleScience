@@ -5618,7 +5618,9 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 </span></code></pre></div></td></tr></table></div>
 <h3 id="32-constraint-construction">3.2 Constraint Construction<a class="headerlink" href="#32-constraint-construction" title="Permanent link">&para;</a></h3>
 <p>This study uses supervised learning. According to the PaddleScience API structure description, the built-in <code>SupervisedConstraint</code> is used to construct supervised constraints. Expressed in PaddleScience code as follows</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-97"> 97</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-5-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-5-97"> 97</a></span>
 <span class="normal"><a href="#__codelineno-5-98"> 98</a></span>
 <span class="normal"><a href="#__codelineno-5-99"> 99</a></span>
 <span class="normal"><a href="#__codelineno-5-100">100</a></span>
@@ -5628,7 +5630,9 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 <span class="normal"><a href="#__codelineno-5-104">104</a></span>
 <span class="normal"><a href="#__codelineno-5-105">105</a></span>
 <span class="normal"><a href="#__codelineno-5-106">106</a></span>
-<span class="normal"><a href="#__codelineno-5-107">107</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-97"><a id="__codelineno-5-97" name="__codelineno-5-97"></a>    <span class="n">dataloader_cfg</span><span class="o">=</span><span class="p">{</span>
+<span class="normal"><a href="#__codelineno-5-107">107</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-95"><a id="__codelineno-5-95" name="__codelineno-5-95"></a><span class="c1"># Build supervised constraint</span>
+</span><span id="__span-5-96"><a id="__codelineno-5-96" name="__codelineno-5-96"></a><span class="n">sup</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">constraint</span><span class="o">.</span><span class="n">SupervisedConstraint</span><span class="p">(</span>
+</span><span id="__span-5-97"><a id="__codelineno-5-97" name="__codelineno-5-97"></a>    <span class="n">dataloader_cfg</span><span class="o">=</span><span class="p">{</span>
 </span><span id="__span-5-98"><a id="__codelineno-5-98" name="__codelineno-5-98"></a>        <span class="s2">"dataset"</span><span class="p">:</span> <span class="p">{</span>
 </span><span id="__span-5-99"><a id="__codelineno-5-99" name="__codelineno-5-99"></a>            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"IterableNamedArrayDataset"</span><span class="p">,</span>
 </span><span id="__span-5-100"><a id="__codelineno-5-100" name="__codelineno-5-100"></a>            <span class="s2">"input"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
@@ -5643,7 +5647,8 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 <p>The second parameter of <code>SupervisedConstraint</code> indicates using mean squared error <code>MSELoss</code> as the loss function, and the third parameter indicates the name of the constraint condition, which is convenient for subsequent indexing.</p>
 <h3 id="33-model-construction">3.3 Model Construction<a class="headerlink" href="#33-model-construction" title="Permanent link">&para;</a></h3>
 <p>For three prediction objects, the same deep neural network was designed. The network structure is a neural network containing two hidden layers. The first hidden layer contains 587 neurons, and the second hidden layer contains 256 neurons. Dropout is added between hidden layers. Taking <span class="arithmatex">\(angle\)</span> prediction as an example, expressed in PaddleScience code as follows</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-110">110</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-109">109</a></span>
+<span class="normal"><a href="#__codelineno-6-110">110</a></span>
 <span class="normal"><a href="#__codelineno-6-111">111</a></span>
 <span class="normal"><a href="#__codelineno-6-112">112</a></span>
 <span class="normal"><a href="#__codelineno-6-113">113</a></span>
@@ -5651,8 +5656,8 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 <span class="normal"><a href="#__codelineno-6-115">115</a></span>
 <span class="normal"><a href="#__codelineno-6-116">116</a></span>
 <span class="normal"><a href="#__codelineno-6-117">117</a></span>
-<span class="normal"><a href="#__codelineno-6-118">118</a></span>
-<span class="normal"><a href="#__codelineno-6-119">119</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-110"><a id="__codelineno-6-110" name="__codelineno-6-110"></a><span class="n">hidden_size</span> <span class="o">=</span> <span class="p">[</span><span class="mi">587</span><span class="p">,</span> <span class="mi">256</span><span class="p">]</span>
+<span class="normal"><a href="#__codelineno-6-118">118</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-109"><a id="__codelineno-6-109" name="__codelineno-6-109"></a><span class="c1"># Set model architecture parameters</span>
+</span><span id="__span-6-110"><a id="__codelineno-6-110" name="__codelineno-6-110"></a><span class="n">hidden_size</span> <span class="o">=</span> <span class="p">[</span><span class="mi">587</span><span class="p">,</span> <span class="mi">256</span><span class="p">]</span>
 </span><span id="__span-6-111"><a id="__codelineno-6-111" name="__codelineno-6-111"></a><span class="n">num_layers</span> <span class="o">=</span> <span class="kc">None</span>
 </span><span id="__span-6-112"><a id="__codelineno-6-112" name="__codelineno-6-112"></a><span class="c1"># Instantiate TADF model</span>
 </span><span id="__span-6-113"><a id="__codelineno-6-113" name="__codelineno-6-113"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">TADF</span><span class="p">(</span>
@@ -5661,15 +5666,16 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 </span><span id="__span-6-116"><a id="__codelineno-6-116" name="__codelineno-6-116"></a>    <span class="n">num_layers</span><span class="o">=</span><span class="n">num_layers</span><span class="p">,</span>
 </span><span id="__span-6-117"><a id="__codelineno-6-117" name="__codelineno-6-117"></a>    <span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">,</span>
 </span><span id="__span-6-118"><a id="__codelineno-6-118" name="__codelineno-6-118"></a><span class="p">)</span>
-</span><span id="__span-6-119"><a id="__codelineno-6-119" name="__codelineno-6-119"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span>
 </span></code></pre></div></td></tr></table></div>
 <h3 id="34-optimizer-construction">3.4 Optimizer Construction<a class="headerlink" href="#34-optimizer-construction" title="Permanent link">&para;</a></h3>
 <p>In the angle property prediction of this case, the trainer uses the Adam optimizer, the learning rate is set to 0.01, and <code>weight_decay</code> is set to 1e-5. Expressed in PaddleScience code as follows</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-120">120</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-119">119</a></span>
+<span class="normal"><a href="#__codelineno-7-120">120</a></span>
 <span class="normal"><a href="#__codelineno-7-121">121</a></span>
 <span class="normal"><a href="#__codelineno-7-122">122</a></span>
 <span class="normal"><a href="#__codelineno-7-123">123</a></span>
-<span class="normal"><a href="#__codelineno-7-124">124</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-120"><a id="__codelineno-7-120" name="__codelineno-7-120"></a>    <span class="n">learning_rate</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">learning_rate</span><span class="p">,</span>
+<span class="normal"><a href="#__codelineno-7-124">124</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-119"><a id="__codelineno-7-119" name="__codelineno-7-119"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span>
+</span><span id="__span-7-120"><a id="__codelineno-7-120" name="__codelineno-7-120"></a>    <span class="n">learning_rate</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">learning_rate</span><span class="p">,</span>
 </span><span id="__span-7-121"><a id="__codelineno-7-121" name="__codelineno-7-121"></a>    <span class="n">beta1</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
 </span><span id="__span-7-122"><a id="__codelineno-7-122" name="__codelineno-7-122"></a>    <span class="n">beta2</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span>
 </span><span id="__span-7-123"><a id="__codelineno-7-123" name="__codelineno-7-123"></a>    <span class="n">weight_decay</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">TRAIN</span><span class="o">.</span><span class="n">weight_decay</span><span class="p">,</span>
@@ -5677,7 +5683,8 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 </span></code></pre></div></td></tr></table></div>
 <h3 id="35-model-training">3.5 Model Training<a class="headerlink" href="#35-model-training" title="Permanent link">&para;</a></h3>
 <p>After completing the above settings, you only need to pass the instantiated objects to <code>ppsci.solver.Solver</code> in order, and then start training. Expressed in PaddleScience code as follows</p>
-<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-127">127</a></span>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-126">126</a></span>
+<span class="normal"><a href="#__codelineno-8-127">127</a></span>
 <span class="normal"><a href="#__codelineno-8-128">128</a></span>
 <span class="normal"><a href="#__codelineno-8-129">129</a></span>
 <span class="normal"><a href="#__codelineno-8-130">130</a></span>
@@ -5685,7 +5692,9 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 <span class="normal"><a href="#__codelineno-8-132">132</a></span>
 <span class="normal"><a href="#__codelineno-8-133">133</a></span>
 <span class="normal"><a href="#__codelineno-8-134">134</a></span>
-<span class="normal"><a href="#__codelineno-8-135">135</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-127"><a id="__codelineno-8-127" name="__codelineno-8-127"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+<span class="normal"><a href="#__codelineno-8-135">135</a></span>
+<span class="normal"><a href="#__codelineno-8-136">136</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-126"><a id="__codelineno-8-126" name="__codelineno-8-126"></a><span class="c1"># Build solver for training</span>
+</span><span id="__span-8-127"><a id="__codelineno-8-127" name="__codelineno-8-127"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
 </span><span id="__span-8-128"><a id="__codelineno-8-128" name="__codelineno-8-128"></a>    <span class="n">model</span><span class="p">,</span>
 </span><span id="__span-8-129"><a id="__codelineno-8-129" name="__codelineno-8-129"></a>    <span class="n">constraint</span><span class="o">=</span><span class="p">{</span><span class="n">sup</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">sup</span><span class="p">},</span>
 </span><span id="__span-8-130"><a id="__codelineno-8-130" name="__codelineno-8-130"></a>    <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span>
@@ -5694,6 +5703,7 @@ Among them, lowercase <code>c</code> represents aromatic carbon, <code>n</code> 
 </span><span id="__span-8-133"><a id="__codelineno-8-133" name="__codelineno-8-133"></a><span class="k">try</span><span class="p">:</span>
 </span><span id="__span-8-134"><a id="__codelineno-8-134" name="__codelineno-8-134"></a>    <span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
 </span><span id="__span-8-135"><a id="__codelineno-8-135" name="__codelineno-8-135"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+</span><span id="__span-8-136"><a id="__codelineno-8-136" name="__codelineno-8-136"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">ex</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <h2 id="4-complete-code">4. Complete Code<a class="headerlink" href="#4-complete-code" title="Permanent link">&para;</a></h2>
 <div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/tadf/TADF_angle/angle_model.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">  1</a></span>

@@ -5809,21 +5809,21 @@
 </div>
 <div class="tabbed-block">
 <p>在 aneurysm.py 中的<code>export</code>函数中，将<code>with_onnx</code>参数改为<code>True</code>，</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>    <span class="n">solver</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">input_spec</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">INFER</span><span class="o">.</span><span class="n">export_path</span><span class="p">,</span> <span class="n">with_onnx</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">inference</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">deploy.python_infer</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeneralPredictor</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>    <span class="n">predictor</span> <span class="o">=</span> <span class="n">GeneralPredictor</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="n">eval_data_dict</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">load_csv_file</span><span class="p">(</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>        <span class="n">cfg</span><span class="o">.</span><span class="n">EVAL_CSV_PATH</span><span class="p">,</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>        <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">),</span>
-</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>        <span class="p">{</span>
-</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>            <span class="s2">"x"</span><span class="p">:</span> <span class="s2">"Points:0"</span><span class="p">,</span>
-</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>            <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"Points:1"</span><span class="p">,</span>
-</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>            <span class="s2">"z"</span><span class="p">:</span> <span class="s2">"Points:2"</span><span class="p">,</span>
-</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>            <span class="s2">"u"</span><span class="p">:</span> <span class="s2">"U:0"</span><span class="p">,</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="c1"># set model</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="c1"># initialize solver</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="n">model</span><span class="p">,</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="p">)</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    <span class="c1"># export model</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">paddle.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputSpec</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>    <span class="n">input_spec</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>        <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">InputSpec</span><span class="p">([</span><span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">input_keys</span><span class="p">},</span>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>    <span class="p">]</span>
 </span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="hll">    <span class="n">solver</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">input_spec</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">INFER</span><span class="o">.</span><span class="n">export_path</span><span class="p">,</span> <span class="n">with_onnx</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></span></code></pre></div>
 <p>然后执行模型导出命令。</p>
@@ -6745,7 +6745,7 @@
 <p class="admonition-title">Warning</p>
 <p>已知限制包括：</p>
 <ul>
-<li><code>mtl.GradNorm</code> 与 <code>cinn=1</code> 不兼容，应改用 <code>mtl.Sum()</code> 或关闭编译加速；</li>
+<li><code>mtl.GradNorm</code> 和 <code>mtl.NTK</code> 与 <code>cinn=1</code> 不兼容，应改用 <code>mtl.Sum()</code> 或关闭编译加速；</li>
 <li>数据相关控制流、动态 Python 对象和部分第三方算子可能无法进入 PIR；</li>
 <li>整图静态转换禁用了自动图打断，遇到不支持的 API 时会直接失败；</li>
 <li>当前 Paddle/CINN 的个别算子组合仍可能存在编译器缺陷，需要回退到 <code>cinn=0</code> 并向 Paddle 反馈；</li>
@@ -6906,9 +6906,9 @@
 </span></code></pre></div>
 <p>使用限制：</p>
 <ul>
-<li>需要 FP32 精度，不能与 <code>use_amp=True</code> 同时使用；</li>
-<li>损失聚合器只支持 <code>mtl.Sum()</code>。<code>mtl.NTK()</code>、<code>mtl.GradNorm()</code> 的权重更新位于 Python 控制流（<code>step % update_freq</code>）内，重放图不会重新执行，权重会一直停在捕获时的值；<code>mtl.Relobralo()</code> 依赖随机采样，重放时也不会重新抽样；<code>mtl.AGDA()</code>、<code>mtl.PCGrad()</code> 会在捕获期间从梯度构造张量，无法捕获。这几类聚合器都会在构造 <code>Solver</code> 时直接报错；</li>
-<li>输入 shape 在整个训练期间必须固定。</li>
+<li>CUDA Graph 支持 AMP <code>O1</code> 和 <code>O2</code> 级别（<code>use_amp=True</code>）和动态损失缩放。<code>L-BFGS</code>、<code>mtl.AGDA()</code> 和 <code>mtl.PCGrad()</code> 不支持 AMP；</li>
+<li>CUDA Graph 支持 <code>mtl.Sum()</code>、<code>mtl.NTK()</code> 和 <code>mtl.GradNorm()</code>。对 <code>mtl.NTK()</code> 和 <code>mtl.GradNorm()</code>，权重更新步（<code>step % update_freq == 0</code>）回退为动态图并原地更新权重。其余步继续重放已捕获的图。<code>mtl.NTK()</code> 和 <code>mtl.GradNorm()</code> 不能与 <code>cinn=1</code>（<code>to_static=True</code>）同时使用。CUDA Graph 不支持 <code>mtl.Relobralo()</code>、<code>mtl.AGDA()</code> 和 <code>mtl.PCGrad()</code>，<code>Solver</code> 会在构造时报错；</li>
+<li>CUDA Graph 只捕获并重放与首步 shape 一致的 batch。某步 shape 变化时（如 <code>drop_last=False</code> 的尾 batch），该步回退为动态图执行。后续 shape 一致的 batch 继续重放已捕获的图。</li>
 </ul>
 <p>开启后，<code>Solver</code> 会把各训练约束的 DataLoader 构造为 CPU 输出，使其后台 GPU 预取不与图捕获并发，再在捕获区间之外把每个 batch 搬回 GPU；验证用的 DataLoader 不受影响，仍直接输出到 GPU。因此 <code>cuda_graph</code> 会让训练 DataLoader 额外多做一次 H2D 拷贝，但这一开销远小于省下的调度时间。</p>
 <p>下表是 <a href=".././examples/gpinn/">gPINN 1D Poisson</a> 案例按默认配置（20000 个 epoch，每 1000 个 epoch 评估一次）完整训练一次的实测结果。测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914：</p>
@@ -7233,7 +7233,7 @@
 </span><span id="__span-78-2"><a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a>    <span class="c1"># train one epoch...</span>
 </span><span id="__span-78-3"><a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a><span class="hll">    <span class="n">_invoke_callbacks_on_epoch_begin</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_epoch_begin 注册的回调函数</span>
 </span></span><span id="__span-78-4"><a id="__codelineno-78-4" name="__codelineno-78-4" href="#__codelineno-78-4"></a>
-</span><span id="__span-78-5"><a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a>    <span class="k">for</span> <span class="n">iter_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_iters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-78-5"><a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a>    <span class="k">for</span> <span class="n">iter_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_iters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
 </span><span id="__span-78-6"><a id="__codelineno-78-6" name="__codelineno-78-6" href="#__codelineno-78-6"></a><span class="hll">        <span class="n">_invoke_callbacks_on_iter_begin</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_iter_begin 注册的回调函数</span>
 </span></span><span id="__span-78-7"><a id="__codelineno-78-7" name="__codelineno-78-7" href="#__codelineno-78-7"></a>        <span class="c1"># train one iteration...</span>
 </span><span id="__span-78-8"><a id="__codelineno-78-8" name="__codelineno-78-8" href="#__codelineno-78-8"></a><span class="hll">        <span class="n">_invoke_callbacks_on_iter_end</span><span class="p">()</span> <span class="c1"># 此处按注册顺序, 自动调用通过 register_callback_on_iter_end 注册的回调函数</span>
