@@ -1,10 +1,15 @@
 [
   {
-    "version": "fix_legacy_bugs",
-    "title": "fix_legacy_bugs",
+    "version": "feat-v2.0",
+    "title": "feat-v2.0",
     "aliases": [
       "latest"
     ]
+  },
+  {
+    "version": "fix_legacy_bugs",
+    "title": "fix_legacy_bugs",
+    "aliases": []
   },
   {
     "version": "develop",
