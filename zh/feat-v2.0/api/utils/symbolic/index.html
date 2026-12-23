@@ -5541,10 +5541,11 @@ enabled by default if used independently.</p>
 w.r.t. model inputs, both pure(e.g. 'u__x__x__x__x') and mixed(e.g.
 'u__x__x__y__y') ones, by Taylor-mode forward differentiation in one
 pass(see <code>ppsci.autodiff.jet</code>) instead of nested <code>paddle.grad</code>. Only
-applied to models whose <code>jet_supported()</code> returns True(e.g. MLP and
-PirateNet) and whose highest derivative order is at least 3, since
-reverse mode is usually faster for lower orders. Other derivatives still
-use reverse mode. Defaults to False.</p>
+applied to models whose <code>jet_supported()</code> returns True(e.g. MLP,
+ModifiedMLP, PirateNet and SPINN) and whose highest derivative order
+reaches <code>model.jet_min_deriv_order</code>(defaults to 3, since reverse mode
+is usually faster for lower orders on dense nets). Other derivatives
+still use reverse mode. Defaults to False.</p>
               </div>
             </td>
             <td>

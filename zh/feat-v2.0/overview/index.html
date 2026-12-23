@@ -5533,7 +5533,7 @@
 <p>Arch 模块负责各种神经网络模型的组网、参数初始化、前向计算等功能，内置了多种模型供用户使用。</p>
 <h3 id="22-autodiff">2.2 <a href=".././api/autodiff/">AutoDiff</a><a class="headerlink" href="#22-autodiff" title="Permanent link">&para;</a></h3>
 <p>AutoDiff 模块负责计算高阶微分功能，内置基于 Paddle 自动微分机制的全局单例 <code>jacobian</code>、<code>hessian</code> 供用户使用。</p>
-<p>此外提供了实验性的 jet（Taylor-mode）前向微分：把张量连同它沿若干输入方向的归一化 Taylor 系数一起传播，在一次前向中算出模型输出对输入坐标的各阶导数（含混合偏导），对参数的梯度仍走反向。<code>MLP</code>、<code>PirateNet</code> 的 <code>forward_jet</code> 已实现该传播，<code>ppsci.lambdify</code> 和 <code>Solver</code> 在 <code>jet=True</code> 时会自动接入（详见 <a href=".././user_guide/#__tabbed_15_3">jet 前向微分</a>）。</p>
+<p>此外提供了实验性的 jet（Taylor-mode）前向微分：把张量连同它沿若干输入方向的归一化 Taylor 系数一起传播，在一次前向中算出模型输出对输入坐标的各阶导数（含混合偏导），对参数的梯度仍走反向。<code>MLP</code>、<code>ModifiedMLP</code>、<code>PirateNet</code> 与 <code>SPINN</code> 的 <code>forward_jet</code> 已实现该传播，<code>ppsci.lambdify</code> 和 <code>Solver</code> 在 <code>jet=True</code> 时会自动接入（详见 <a href=".././user_guide/#__tabbed_15_3">jet 前向微分</a>）。</p>
 <h3 id="23-constraint">2.3 <a href=".././api/constraint/">Constraint</a><a class="headerlink" href="#23-constraint" title="Permanent link">&para;</a></h3>
 <figure>
 <p><a class="glightbox" data-type="image" href="../images/overview/constraint.jpg"><img alt="constraint" loading="lazy" src="../images/overview/constraint.jpg" style="height:50%;width:50%" /></a></p>
