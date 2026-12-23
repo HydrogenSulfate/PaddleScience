@@ -265,6 +265,9 @@
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/moflow/</loc>
       </url>
       <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/mosaic/</loc>
+      </url>
+      <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/neuraloperator/</loc>
       </url>
       <url>
@@ -322,6 +325,9 @@
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/stafnet/</loc>
       </url>
       <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/stldm/</loc>
+      </url>
+      <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/synthemol/</loc>
       </url>
       <url>
@@ -356,6 +362,9 @@
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/volterra_ide/</loc>
+      </url>
+      <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/weather_rf/</loc>
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/fix_legacy_bugs/examples/wgan_gp/</loc>
