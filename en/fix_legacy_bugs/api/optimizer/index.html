@@ -5980,7 +5980,7 @@ stops early once L-BFGS converges on a batch.</p>
                 <code>learning_rate</code>
             </td>
             <td>
-                  <code><span title="float">float</span></code>
+                  <code><span title="typing.Union">Union</span>[<span title="float">float</span>, <span title="paddle.optimizer.lr.LRScheduler">LRScheduler</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6001,7 +6001,7 @@ used to update parameter(s). Defaults to 1.0.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Maximal number of iterations per optimization step.
+                <p>Maximum number of iterations per optimization step.
 Defaults to 1.</p>
               </div>
             </td>
@@ -6018,8 +6018,11 @@ Defaults to 1.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Maximal number of function evaluations per
-optimization step. Defaults to None.</p>
+                <p>Maximum number of function evaluations per
+optimization step. Defaults to None (uses <code>max_iter * 5 // 4</code>).
+When <code>max_iter == 1</code> and <code>line_search_fn == "strong_wolfe"</code>,
+pass an explicit <code>max_eval</code> (for example, <code>26</code>) to keep the
+strong-Wolfe zoom budget.</p>
               </div>
             </td>
             <td>
@@ -7074,6 +7077,8 @@ Should be "channels_last" for data_format of NHWC and "channels_first" for NCHW.
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="../../javascripts/contributors.js"></script>
+      
+        <script src="../../javascripts/asciinema.js"></script>
       
     
   </body>

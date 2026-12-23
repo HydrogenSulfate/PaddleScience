@@ -4956,7 +4956,7 @@
   <a href="#12" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.2 模型导出
+        1.2 断点续训
       </span>
     </span>
   </a>
@@ -4967,7 +4967,7 @@
   <a href="#13" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.3 模型推理
+        1.3 迁移学习
       </span>
     </span>
   </a>
@@ -4978,7 +4978,7 @@
   <a href="#14" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.4 断点续训
+        1.4 模型评估
       </span>
     </span>
   </a>
@@ -4989,7 +4989,7 @@
   <a href="#15" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.5 迁移学习
+        1.5 实验可视化
       </span>
     </span>
   </a>
@@ -5000,7 +5000,7 @@
   <a href="#16" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.6 模型评估
+        1.6 模型导出
       </span>
     </span>
   </a>
@@ -5011,7 +5011,7 @@
   <a href="#17" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.7 实验可视化
+        1.7 模型推理
       </span>
     </span>
   </a>
@@ -5366,7 +5366,7 @@
   <a href="#12" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.2 模型导出
+        1.2 断点续训
       </span>
     </span>
   </a>
@@ -5377,7 +5377,7 @@
   <a href="#13" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.3 模型推理
+        1.3 迁移学习
       </span>
     </span>
   </a>
@@ -5388,7 +5388,7 @@
   <a href="#14" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.4 断点续训
+        1.4 模型评估
       </span>
     </span>
   </a>
@@ -5399,7 +5399,7 @@
   <a href="#15" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.5 迁移学习
+        1.5 实验可视化
       </span>
     </span>
   </a>
@@ -5410,7 +5410,7 @@
   <a href="#16" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.6 模型评估
+        1.6 模型导出
       </span>
     </span>
   </a>
@@ -5421,7 +5421,7 @@
   <a href="#17" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.7 实验可视化
+        1.7 模型推理
       </span>
     </span>
   </a>
@@ -5645,6 +5645,10 @@
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>...
 </span></code></pre></div>
 <p>启用该功能后，系统将在日志中记录更详细的代码版本信息，并自动将当前代码的修改差异快照保存至 <code>output_dir/code_snapshot/*.diff</code>。在有需要时可使用 <code>git apply</code> 命令，将代码恢复至对应快照时的状态。</p>
+<details class="example" open="open">
+<summary>终端演示：代码快照（<code>trace=True</code>）</summary>
+<p><div class="asciinema-cast" data-cast="hydra_trace.cast" data-poster="npt:0:17"></div></p>
+</details>
 <div class="admonition warning">
 <p class="admonition-title">注意事项</p>
 <ul>
@@ -5797,6 +5801,10 @@
 <li>该文件夹是程序运行时根据运行时刻(世界标准时间,UTC)自动创建得到，此处表示04点01分52秒</li>
 <li>该文件夹是 multirun 模式下额外产生一个总配置目录，主要用于保存 multirun.yaml，其内的 <code>hydra.overrides.task</code> 字段记录了用于组合出不同运行参数的原始配置。</li>
 </ol>
+<details class="example" open="open">
+<summary>终端演示：multirun 串行实验（<code>-m</code>）</summary>
+<p><div class="asciinema-cast" data-cast="hydra_multirun.cast" data-poster="npt:0:14"></div></p>
+</details>
 </div>
 <div class="tabbed-block">
 <p>如果你的设备上有多个计算设备，则可以使用<code>hydra-joblib-launcher</code>插件实现并行实验，提高实验效率。</p>
@@ -5822,8 +5830,267 @@
 </div>
 </div>
 </div>
-<h3 id="12">1.2 模型导出<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Paddle</label><label for="__tabbed_3_2">ONNX</label></div>
+<h3 id="12">1.2 断点续训<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p>在模型的日常训练中，可能存在机器故障或者用户手动操作而中断训练的情况，针对这种情况 PaddleScience 提供了断点继续训练的功能，即在训练时默认会保存<strong>最近一个训练完毕的 epoch</strong> 对应的各种参数到以下 6 个文件中：</p>
+<ol>
+<li><code>latest.pdparams</code>，该文件保存了神经网络模型的所有权重参数。</li>
+<li><code>latest.pdopt</code>，该文件保存了优化器（如 Adam 等一些带有动量记录功能的优化器）的所有参数。</li>
+<li><code>latest.pdeqn</code>，该文件保存了所有方程的参数，在一些逆问题中如果方程本身含有待估计（可学习）的参数，那么该文件就会保存这些参数。</li>
+<li><code>latest.pdstates</code>，该文件保存了 latest 对应 epoch 的所有评估指标以及 epoch 数。</li>
+<li><code>latest.pdscaler</code>（可选），在开启自动混合精度（AMP）功能时，该文件保存了 <code>GradScaler</code> 梯度缩放器内部的参数。</li>
+<li><code>latest.pddata</code>，该文件保存了数据读取状态：各训练 dataloader 的 pass 位置、采样器状态，以及未实现 <code>state_dict</code> 的数据集使用的全局 NumPy、random 随机数状态。续训时会先恢复这些状态，再从对应的数据位置继续读取。</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">数据状态恢复范围</p>
+<p><code>latest.pddata</code> 让续训从与不中断训练相同的数据位置继续，包括使用 <code>np.random</code> 生成每个 batch 的 PINN 数据集。<code>shuffle=True</code> 的采样器使用独立的随机数生成器，其状态会被保存和恢复。</p>
+<p>若 checkpoint 落在某个 dataloader 的 pass 中途（<code>TRAIN.iters_per_epoch</code> 小于 dataloader 长度时会出现），续训会重放该 pass 并跳过已读的 batch，batch 顺序与不中断训练一致。跳过时不会真正读取 map-style 数据集的 batch，因此这些 batch 内 <code>Dataset.__getitem__</code> 或 transform 中的随机操作不会被重放。若 iterable 数据集需要恢复自身状态，可实现 <code>state_dict</code> 和 <code>load_state_dict</code>。</p>
+<p><code>num_workers &gt; 0</code> 时，worker 进程中的数据集状态和随机性不会被保存。若数据读取依赖这些状态，续训后可能不一致。</p>
+<p>旧版本保存的 checkpoint 没有 <code>latest.pddata</code>，此时续训只恢复模型和优化器，数据仍从第一个 epoch 开始读取，与旧行为一致。</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_3_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.checkpoint_path</code> 为 <code>latest.*</code> 的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。也可以使用等价的短参数 <code>ckpt</code>。配置解析时会把 <code>ckpt</code> 插值到 <code>TRAIN.checkpoint_path</code>。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.checkpoint_path<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># or</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">ckpt<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>只需要在 <code>Solver</code> 时指定 <code>checkpoint_path</code> 参数为 <code>latest.*</code> 的所在路径，即可自动载入上述的几个文件，并从 <code>latest</code> 中记录的 epoch 开始继续训练。</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="o">...</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="hll">    <span class="n">checkpoint_path</span><span class="o">=</span><span class="s2">"/path/to/latest"</span>
+</span></span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">路径填写注意事项</p>
+<p>此处只需将路径填写到 "latest" 为止即可，不需要加上其后缀，程序会根据 "/path/to/latest"，自动补充不同文件对应的后缀名来加载 <code>latest.pdparams</code>、<code>latest.pdopt</code> 等文件。</p>
+</div>
+<h3 id="13">1.3 迁移学习<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<p>迁移学习是一种广泛使用、低成本提高模型精度的训练方式。在 PaddleScience 中，可以通过在 <code>model</code> 实例化完毕之后，手动为其载入预训练模型权重后开始微调训练；也可以调用 <code>Solver.finetune</code> 接口并指定 <code>pretrained_model_path</code> 参数，自动载入预训练模型权重并开始微调训练。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_4_2">方式2: 手动载入预训练模型</label><label for="__tabbed_4_3">方式3: 调用 <code>Solver.finetune</code> 接口</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.pretrained_model_path</code> 为预训练权重的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。也可以使用等价的短参数 <code>pretrain</code>。配置解析时会把 <code>pretrain</code> 插值到 <code>TRAIN/EVAL/INFER</code> 的 <code>pretrained_model_path</code>。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1"># or</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">pretrain<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ppsci.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_load</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="o">...</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="o">...</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="hll"><span class="n">save_load</span><span class="o">.</span><span class="n">load_pretrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
+</span></span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="p">)</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</span></span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="o">...</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="o">...</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="p">)</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">finetune</span><span class="p">(</span><span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
+</span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">迁移学习建议</p>
+<p>在迁移学习时，相对于完全随机初始化的参数而言，载入的预训练模型权重参数是一个较好的初始化状态，因此不需要使用太大的学习率，而可以将学习率适当调小 2~10 倍以获得更稳定的训练过程和更好的精度。</p>
+</div>
+<h3 id="14">1.4 模型评估<a class="headerlink" href="#14" title="Permanent link">&para;</a></h3>
+<p>当模型训练完毕之后，如果想手动对某一个模型权重文件，评估其在数据集上的精度，则可以选择下面的几种方式之一进行评估。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_5_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以通过命令行指定 <code>EVAL.pretrained_model_path</code> 为待评估模型权重的所在路径（建议用<code>\'</code>包裹），并指定模式为<code>eval</code>后，执行评估命令即可，免去修改案例代码。也可以使用等价的短参数 <code>pretrain</code>，配置解析时会把 <code>pretrain</code> 插值到 <code>EVAL.pretrained_model_path</code>。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span>EVAL.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># or</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span><span class="nv">pretrain</span><span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>在 <code>Solver</code> 实例化时指定参数 <code>pretrained_model_path</code> 为该权重文件的路径，然后调用 <code>Solver.eval()</code> 即可。</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci.utils</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="o">...</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="o">...</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/model"</span>
+</span></span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="p">)</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="n">solver</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="15">1.5 实验可视化<a class="headerlink" href="#15" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">TensorBoardX</label><label for="__tabbed_6_2">VisualDL</label><label for="__tabbed_6_3">WandB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a href="https://github.com/lanpa/tensorboardX">TensorBoardX</a> 是基于 TensorBoard 编写可视化分析工具，以丰富的图表呈现训练参数变化趋势、数据样本、模型结构、PR曲线、ROC曲线、高维数据分布等。帮助用户清晰直观地理解深度学习模型训练过程及模型结构，进而实现高效的模型调优。</p>
+<p>PaddleScience 支持使用 TensorBoardX 记录训练过程中的基础实验数据，包括 train/eval loss，eval metric，learning rate 等基本信息，可按如下步骤使用该功能。</p>
+<ol>
+<li>
+<p>安装 Tensorboard 和 TensorBoardX</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>pip<span class="w"> </span>install<span class="w"> </span>tensorboard<span class="w"> </span>tensorboardX
+</span></code></pre></div>
+</li>
+<li>
+<p>在案例中启用 tensorboardX</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_7_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>use_tbd</code>，再执行即可，免去修改案例代码。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_tbd<span class="o">=</span>True</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="hll">    <span class="n">use_tbd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>可视化记录数据</p>
+<p>根据上述步骤，在训练时 TensorBoardX 会自动记录数据并保存到 <code>${solver.output_dir}/tensorboard</code> 目录下，具体所在路径在实例化 <code>Solver</code> 时，会自动打印在终端中，如下所示。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>ppsci MESSAGE: TensorboardX tool is enabled for logging, you can view it by running:
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="hll">tensorboard --logdir outputs_VIV/2024-01-01/08-00-00/tensorboard
+</span></span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>也可以输入 <code>tensorboard --logdir ./outputs_VIV</code>，一次性在网页上展示 <code>outputs_VIV</code> 目录下所有训练记录，便于对比。</p>
+</div>
+<p>在终端里输入上述可视化命令，并用浏览器进入 TensorBoardX 给出的可视化地址，即可在浏览器内查看记录的数据，如下图所示。</p>
+<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG"><img alt="tensorboardx_preview" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG" /></a></p>
+</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p><a href="https://www.paddlepaddle.org.cn/paddle/visualdl">VisualDL</a> 是飞桨推出的可视化分析工具，以丰富的图表呈现训练参数变化趋势、数据样本、模型结构、PR曲线、ROC曲线、高维数据分布等。帮助用户清晰直观地理解深度学习模型训练过程及模型结构，进而实现高效的模型调优。</p>
+<p>PaddleScience 支持使用 VisualDL 记录训练过程中的基础实验数据，包括 train/eval loss，eval metric，learning rate 等基本信息，可按如下步骤使用该功能。</p>
+<ol>
+<li>
+<p>安装 VisualDL</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>visualdl
+</span></code></pre></div>
+</li>
+<li>
+<p>在案例中启用 visualDL</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_8_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>use_vdl</code>，再执行即可，免去修改案例代码。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_vdl<span class="o">=</span>True</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="hll">    <span class="n">use_vdl</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>可视化记录数据</p>
+<p>根据上述步骤，在训练时 VisualDL 会自动记录数据并保存到 <code>${solver.output_dir}/vdl</code> 目录下，具体所在路径在实例化 <code>Solver</code> 时，会自动打印在终端中，如下所示。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Please NOTE: device: 0, GPU Compute Capability: 7.0, Driver API Version: 11.8, Runtime API Version: 11.6
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>device: 0, cuDNN Version: 8.4.
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>ppsci INFO: VisualDL tool enabled for logging, you can view it by running:
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="hll">visualdl --logdir outputs_darcy2d/2023-10-08/10-00-00/TRAIN.epochs=400/vdl --port 8080
+</span></span></code></pre></div>
+<p>在终端里输入上述可视化命令，并用浏览器进入 VisualDL 给出的可视化地址，即可在浏览器内查看记录的数据，如下图所示。</p>
+<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png"><img alt="visualdl_record" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png" /></a></p>
+</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p><a href="https://wandb.ai/">WandB</a> 是一个第三方实验记录工具，能在记录实验数据的同时将数据上传到用户的私人账户上，防止实验记录丢失。</p>
+<p>PaddleScience 支持使用 WandB 记录基本的实验数据，包括 train/eval loss，eval metric，learning rate 等基本信息，可按如下步骤使用该功能</p>
+<ol>
+<li>
+<p>安装 wandb</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>pip<span class="w"> </span>install<span class="w"> </span>wandb
+</span></code></pre></div>
+</li>
+<li>
+<p>注册 wandb 并在终端登录</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1"># 登录 wandb 获取 API key</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>wandb<span class="w"> </span>login
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="c1"># 根据 login 提示，输入 API key 并回车确认</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>在案例中启用 wandb</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_9_2">方式2: 修改代码</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>use_wandb</code>，再执行即可，免去修改案例代码。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_wandb<span class="o">=</span>True</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="hll">    <span class="n">use_wandb</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="hll">    <span class="n">wandb_config</span><span class="o">=</span><span class="p">{</span>
+</span></span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="hll">        <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"PaddleScience"</span><span class="p">,</span>
+</span></span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="hll">        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Laplace2D"</span><span class="p">,</span>
+</span></span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="hll">        <span class="s2">"dir"</span><span class="p">:</span> <span class="n">OUTPUT_DIR</span><span class="p">,</span>
+</span></span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="hll">    <span class="p">},</span>
+</span></span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>    <span class="o">...</span>
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="p">)</span>
+</span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>如上述代码所示，指定 <code>use_wandb=True</code>，并且设置 <code>wandb_config</code> 配置字典中的 <code>project</code>、<code>name</code>、<code>dir</code> 三个字段，然后启动训练即可。训练过程会实时上传记录数据至 wandb 服务器，训练结束后可以进入终端打印的预览地址在网页端查看完整训练记录曲线。</p>
+<div class="admonition warning">
+<p class="admonition-title">注意</p>
+<p>由于每次调用 <code>wandb.log</code> 会使得其自带的计数器 <code>Step</code> 自增 1，因此在 wandb 的网站上查看训练记录时，需要手动更改 x 轴的单位为 <code>step</code>(全小写)，如下所示。</p>
+<p>否则默认单位为 wandb 自带的 <code>Step</code> (S大写) 字段，会导致显示步数比实际步数多几倍。
+<a class="glightbox" data-type="image" href="../images/overview/wandb_step.JPG"><img alt="wandb_step settings" src="../images/overview/wandb_step.JPG" /></a></p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<h3 id="16">1.6 模型导出<a class="headerlink" href="#16" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Paddle</label><label for="__tabbed_10_2">ONNX</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition warning">
@@ -5831,20 +6098,20 @@
 <p>少数案例尚未支持导出功能，因此对应文档中未给出导出命令。</p>
 </div>
 <p>在训练完毕后，我们通常需要将模型导出为 <code>*.json</code>, <code>*.pdiparams</code>, <code>*.pdiparams.info</code> 三个文件，以便后续推理部署使用。以 <a href=".././examples/aneurysm/">Aneurysm</a> 案例为例，导出模型的通用命令如下。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span>INFER.pretrained_model_path<span class="o">=</span><span class="s2">"https://paddle-org.bj.bcebos.com/paddlescience/models/aneurysm/aneurysm_pretrained.pdparams"</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span>INFER.pretrained_model_path<span class="o">=</span><span class="s2">"https://paddle-org.bj.bcebos.com/paddlescience/models/aneurysm/aneurysm_pretrained.pdparams"</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>由于支持模型导出的案例的 YAML 文件已经将 <code>INFER.pretrained_model_path</code> 的默认值设置为官方提供的预训练模型地址，因此导出官方提供的预训练模型时可以在命令行中省略 <code>INFER.pretrained_model_path=...</code> 参数。</p>
 </div>
 <p>根据终端输出信息，导出的模型会被保存在执行导出命令所在目录的相对路径：<code>./inference/</code> 文件夹下，如下所示。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>...
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>...
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
 </span></code></pre></div>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>./inference/
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>├──<span class="w"> </span>aneurysm.json
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>├──<span class="w"> </span>aneurysm.pdiparams.info
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>./inference/
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>├──<span class="w"> </span>aneurysm.json
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>├──<span class="w"> </span>aneurysm.pdiparams.info
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -5858,80 +6125,80 @@
 <blockquote>
 <p>更多详细使用方式请参考 <a href="https://github.com/PaddlePaddle/Paddle2ONNX"><strong>paddle2onnx 官方文档</strong></a>。</p>
 </blockquote>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"paddle2onnx&gt;=2.0.0"</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"paddle2onnx&gt;=2.0.0"</span>
 </span></code></pre></div>
 <p>以 aneurysm 案例为例，介绍命令行直接导出和 PaddleScience 导出两种方式。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">命令行导出</label><label for="__tabbed_4_2">PaddleScience 导出</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">命令行导出</label><label for="__tabbed_11_2">PaddleScience 导出</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>paddle2onnx<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span>--model_dir<span class="o">=</span>./inference/<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span>--model_filename<span class="o">=</span>aneurysm.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">    </span>--params_filename<span class="o">=</span>aneurysm.pdiparams<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span>--save_file<span class="o">=</span>./inference/aneurysm.onnx<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">    </span>--opset_version<span class="o">=</span><span class="m">19</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span>--enable_onnx_checker<span class="o">=</span>True
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>paddle2onnx<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span>--model_dir<span class="o">=</span>./inference/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span>--model_filename<span class="o">=</span>aneurysm.json<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span>--params_filename<span class="o">=</span>aneurysm.pdiparams<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="w">    </span>--save_file<span class="o">=</span>./inference/aneurysm.onnx<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">    </span>--opset_version<span class="o">=</span><span class="m">19</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="w">    </span>--enable_onnx_checker<span class="o">=</span>True
 </span></code></pre></div>
 <p>若导出成功，输出信息如下所示。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>[Paddle2ONNX] PIR Program:
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>...
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
-</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>...
-</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>[Paddle2ONNX] Construct operation : builtin_split
-</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>[Paddle2ONNX] PIR Program:
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>...
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>
+</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
+</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
+</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>...
+</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a>[Paddle2ONNX] Construct operation : builtin_split
+</span><span id="__span-38-13"><a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>在 aneurysm.py 中的<code>export</code>函数中，将<code>with_onnx</code>参数改为<code>True</code>，</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="c1"># set model</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="c1"># initialize solver</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="n">model</span><span class="p">,</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="p">)</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    <span class="c1"># export model</span>
-</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">paddle.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputSpec</span>
-</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>
-</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>    <span class="n">input_spec</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>        <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">InputSpec</span><span class="p">([</span><span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">input_keys</span><span class="p">},</span>
-</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>    <span class="p">]</span>
-</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="hll">    <span class="n">solver</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">input_spec</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">INFER</span><span class="o">.</span><span class="n">export_path</span><span class="p">,</span> <span class="n">with_onnx</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>    <span class="c1"># set model</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>    <span class="c1"># initialize solver</span>
+</span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-39-7"><a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>        <span class="n">model</span><span class="p">,</span>
+</span><span id="__span-39-8"><a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+</span><span id="__span-39-9"><a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a>    <span class="p">)</span>
+</span><span id="__span-39-10"><a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a>    <span class="c1"># export model</span>
+</span><span id="__span-39-11"><a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">paddle.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputSpec</span>
+</span><span id="__span-39-12"><a id="__codelineno-39-12" name="__codelineno-39-12" href="#__codelineno-39-12"></a>
+</span><span id="__span-39-13"><a id="__codelineno-39-13" name="__codelineno-39-13" href="#__codelineno-39-13"></a>    <span class="n">input_spec</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-39-14"><a id="__codelineno-39-14" name="__codelineno-39-14" href="#__codelineno-39-14"></a>        <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">InputSpec</span><span class="p">([</span><span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">input_keys</span><span class="p">},</span>
+</span><span id="__span-39-15"><a id="__codelineno-39-15" name="__codelineno-39-15" href="#__codelineno-39-15"></a>    <span class="p">]</span>
+</span><span id="__span-39-16"><a id="__codelineno-39-16" name="__codelineno-39-16" href="#__codelineno-39-16"></a><span class="hll">    <span class="n">solver</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">input_spec</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">INFER</span><span class="o">.</span><span class="n">export_path</span><span class="p">,</span> <span class="n">with_onnx</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></span></code></pre></div>
 <p>然后执行模型导出命令。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span>
 </span></code></pre></div>
 <p>若导出成功，输出信息如下所示。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ppsci MESSAGE: Found /root/.paddlesci/weights/aneurysm_pretrained.pdparams already in /root/.paddlesci/weights, skip downloading.
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ppsci MESSAGE: Finish loading pretrained model from: /root/.paddlesci/weights/aneurysm_pretrained.pdparams
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>ppsci INFO: Using paddlepaddle 3.0.0 on device Place(gpu:0)
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>ppsci MESSAGE: Set to_static=False for computational optimization.
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>.venv/lib/python3.12/site-packages/paddle/jit/api.py:662: UserWarning: Found 'dict' in given outputs, the values will be returned in a sequence sorted in lexicographical order by their keys.
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>warnings.warn(
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
-</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
-</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
-</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
-</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
-</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
-</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>[Paddle2ONNX] PIR Program:
-</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>...
-</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>
-</span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
-</span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
-</span><span id="__span-22-18"><a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>[Paddle2ONNX] Getting paramas value name from pir::program successfully
-</span><span id="__span-22-19"><a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>...
-</span><span id="__span-22-20"><a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
-</span><span id="__span-22-21"><a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>ppsci MESSAGE: ONNX model has been exported to: ./inference/aneurysm.onnx
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>ppsci MESSAGE: Found /root/.paddlesci/weights/aneurysm_pretrained.pdparams already in /root/.paddlesci/weights, skip downloading.
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>ppsci MESSAGE: Finish loading pretrained model from: /root/.paddlesci/weights/aneurysm_pretrained.pdparams
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>ppsci INFO: Using paddlepaddle 3.0.0 on device Place(gpu:0)
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>ppsci MESSAGE: Set to_static=False for computational optimization.
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>.venv/lib/python3.12/site-packages/paddle/jit/api.py:662: UserWarning: Found 'dict' in given outputs, the values will be returned in a sequence sorted in lexicographical order by their keys.
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>warnings.warn(
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
+</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
+</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
+</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
+</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
+</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
+</span><span id="__span-41-13"><a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a>[Paddle2ONNX] PIR Program:
+</span><span id="__span-41-14"><a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a>...
+</span><span id="__span-41-15"><a id="__codelineno-41-15" name="__codelineno-41-15" href="#__codelineno-41-15"></a>
+</span><span id="__span-41-16"><a id="__codelineno-41-16" name="__codelineno-41-16" href="#__codelineno-41-16"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
+</span><span id="__span-41-17"><a id="__codelineno-41-17" name="__codelineno-41-17" href="#__codelineno-41-17"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
+</span><span id="__span-41-18"><a id="__codelineno-41-18" name="__codelineno-41-18" href="#__codelineno-41-18"></a>[Paddle2ONNX] Getting paramas value name from pir::program successfully
+</span><span id="__span-41-19"><a id="__codelineno-41-19" name="__codelineno-41-19" href="#__codelineno-41-19"></a>...
+</span><span id="__span-41-20"><a id="__codelineno-41-20" name="__codelineno-41-20" href="#__codelineno-41-20"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
+</span><span id="__span-41-21"><a id="__codelineno-41-21" name="__codelineno-41-21" href="#__codelineno-41-21"></a>ppsci MESSAGE: ONNX model has been exported to: ./inference/aneurysm.onnx
 </span></code></pre></div>
 </div>
 </div>
@@ -5939,53 +6206,53 @@
 </div>
 </div>
 </div>
-<h3 id="13">1.3 模型推理<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">动态图推理</label><label for="__tabbed_5_2">静态图推理</label></div>
+<h3 id="17">1.7 模型推理<a class="headerlink" href="#17" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">动态图推理</label><label for="__tabbed_12_2">静态图推理</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>若需使用训练完毕保存或下载得到的模型文件 <code>*.pdparams</code> 直接进行推理（预测），可以参考以下代码示例。</p>
 <ol>
 <li>
 <p>加载 <code>*.pdparams</code> 文件内的参数到模型中</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># 实例化一个输入为 (x,y,z) 三个维度上的坐标，输出为 (u,v,w) 三个维度上的速度的 model</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">((</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="s2">"tanh"</span><span class="p">)</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="c1"># 用该模型及其对应的预训练模型路径(或下载地址 url)两个参数初始化 solver</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="hll">    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-</span></span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrained.pdparams"</span><span class="p">,</span>
-</span></span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="p">)</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="c1"># 在 Solver(...) 中会自动从给定的 pretrained_model_path 加载(下载)参数并赋值给 model 的对应参数</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="c1"># 实例化一个输入为 (x,y,z) 三个维度上的坐标，输出为 (u,v,w) 三个维度上的速度的 model</span>
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">((</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="s2">"tanh"</span><span class="p">)</span>
+</span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>
+</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a><span class="c1"># 用该模型及其对应的预训练模型路径(或下载地址 url)两个参数初始化 solver</span>
+</span><span id="__span-42-8"><a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-42-9"><a id="__codelineno-42-9" name="__codelineno-42-9" href="#__codelineno-42-9"></a><span class="hll">    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+</span></span><span id="__span-42-10"><a id="__codelineno-42-10" name="__codelineno-42-10" href="#__codelineno-42-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrained.pdparams"</span><span class="p">,</span>
+</span></span><span id="__span-42-11"><a id="__codelineno-42-11" name="__codelineno-42-11" href="#__codelineno-42-11"></a><span class="p">)</span>
+</span><span id="__span-42-12"><a id="__codelineno-42-12" name="__codelineno-42-12" href="#__codelineno-42-12"></a><span class="c1"># 在 Solver(...) 中会自动从给定的 pretrained_model_path 加载(下载)参数并赋值给 model 的对应参数</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>准备好用于预测的输入数据，并以字典 <code>dict</code> 的方式传递给 <code>solver.predict</code>。</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">N</span> <span class="o">=</span> <span class="mi">100</span> <span class="c1"># 假设要预测100个样本的结果</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 输入数据x</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 输入数据y</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 输入数据z</span>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="n">input_dict</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    <span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
-</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span>
-</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>    <span class="s2">"z"</span><span class="p">:</span> <span class="n">z</span><span class="p">,</span>
-</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="p">}</span>
-</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>
-</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="hll"><span class="n">output_dict</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
-</span></span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="hll">    <span class="n">input_dict</span><span class="p">,</span>
-</span></span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="hll">    <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="c1"># 推理时的 batch_size</span>
-</span></span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a><span class="hll">    <span class="n">return_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># 返回结果是否转换为 numpy</span>
-</span></span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="hll"><span class="p">)</span>
-</span></span><span id="__span-24-17"><a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>
-</span><span id="__span-24-18"><a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="c1"># output_dict 预测结果同样以字典的形式保存在 output_dict 中，其具体内容如下</span>
-</span><span id="__span-24-19"><a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">output_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-</span><span id="__span-24-20"><a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-24-21"><a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a><span class="c1"># "u": (100, 1)</span>
-</span><span id="__span-24-22"><a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a><span class="c1"># "v": (100, 1)</span>
-</span><span id="__span-24-23"><a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a><span class="c1"># "w": (100, 1)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">N</span> <span class="o">=</span> <span class="mi">100</span> <span class="c1"># 假设要预测100个样本的结果</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 输入数据x</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 输入数据y</span>
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># 输入数据z</span>
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a><span class="n">input_dict</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>    <span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
+</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a>    <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span>
+</span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9" href="#__codelineno-43-9"></a>    <span class="s2">"z"</span><span class="p">:</span> <span class="n">z</span><span class="p">,</span>
+</span><span id="__span-43-10"><a id="__codelineno-43-10" name="__codelineno-43-10" href="#__codelineno-43-10"></a><span class="p">}</span>
+</span><span id="__span-43-11"><a id="__codelineno-43-11" name="__codelineno-43-11" href="#__codelineno-43-11"></a>
+</span><span id="__span-43-12"><a id="__codelineno-43-12" name="__codelineno-43-12" href="#__codelineno-43-12"></a><span class="hll"><span class="n">output_dict</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
+</span></span><span id="__span-43-13"><a id="__codelineno-43-13" name="__codelineno-43-13" href="#__codelineno-43-13"></a><span class="hll">    <span class="n">input_dict</span><span class="p">,</span>
+</span></span><span id="__span-43-14"><a id="__codelineno-43-14" name="__codelineno-43-14" href="#__codelineno-43-14"></a><span class="hll">    <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="c1"># 推理时的 batch_size</span>
+</span></span><span id="__span-43-15"><a id="__codelineno-43-15" name="__codelineno-43-15" href="#__codelineno-43-15"></a><span class="hll">    <span class="n">return_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># 返回结果是否转换为 numpy</span>
+</span></span><span id="__span-43-16"><a id="__codelineno-43-16" name="__codelineno-43-16" href="#__codelineno-43-16"></a><span class="hll"><span class="p">)</span>
+</span></span><span id="__span-43-17"><a id="__codelineno-43-17" name="__codelineno-43-17" href="#__codelineno-43-17"></a>
+</span><span id="__span-43-18"><a id="__codelineno-43-18" name="__codelineno-43-18" href="#__codelineno-43-18"></a><span class="c1"># output_dict 预测结果同样以字典的形式保存在 output_dict 中，其具体内容如下</span>
+</span><span id="__span-43-19"><a id="__codelineno-43-19" name="__codelineno-43-19" href="#__codelineno-43-19"></a><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">output_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-43-20"><a id="__codelineno-43-20" name="__codelineno-43-20" href="#__codelineno-43-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-43-21"><a id="__codelineno-43-21" name="__codelineno-43-21" href="#__codelineno-43-21"></a><span class="c1"># "u": (100, 1)</span>
+</span><span id="__span-43-22"><a id="__codelineno-43-22" name="__codelineno-43-22" href="#__codelineno-43-22"></a><span class="c1"># "v": (100, 1)</span>
+</span><span id="__span-43-23"><a id="__codelineno-43-23" name="__codelineno-43-23" href="#__codelineno-43-23"></a><span class="c1"># "w": (100, 1)</span>
 </span></code></pre></div>
 </li>
 </ol>
@@ -5998,23 +6265,27 @@
 <p class="admonition-title">Warning</p>
 <p>少数案例尚未支持导出、推理功能，因此对应文档中未给出导出、推理命令。</p>
 </div>
-<p>首先需参考 <a href="#12">1.2 模型导出</a> 章节，从 <code>*.pdparams</code> 文件导出 <code>*.json</code>, <code>*.pdiparams</code> 两个文件。</p>
+<p>首先需参考 <a href="#16">1.6 模型导出</a> 章节，从 <code>*.pdparams</code> 文件导出 <code>*.json</code>, <code>*.pdiparams</code> 两个文件。</p>
 <p>以 <a href=".././examples/aneurysm/">Aneurysm</a> 案例为例，假设导出后的模型文件以 <code>./inference/aneurysm.*</code> 的形式保存，则推理代码示例如下。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># linux</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>wget<span class="w"> </span>-c<span class="w"> </span>https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># windows</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1"># curl https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar -o aneurysm_dataset.tar</span>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1"># unzip it</span>
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>tar<span class="w"> </span>-xvf<span class="w"> </span>aneurysm_dataset.tar
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="c1"># linux</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>wget<span class="w"> </span>-c<span class="w"> </span>https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="c1"># windows</span>
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="c1"># curl https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar -o aneurysm_dataset.tar</span>
+</span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a><span class="c1"># unzip it</span>
+</span><span id="__span-44-6"><a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>tar<span class="w"> </span>-xvf<span class="w"> </span>aneurysm_dataset.tar
+</span><span id="__span-44-7"><a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer
 </span></code></pre></div>
 <p>输出信息如下：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>...
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>...
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>ppsci INFO: Predicting batch 2880/2894
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>ppsci INFO: Predicting batch 2894/2894
-</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>ppsci MESSAGE: Visualization result is saved to: ./aneurysm_pred.vtu
+<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>...
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>...
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>ppsci INFO: Predicting batch 2880/2894
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a>ppsci INFO: Predicting batch 2894/2894
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a>ppsci MESSAGE: Visualization result is saved to: ./aneurysm_pred.vtu
 </span></code></pre></div>
+<details class="example" open="open">
+<summary>终端演示：模型导出与静态图推理</summary>
+<p><div class="asciinema-cast" data-cast="export_infer.cast" data-poster="npt:0:24"></div></p>
+</details>
 <details class="note">
 <summary>使用不同的推理配置</summary>
 <p>PaddleScience 提供了多种推理配置组合，可通过命令行进行组合，目前支持的推理配置如下：</p>
@@ -6057,20 +6328,20 @@
 </tbody>
 </table>
 <p>接下来以 aneurysm 案例和 Linux x86_64 + TensorRT 8.6 GA + CUDA 11.6 软硬件环境为例，介绍如何使用不同的推理配置。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:4"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><input id="__tabbed_6_4" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">使用 Paddle 原生推理</label><label for="__tabbed_6_2">使用 TensorRT 推理</label><label for="__tabbed_6_3">使用 ONNX 推理</label><label for="__tabbed_6_4">使用 oneDNN 推理</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:4"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><input id="__tabbed_13_3" name="__tabbed_13" type="radio" /><input id="__tabbed_13_4" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">使用 Paddle 原生推理</label><label for="__tabbed_13_2">使用 TensorRT 推理</label><label for="__tabbed_13_3">使用 ONNX 推理</label><label for="__tabbed_13_4">使用 oneDNN 推理</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Paddle 提供了原生推理功能，支持 CPU 和 GPU。</p>
 <p>运行以下命令进行推理：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># CPU</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
-</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="c1"># GPU</span>
-</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="c1"># CPU</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
+</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>
+</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a><span class="c1"># GPU</span>
+</span><span id="__span-46-7"><a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6082,40 +6353,40 @@
 </li>
 <li>
 <p>在解压完毕的文件中，找到 <code>libnvinfer.so</code> 文件所在的目录，将其加入到 <code>LD_LIBRARY_PATH</code> 环境变量中。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nv">TRT_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>find<span class="w"> </span><span class="nv">$TRT_PATH</span><span class="w"> </span>-name<span class="w"> </span>libnvinfer.so
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="c1"># /PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/libnvinfer.so   &lt;---- use this path</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/:<span class="nv">$LD_LIBRARY_PATH</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="nv">TRT_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>find<span class="w"> </span><span class="nv">$TRT_PATH</span><span class="w"> </span>-name<span class="w"> </span>libnvinfer.so
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a><span class="c1"># /PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/libnvinfer.so   &lt;---- use this path</span>
+</span><span id="__span-47-5"><a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/:<span class="nv">$LD_LIBRARY_PATH</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>[可选] 确保安装了带有 TensorRT 推理功能的 PaddlePaddle。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">pip 安装</label><label for="__tabbed_7_2">源码编译</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">pip 安装</label><label for="__tabbed_14_2">源码编译</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># cuda 11.8</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu118/
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="c1"># cuda 12.3</span>
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu123/
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="c1"># cuda 11.8</span>
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu118/
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="c1"># cuda 12.3</span>
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu123/
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PaddlePaddle/Paddle.git<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Paddle/
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>cmake<span class="w"> </span>..<span class="w"> </span>-DPY_VERSION<span class="o">=</span><span class="m">3</span>.12<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span>-DPYTHON_EXECUTABLE<span class="o">=</span><span class="k">$(</span>which<span class="w"> </span>python3<span class="k">)</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">    </span>-DWITH_GPU<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">    </span>-DWITH_DISTRIBUTE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">    </span>-DWITH_TESTING<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">    </span>-DPYTHON_INCLUDE_DIR<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_path('include'))"</span><span class="k">)</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="hll"><span class="w">    </span>-DPYTHON_LIBRARY<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_config_var('LIBDIR'))"</span><span class="k">)</span>/libpython3.so<span class="w"> </span><span class="se">\</span>
-</span></span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="hll"><span class="w">    </span>-DWITH_TENSORRT<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span></span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">    </span>-DTENSORRT_ROOT<span class="o">=</span><span class="nv">$TRT_PATH</span>
-</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a>
-</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>pip<span class="w"> </span>install<span class="w"> </span>python/dist/paddlepaddle_gpu-0.0.0-cp*
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PaddlePaddle/Paddle.git<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Paddle/
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>cmake<span class="w"> </span>..<span class="w"> </span>-DPY_VERSION<span class="o">=</span><span class="m">3</span>.12<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a><span class="w">    </span>-DPYTHON_EXECUTABLE<span class="o">=</span><span class="k">$(</span>which<span class="w"> </span>python3<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a><span class="w">    </span>-DWITH_GPU<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-7"><a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a><span class="w">    </span>-DWITH_DISTRIBUTE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-8"><a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a><span class="w">    </span>-DWITH_TESTING<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-9"><a id="__codelineno-49-9" name="__codelineno-49-9" href="#__codelineno-49-9"></a><span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-10"><a id="__codelineno-49-10" name="__codelineno-49-10" href="#__codelineno-49-10"></a><span class="w">    </span>-DPYTHON_INCLUDE_DIR<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_path('include'))"</span><span class="k">)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-11"><a id="__codelineno-49-11" name="__codelineno-49-11" href="#__codelineno-49-11"></a><span class="hll"><span class="w">    </span>-DPYTHON_LIBRARY<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_config_var('LIBDIR'))"</span><span class="k">)</span>/libpython3.so<span class="w"> </span><span class="se">\</span>
+</span></span><span id="__span-49-12"><a id="__codelineno-49-12" name="__codelineno-49-12" href="#__codelineno-49-12"></a><span class="hll"><span class="w">    </span>-DWITH_TENSORRT<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span></span><span id="__span-49-13"><a id="__codelineno-49-13" name="__codelineno-49-13" href="#__codelineno-49-13"></a><span class="w">    </span>-DTENSORRT_ROOT<span class="o">=</span><span class="nv">$TRT_PATH</span>
+</span><span id="__span-49-14"><a id="__codelineno-49-14" name="__codelineno-49-14" href="#__codelineno-49-14"></a>
+</span><span id="__span-49-15"><a id="__codelineno-49-15" name="__codelineno-49-15" href="#__codelineno-49-15"></a>pip<span class="w"> </span>install<span class="w"> </span>python/dist/paddlepaddle_gpu-0.0.0-cp*
 </span></code></pre></div>
 </div>
 </div>
@@ -6123,42 +6394,42 @@
 </li>
 <li>
 <p>运行 <code>aneurysm.py</code> 的推理功能，同时指定推理引擎为 TensorRT。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># 运行前需设置指定GPU，否则可能无法启动 TensorRT</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">    </span>INFER.engine<span class="o">=</span>tensorrt<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">    </span>INFER.min_subgraph_size<span class="o">=</span><span class="m">5</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="c1"># 运行前需设置指定GPU，否则可能无法启动 TensorRT</span>
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-50-6"><a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a><span class="w">    </span>INFER.engine<span class="o">=</span>tensorrt<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-50-7"><a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a><span class="w">    </span>INFER.min_subgraph_size<span class="o">=</span><span class="m">5</span>
 </span></code></pre></div>
 </li>
 </ol>
 </div>
 <div class="tabbed-block">
 <p>ONNX 是微软开源的深度学习推理框架，PaddleScience 支持了 ONNX 推理功能。</p>
-<p>首先按照 <a href="#12">1.2 模型导出</a> 中的 "ONNX" 标签页将 <code>*.json</code> 和 <code>*.pdiparams</code> 转换为 <code>*.onnx</code> 文件，
+<p>首先按照 <a href="#16">1.6 模型导出</a> 中的 "ONNX" 标签页将 <code>*.json</code> 和 <code>*.pdiparams</code> 转换为 <code>*.onnx</code> 文件，
 然后根据硬件环境，安装 CPU 或 GPU 版的 onnxruntime：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime<span class="w">  </span><span class="c1"># CPU</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime-gpu<span class="w">  </span><span class="c1"># GPU</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime<span class="w">  </span><span class="c1"># CPU</span>
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime-gpu<span class="w">  </span><span class="c1"># GPU</span>
 </span></code></pre></div>
 <p>最后运行以下命令进行推理：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># CPU</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="c1"># GPU</span>
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="c1"># CPU</span>
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
+</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>
+</span><span id="__span-52-6"><a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a><span class="c1"># GPU</span>
+</span><span id="__span-52-7"><a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-8"><a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-9"><a id="__codelineno-52-9" name="__codelineno-52-9" href="#__codelineno-52-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>oneDNN 是英特尔推出的高性能推理引擎，适用于 CPU 推理加速，PaddleScience 支持了 oneDNN 推理功能。</p>
 <p>运行以下命令进行推理：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onednn
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onednn
 </span></code></pre></div>
 </div>
 </div>
@@ -6228,265 +6499,6 @@
 </table>
 </div>
 </details>
-</div>
-</div>
-</div>
-<h3 id="14">1.4 断点续训<a class="headerlink" href="#14" title="Permanent link">&para;</a></h3>
-<p>在模型的日常训练中，可能存在机器故障或者用户手动操作而中断训练的情况，针对这种情况 PaddleScience 提供了断点继续训练的功能，即在训练时默认会保存<strong>最近一个训练完毕的 epoch</strong> 对应的各种参数到以下 6 个文件中：</p>
-<ol>
-<li><code>latest.pdparams</code>，该文件保存了神经网络模型的所有权重参数。</li>
-<li><code>latest.pdopt</code>，该文件保存了优化器（如 Adam 等一些带有动量记录功能的优化器）的所有参数。</li>
-<li><code>latest.pdeqn</code>，该文件保存了所有方程的参数，在一些逆问题中如果方程本身含有待估计（可学习）的参数，那么该文件就会保存这些参数。</li>
-<li><code>latest.pdstates</code>，该文件保存了 latest 对应 epoch 的所有评估指标以及 epoch 数。</li>
-<li><code>latest.pdscaler</code>（可选），在开启自动混合精度（AMP）功能时，该文件保存了 <code>GradScaler</code> 梯度缩放器内部的参数。</li>
-<li><code>latest.pddata</code>，该文件保存了数据读取状态：各训练 dataloader 的 pass 位置、采样器状态，以及未实现 <code>state_dict</code> 的数据集使用的全局 NumPy、random 随机数状态。续训时会先恢复这些状态，再从对应的数据位置继续读取。</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">数据状态恢复范围</p>
-<p><code>latest.pddata</code> 让续训从与不中断训练相同的数据位置继续，包括使用 <code>np.random</code> 生成每个 batch 的 PINN 数据集。<code>shuffle=True</code> 的采样器使用独立的随机数生成器，其状态会被保存和恢复。</p>
-<p>若 checkpoint 落在某个 dataloader 的 pass 中途（<code>TRAIN.iters_per_epoch</code> 小于 dataloader 长度时会出现），续训会重放该 pass 并跳过已读的 batch，batch 顺序与不中断训练一致。跳过时不会真正读取 map-style 数据集的 batch，因此这些 batch 内 <code>Dataset.__getitem__</code> 或 transform 中的随机操作不会被重放。若 iterable 数据集需要恢复自身状态，可实现 <code>state_dict</code> 和 <code>load_state_dict</code>。</p>
-<p><code>num_workers &gt; 0</code> 时，worker 进程中的数据集状态和随机性不会被保存。若数据读取依赖这些状态，续训后可能不一致。</p>
-<p>旧版本保存的 checkpoint 没有 <code>latest.pddata</code>，此时续训只恢复模型和优化器，数据仍从第一个 epoch 开始读取，与旧行为一致。</p>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_8_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.checkpoint_path</code> 为 <code>latest.*</code> 的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。也可以使用等价的短参数 <code>ckpt</code>。配置解析时会把 <code>ckpt</code> 插值到 <code>TRAIN.checkpoint_path</code>。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.checkpoint_path<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="c1"># or</span>
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">ckpt<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>只需要在 <code>Solver</code> 时指定 <code>checkpoint_path</code> 参数为 <code>latest.*</code> 的所在路径，即可自动载入上述的几个文件，并从 <code>latest</code> 中记录的 epoch 开始继续训练。</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="o">...</span>
-</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>
-</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-36-7"><a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a><span class="hll">    <span class="n">checkpoint_path</span><span class="o">=</span><span class="s2">"/path/to/latest"</span>
-</span></span><span id="__span-36-8"><a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">路径填写注意事项</p>
-<p>此处只需将路径填写到 "latest" 为止即可，不需要加上其后缀，程序会根据 "/path/to/latest"，自动补充不同文件对应的后缀名来加载 <code>latest.pdparams</code>、<code>latest.pdopt</code> 等文件。</p>
-</div>
-<h3 id="15">1.5 迁移学习<a class="headerlink" href="#15" title="Permanent link">&para;</a></h3>
-<p>迁移学习是一种广泛使用、低成本提高模型精度的训练方式。在 PaddleScience 中，可以通过在 <code>model</code> 实例化完毕之后，手动为其载入预训练模型权重后开始微调训练；也可以调用 <code>Solver.finetune</code> 接口并指定 <code>pretrained_model_path</code> 参数，自动载入预训练模型权重并开始微调训练。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:3"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><input id="__tabbed_9_3" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_9_2">方式2: 手动载入预训练模型</label><label for="__tabbed_9_3">方式3: 调用 <code>Solver.finetune</code> 接口</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>TRAIN.pretrained_model_path</code> 为预训练权重的所在路径（建议用<code>\'</code>包裹），再执行即可，免去修改案例代码。也可以使用等价的短参数 <code>pretrain</code>。配置解析时会把 <code>pretrain</code> 插值到 <code>TRAIN/EVAL/INFER</code> 的 <code>pretrained_model_path</code>。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="c1"># or</span>
-</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">pretrain<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ppsci.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_load</span>
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>
-</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="o">...</span>
-</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="o">...</span>
-</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>
-</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="hll"><span class="n">save_load</span><span class="o">.</span><span class="n">load_pretrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
-</span></span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="p">)</span>
-</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-</span></span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>
-</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>
-</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="o">...</span>
-</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="o">...</span>
-</span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>
-</span><span id="__span-39-7"><a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-39-8"><a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-39-9"><a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-39-10"><a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a><span class="p">)</span>
-</span><span id="__span-39-11"><a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">finetune</span><span class="p">(</span><span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
-</span></span></code></pre></div>
-</div>
-</div>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">迁移学习建议</p>
-<p>在迁移学习时，相对于完全随机初始化的参数而言，载入的预训练模型权重参数是一个较好的初始化状态，因此不需要使用太大的学习率，而可以将学习率适当调小 2~10 倍以获得更稳定的训练过程和更好的精度。</p>
-</div>
-<h3 id="16">1.6 模型评估<a class="headerlink" href="#16" title="Permanent link">&para;</a></h3>
-<p>当模型训练完毕之后，如果想手动对某一个模型权重文件，评估其在数据集上的精度，则可以选择下面的几种方式之一进行评估。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_10_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以通过命令行指定 <code>EVAL.pretrained_model_path</code> 为待评估模型权重的所在路径（建议用<code>\'</code>包裹），并指定模式为<code>eval</code>后，执行评估命令即可，免去修改案例代码。也可以使用等价的短参数 <code>pretrain</code>，配置解析时会把 <code>pretrain</code> 插值到 <code>EVAL.pretrained_model_path</code>。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span>EVAL.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="c1"># or</span>
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span><span class="nv">pretrain</span><span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>在 <code>Solver</code> 实例化时指定参数 <code>pretrained_model_path</code> 为该权重文件的路径，然后调用 <code>Solver.eval()</code> 即可。</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci.utils</span>
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>
-</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="o">...</span>
-</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="o">...</span>
-</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>
-</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/model"</span>
-</span></span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a><span class="p">)</span>
-</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a><span class="n">solver</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<h3 id="17">1.7 实验可视化<a class="headerlink" href="#17" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="11:3"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><input id="__tabbed_11_3" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">TensorBoardX</label><label for="__tabbed_11_2">VisualDL</label><label for="__tabbed_11_3">WandB</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><a href="https://github.com/lanpa/tensorboardX">TensorBoardX</a> 是基于 TensorBoard 编写可视化分析工具，以丰富的图表呈现训练参数变化趋势、数据样本、模型结构、PR曲线、ROC曲线、高维数据分布等。帮助用户清晰直观地理解深度学习模型训练过程及模型结构，进而实现高效的模型调优。</p>
-<p>PaddleScience 支持使用 TensorBoardX 记录训练过程中的基础实验数据，包括 train/eval loss，eval metric，learning rate 等基本信息，可按如下步骤使用该功能。</p>
-<ol>
-<li>
-<p>安装 Tensorboard 和 TensorBoardX</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>pip<span class="w"> </span>install<span class="w"> </span>tensorboard<span class="w"> </span>tensorboardX
-</span></code></pre></div>
-</li>
-<li>
-<p>在案例中启用 tensorboardX</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_12_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>use_tbd</code>，再执行即可，免去修改案例代码。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_tbd<span class="o">=</span>True</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="hll">    <span class="n">use_tbd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-</li>
-<li>
-<p>可视化记录数据</p>
-<p>根据上述步骤，在训练时 TensorBoardX 会自动记录数据并保存到 <code>${solver.output_dir}/tensorboard</code> 目录下，具体所在路径在实例化 <code>Solver</code> 时，会自动打印在终端中，如下所示。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>ppsci MESSAGE: TensorboardX tool is enabled for logging, you can view it by running:
-</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="hll">tensorboard --logdir outputs_VIV/2024-01-01/08-00-00/tensorboard
-</span></span></code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>也可以输入 <code>tensorboard --logdir ./outputs_VIV</code>，一次性在网页上展示 <code>outputs_VIV</code> 目录下所有训练记录，便于对比。</p>
-</div>
-<p>在终端里输入上述可视化命令，并用浏览器进入 TensorBoardX 给出的可视化地址，即可在浏览器内查看记录的数据，如下图所示。</p>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG"><img alt="tensorboardx_preview" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG" /></a></p>
-</li>
-</ol>
-</div>
-<div class="tabbed-block">
-<p><a href="https://www.paddlepaddle.org.cn/paddle/visualdl">VisualDL</a> 是飞桨推出的可视化分析工具，以丰富的图表呈现训练参数变化趋势、数据样本、模型结构、PR曲线、ROC曲线、高维数据分布等。帮助用户清晰直观地理解深度学习模型训练过程及模型结构，进而实现高效的模型调优。</p>
-<p>PaddleScience 支持使用 VisualDL 记录训练过程中的基础实验数据，包括 train/eval loss，eval metric，learning rate 等基本信息，可按如下步骤使用该功能。</p>
-<ol>
-<li>
-<p>安装 VisualDL</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>visualdl
-</span></code></pre></div>
-</li>
-<li>
-<p>在案例中启用 visualDL</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_13_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>use_vdl</code>，再执行即可，免去修改案例代码。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_vdl<span class="o">=</span>True</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="hll">    <span class="n">use_vdl</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-</li>
-<li>
-<p>可视化记录数据</p>
-<p>根据上述步骤，在训练时 VisualDL 会自动记录数据并保存到 <code>${solver.output_dir}/vdl</code> 目录下，具体所在路径在实例化 <code>Solver</code> 时，会自动打印在终端中，如下所示。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>Please NOTE: device: 0, GPU Compute Capability: 7.0, Driver API Version: 11.8, Runtime API Version: 11.6
-</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>device: 0, cuDNN Version: 8.4.
-</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>ppsci INFO: VisualDL tool enabled for logging, you can view it by running:
-</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a><span class="hll">visualdl --logdir outputs_darcy2d/2023-10-08/10-00-00/TRAIN.epochs=400/vdl --port 8080
-</span></span></code></pre></div>
-<p>在终端里输入上述可视化命令，并用浏览器进入 VisualDL 给出的可视化地址，即可在浏览器内查看记录的数据，如下图所示。</p>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png"><img alt="visualdl_record" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png" /></a></p>
-</li>
-</ol>
-</div>
-<div class="tabbed-block">
-<p><a href="https://wandb.ai/">WandB</a> 是一个第三方实验记录工具，能在记录实验数据的同时将数据上传到用户的私人账户上，防止实验记录丢失。</p>
-<p>PaddleScience 支持使用 WandB 记录基本的实验数据，包括 train/eval loss，eval metric，learning rate 等基本信息，可按如下步骤使用该功能</p>
-<ol>
-<li>
-<p>安装 wandb</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>pip<span class="w"> </span>install<span class="w"> </span>wandb
-</span></code></pre></div>
-</li>
-<li>
-<p>注册 wandb 并在终端登录</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="c1"># 登录 wandb 获取 API key</span>
-</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>wandb<span class="w"> </span>login
-</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="c1"># 根据 login 提示，输入 API key 并回车确认</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>在案例中启用 wandb</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">方式1: 命令行指定[推荐]</label><label for="__tabbed_14_2">方式2: 修改代码</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>若在案例代码中，为 <code>Solver</code> 构建时传递了 <code>cfg</code> 参数，则可以在训练命令后指定 <code>use_wandb</code>，再执行即可，免去修改案例代码。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_wandb<span class="o">=</span>True</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="hll">    <span class="n">use_wandb</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="hll">    <span class="n">wandb_config</span><span class="o">=</span><span class="p">{</span>
-</span></span><span id="__span-53-5"><a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a><span class="hll">        <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"PaddleScience"</span><span class="p">,</span>
-</span></span><span id="__span-53-6"><a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a><span class="hll">        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Laplace2D"</span><span class="p">,</span>
-</span></span><span id="__span-53-7"><a id="__codelineno-53-7" name="__codelineno-53-7" href="#__codelineno-53-7"></a><span class="hll">        <span class="s2">"dir"</span><span class="p">:</span> <span class="n">OUTPUT_DIR</span><span class="p">,</span>
-</span></span><span id="__span-53-8"><a id="__codelineno-53-8" name="__codelineno-53-8" href="#__codelineno-53-8"></a><span class="hll">    <span class="p">},</span>
-</span></span><span id="__span-53-9"><a id="__codelineno-53-9" name="__codelineno-53-9" href="#__codelineno-53-9"></a>    <span class="o">...</span>
-</span><span id="__span-53-10"><a id="__codelineno-53-10" name="__codelineno-53-10" href="#__codelineno-53-10"></a><span class="p">)</span>
-</span><span id="__span-53-11"><a id="__codelineno-53-11" name="__codelineno-53-11" href="#__codelineno-53-11"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<p>如上述代码所示，指定 <code>use_wandb=True</code>，并且设置 <code>wandb_config</code> 配置字典中的 <code>project</code>、<code>name</code>、<code>dir</code> 三个字段，然后启动训练即可。训练过程会实时上传记录数据至 wandb 服务器，训练结束后可以进入终端打印的预览地址在网页端查看完整训练记录曲线。</p>
-<div class="admonition warning">
-<p class="admonition-title">注意</p>
-<p>由于每次调用 <code>wandb.log</code> 会使得其自带的计数器 <code>Step</code> 自增 1，因此在 wandb 的网站上查看训练记录时，需要手动更改 x 轴的单位为 <code>step</code>(全小写)，如下所示。</p>
-<p>否则默认单位为 wandb 自带的 <code>Step</code> (S大写) 字段，会导致显示步数比实际步数多几倍。
-<a class="glightbox" data-type="image" href="../images/overview/wandb_step.JPG"><img alt="wandb_step settings" src="../images/overview/wandb_step.JPG" /></a></p>
-</div>
-</li>
-</ol>
 </div>
 </div>
 </div>
@@ -7045,6 +7057,10 @@
 </tbody>
 </table>
 <p>单步耗时取首个 iter 之后全部训练日志的 <code>batch_cost</code> 中位数，训练阶段总耗时为从第一条到最后一条训练日志的墙钟时间。</p>
+<details class="example" open="open">
+<summary>终端演示：动态图与 cinn + jet + CUDA Graph 对比</summary>
+<p><div class="asciinema-cast" data-cast="train_accel_gpinn.cast" data-speed="1.5" data-poster="npt:0:39"></div></p>
+</details>
 <p>从中可以看到：</p>
 <ul>
 <li><strong>CUDA Graph 在两种模式下都带来显著提速。</strong> 在动态图上叠加后单步提速 7.67 倍，在 <code>cinn + jet</code> 上叠加后仍有 3.53 倍，三者同时开启时相对动态图累计提速 25.79 倍。</li>
@@ -7378,6 +7394,10 @@
 </span><span id="__span-81-18"><a id="__codelineno-81-18" name="__codelineno-81-18" href="#__codelineno-81-18"></a>    ...
 </span><span id="__span-81-19"><a id="__codelineno-81-19" name="__codelineno-81-19" href="#__codelineno-81-19"></a>    ...
 </span></code></pre></div>
+<details class="example" open="open">
+<summary>终端演示：Nsight Systems 性能分析</summary>
+<p><div class="asciinema-cast" data-cast="nsys_profile.cast" data-poster="npt:0:11"></div></p>
+</details>
 </li>
 </ol>
 </div>
@@ -7397,6 +7417,10 @@
 <p>使用 Perfetto 打开 trace 文件：访问 <a href="https://ui.perfetto.dev/">https://ui.perfetto.dev/</a>，点击 Open trace file 选择导出的 <code>.paddle_trace.json</code> 文件。</p>
 </li>
 </ol>
+<details class="example" open="open">
+<summary>终端演示：Paddle Profiler 性能分析</summary>
+<p><div class="asciinema-cast" data-cast="paddle_profiler.cast" data-poster="npt:0:12"></div></p>
+</details>
 </div>
 </div>
 </div>
@@ -7518,6 +7542,8 @@
         <script src="../javascripts/mathjax.js"></script>
       
         <script src="../javascripts/contributors.js"></script>
+      
+        <script src="../javascripts/asciinema.js"></script>
       
     
   </body>

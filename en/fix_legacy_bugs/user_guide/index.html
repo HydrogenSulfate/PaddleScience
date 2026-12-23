@@ -4953,10 +4953,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-model-export" class="md-nav__link">
+  <a href="#12-resume-training-from-breakpoint" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.2 Model Export
+        1.2 Resume Training from Breakpoint
       </span>
     </span>
   </a>
@@ -4964,10 +4964,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-model-inference" class="md-nav__link">
+  <a href="#13-transfer-learning" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.3 Model Inference
+        1.3 Transfer Learning
       </span>
     </span>
   </a>
@@ -4975,10 +4975,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14-resume-training-from-breakpoint" class="md-nav__link">
+  <a href="#14-model-evaluation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.4 Resume Training from Breakpoint
+        1.4 Model Evaluation
       </span>
     </span>
   </a>
@@ -4986,10 +4986,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#15-transfer-learning" class="md-nav__link">
+  <a href="#15-experiment-visualization" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.5 Transfer Learning
+        1.5 Experiment Visualization⭐
       </span>
     </span>
   </a>
@@ -4997,10 +4997,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#16-model-evaluation" class="md-nav__link">
+  <a href="#16-model-export" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.6 Model Evaluation
+        1.6 Model Export
       </span>
     </span>
   </a>
@@ -5008,10 +5008,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#17-experiment-visualization" class="md-nav__link">
+  <a href="#17-model-inference" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.7 Experiment Visualization⭐
+        1.7 Model Inference
       </span>
     </span>
   </a>
@@ -5363,10 +5363,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-model-export" class="md-nav__link">
+  <a href="#12-resume-training-from-breakpoint" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.2 Model Export
+        1.2 Resume Training from Breakpoint
       </span>
     </span>
   </a>
@@ -5374,10 +5374,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-model-inference" class="md-nav__link">
+  <a href="#13-transfer-learning" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.3 Model Inference
+        1.3 Transfer Learning
       </span>
     </span>
   </a>
@@ -5385,10 +5385,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14-resume-training-from-breakpoint" class="md-nav__link">
+  <a href="#14-model-evaluation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.4 Resume Training from Breakpoint
+        1.4 Model Evaluation
       </span>
     </span>
   </a>
@@ -5396,10 +5396,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#15-transfer-learning" class="md-nav__link">
+  <a href="#15-experiment-visualization" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.5 Transfer Learning
+        1.5 Experiment Visualization⭐
       </span>
     </span>
   </a>
@@ -5407,10 +5407,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#16-model-evaluation" class="md-nav__link">
+  <a href="#16-model-export" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.6 Model Evaluation
+        1.6 Model Export
       </span>
     </span>
   </a>
@@ -5418,10 +5418,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#17-experiment-visualization" class="md-nav__link">
+  <a href="#17-model-inference" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1.7 Experiment Visualization⭐
+        1.7 Model Inference
       </span>
     </span>
   </a>
@@ -5645,6 +5645,10 @@
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>...
 </span></code></pre></div>
 <p>After enabling this function, the system will record more detailed code version information in the log and automatically save the snapshot of the current code modification difference to <code>output_dir/code_snapshot/*.diff</code>. When needed, you can use the <code>git apply</code> command to restore the code to the state at the time of the corresponding snapshot.</p>
+<details class="example" open="open">
+<summary>Terminal Demo: Code Snapshot (<code>trace=True</code>)</summary>
+<p><div class="asciinema-cast" data-cast="hydra_trace.cast" data-poster="npt:0:17"></div></p>
+</details>
 <div class="admonition warning">
 <p class="admonition-title">Precautions</p>
 <ul>
@@ -5797,6 +5801,10 @@
 <li>This folder is automatically created by the program at runtime according to the running time (Coordinated Universal Time, UTC), here indicating 04:01:52</li>
 <li>This folder is a total configuration directory additionally generated in multirun mode, mainly used to save multirun.yaml, in which the <code>hydra.overrides.task</code> field records the original configuration used to combine different running parameters.</li>
 </ol>
+<details class="example" open="open">
+<summary>Terminal Demo: Multirun Serial Experiments (<code>-m</code>)</summary>
+<p><div class="asciinema-cast" data-cast="hydra_multirun.cast" data-poster="npt:0:14"></div></p>
+</details>
 </div>
 <div class="tabbed-block">
 <p>If you have multiple computing devices on your machine, you can use the <code>hydra-joblib-launcher</code> plugin to implement parallel experiments and improve experimental efficiency.</p>
@@ -5822,8 +5830,267 @@
 </div>
 </div>
 </div>
-<h3 id="12-model-export">1.2 Model Export<a class="headerlink" href="#12-model-export" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Paddle</label><label for="__tabbed_3_2">ONNX</label></div>
+<h3 id="12-resume-training-from-breakpoint">1.2 Resume Training from Breakpoint<a class="headerlink" href="#12-resume-training-from-breakpoint" title="Permanent link">&para;</a></h3>
+<p>In the daily training of models, there may be cases where training is interrupted due to machine failure or user manual operation. For this situation, PaddleScience provides the function of resuming training from a breakpoint, that is, various parameters corresponding to the <strong>last trained epoch</strong> will be saved to the following 6 files by default during training:</p>
+<ol>
+<li><code>latest.pdparams</code>, this file saves all weight parameters of the neural network model.</li>
+<li><code>latest.pdopt</code>, this file saves all parameters of the optimizer (such as Adam and other optimizers with momentum recording functions).</li>
+<li><code>latest.pdeqn</code>, this file saves the parameters of all equations. In some inverse problems, if the equation itself contains parameters to be estimated (learnable), then this file will save these parameters.</li>
+<li><code>latest.pdstates</code>, this file saves all evaluation metrics and epoch numbers corresponding to latest.</li>
+<li><code>latest.pdscaler</code> (optional), when the Automatic Mixed Precision (AMP) function is enabled, this file saves the parameters inside the <code>GradScaler</code> gradient scaler.</li>
+<li><code>latest.pddata</code>, this file saves the data-reading state: the pass position and sampler state of each training dataloader, and the global NumPy and random RNG states used by datasets that do not implement <code>state_dict</code>. A resumed run restores these states and continues from the corresponding data position.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Scope of the data state</p>
+<p><code>latest.pddata</code> makes a resumed run continue from the same data position as an uninterrupted run. This includes PINN datasets that generate each batch from <code>np.random</code>. A <code>shuffle=True</code> sampler uses its own random number generator, whose state is saved and restored.</p>
+<p>If the checkpoint falls in the middle of a dataloader pass, which happens when <code>TRAIN.iters_per_epoch</code> is smaller than the dataloader length, the resumed run replays that pass and skips the batches already read, so the batch order matches an uninterrupted run. Skipped batches are not fetched for map-style datasets, so random operations inside their <code>Dataset.__getitem__</code> or transforms are not replayed. An iterable dataset can implement <code>state_dict</code> and <code>load_state_dict</code> to restore its own state.</p>
+<p>When <code>num_workers &gt; 0</code>, dataset state and randomness inside worker processes are not saved. If data reading depends on them, a resumed run may differ.</p>
+<p>Checkpoints from older versions have no <code>latest.pddata</code>. Resuming then restores only the model and optimizer, and data restarts from the first epoch, as before.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_3_2">Method 2: Modify Code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.checkpoint_path</code> as the path where <code>latest.*</code> is located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code. The shorter alias <code>ckpt</code> is equivalent and is interpolated into <code>TRAIN.checkpoint_path</code> during config parsing.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.checkpoint_path<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># or</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">ckpt<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Just specify the <code>checkpoint_path</code> parameter as the path where <code>latest.*</code> is located when instantiating <code>Solver</code>, and the above files can be automatically loaded, and training can be continued from the epoch recorded in <code>latest</code>.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="o">...</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="hll">    <span class="n">checkpoint_path</span><span class="o">=</span><span class="s2">"/path/to/latest"</span>
+</span></span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Path Filling Precautions</p>
+<p>Here you only need to fill in the path up to "latest", without adding its suffix. The program will automatically supplement the suffixes corresponding to different files according to "/path/to/latest" to load <code>latest.pdparams</code>, <code>latest.pdopt</code> and other files.</p>
+</div>
+<h3 id="13-transfer-learning">1.3 Transfer Learning<a class="headerlink" href="#13-transfer-learning" title="Permanent link">&para;</a></h3>
+<p>Transfer learning is a widely used and low-cost training method to improve model accuracy. In PaddleScience, you can manually load pre-trained model weights after <code>model</code> instantiation and start fine-tuning training; you can also call the <code>Solver.finetune</code> interface and specify the <code>pretrained_model_path</code> parameter to automatically load pre-trained model weights and start fine-tuning training.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_4_2">Method 2: Manually Load Pre-trained Model</label><label for="__tabbed_4_3">Method 3: Call <code>Solver.finetune</code> Interface</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.pretrained_model_path</code> as the path where pre-trained weights are located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code. The shorter alias <code>pretrain</code> is equivalent and is interpolated into the <code>pretrained_model_path</code> field during config parsing.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="c1"># or</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">pretrain<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ppsci.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_load</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="o">...</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="o">...</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="hll"><span class="n">save_load</span><span class="o">.</span><span class="n">load_pretrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
+</span></span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="p">)</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</span></span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="o">...</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="o">...</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="p">)</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">finetune</span><span class="p">(</span><span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
+</span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Transfer Learning Suggestions</p>
+<p>In transfer learning, compared with completely randomly initialized parameters, the loaded pre-trained model weight parameters are a better initialization state, so there is no need to use a too large learning rate. Instead, the learning rate can be appropriately reduced by 2~10 times to obtain a more stable training process and better accuracy.</p>
+</div>
+<h3 id="14-model-evaluation">1.4 Model Evaluation<a class="headerlink" href="#14-model-evaluation" title="Permanent link">&para;</a></h3>
+<p>After the model training is completed, if you want to manually evaluate the accuracy of a model weight file on the dataset, you can choose one of the following methods for evaluation.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_5_2">Method 2: Modify Code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>EVAL.pretrained_model_path</code> as the path where the model weights to be evaluated are located (recommended to wrap with <code>\'</code>) through the command line, and specify the mode as <code>eval</code>, then execute the evaluation command, avoiding modifying the case code. The shorter alias <code>pretrain</code> is equivalent and is interpolated into <code>EVAL.pretrained_model_path</code> during config parsing.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span>EVAL.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># or</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span><span class="nv">pretrain</span><span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Specify the parameter <code>pretrained_model_path</code> as the path of the weight file when instantiating <code>Solver</code>, and then call <code>Solver.eval()</code>.</p>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci.utils</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="o">...</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="o">...</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/model"</span>
+</span></span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="p">)</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="n">solver</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="15-experiment-visualization">1.5 Experiment Visualization⭐<a class="headerlink" href="#15-experiment-visualization" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">TensorBoardX</label><label for="__tabbed_6_2">VisualDL</label><label for="__tabbed_6_3">WandB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a href="https://github.com/lanpa/tensorboardX">TensorBoardX</a> is a visualization analysis tool written based on TensorBoard. It presents training parameter trends, data samples, model structures, PR curves, ROC curves, high-dimensional data distribution, etc., with rich charts. It helps users clearly and intuitively understand the deep learning model training process and model structure, thereby achieving efficient model tuning.</p>
+<p>PaddleScience supports using TensorBoardX to record basic experimental data during training, including train/eval loss, eval metric, learning rate and other basic information. You can use this function as follows.</p>
+<ol>
+<li>
+<p>Install Tensorboard and TensorBoardX</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>pip<span class="w"> </span>install<span class="w"> </span>tensorboard<span class="w"> </span>tensorboardX
+</span></code></pre></div>
+</li>
+<li>
+<p>Enable tensorboardX in the case</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_7_2">Method 2: Modify Code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>use_tbd</code> after the training command, and then execute it, avoiding modifying the case code.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_tbd<span class="o">=</span>True</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="hll">    <span class="n">use_tbd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Visualize Recorded Data</p>
+<p>According to the above steps, during training, TensorBoardX will automatically record data and save it to the <code>${solver.output_dir}/tensorboard</code> directory. The specific path will be automatically printed in the terminal when instantiating <code>Solver</code>, as shown below.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>ppsci MESSAGE: TensorboardX tool is enabled for logging, you can view it by running:
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="hll">tensorboard --logdir outputs_VIV/2024-01-01/08-00-00/tensorboard
+</span></span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can also enter <code>tensorboard --logdir ./outputs_VIV</code> to display all training records under the <code>outputs_VIV</code> directory on the webpage at once, facilitating comparison.</p>
+</div>
+<p>Enter the above visualization command in the terminal, and use a browser to enter the visualization address given by TensorBoardX, then you can view the recorded data in the browser, as shown in the figure below.</p>
+<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG"><img alt="tensorboardx_preview" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG" /></a></p>
+</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p><a href="https://www.paddlepaddle.org.cn/paddle/visualdl">VisualDL</a> is a visualization analysis tool launched by PaddlePaddle. It presents training parameter trends, data samples, model structures, PR curves, ROC curves, high-dimensional data distribution, etc., with rich charts. It helps users clearly and intuitively understand the deep learning model training process and model structure, thereby achieving efficient model tuning.</p>
+<p>PaddleScience supports using VisualDL to record basic experimental data during training, including train/eval loss, eval metric, learning rate and other basic information. You can use this function as follows.</p>
+<ol>
+<li>
+<p>Install VisualDL</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>visualdl
+</span></code></pre></div>
+</li>
+<li>
+<p>Enable visualDL in the case</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_8_2">Method 2: Modify Code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>use_vdl</code> after the training command, and then execute it, avoiding modifying the case code.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_vdl<span class="o">=</span>True</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="hll">    <span class="n">use_vdl</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Visualize Recorded Data</p>
+<p>According to the above steps, during training, VisualDL will automatically record data and save it to the <code>${solver.output_dir}/vdl</code> directory. The specific path will be automatically printed in the terminal when instantiating <code>Solver</code>, as shown below.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Please NOTE: device: 0, GPU Compute Capability: 7.0, Driver API Version: 11.8, Runtime API Version: 11.6
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>device: 0, cuDNN Version: 8.4.
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>ppsci INFO: VisualDL tool enabled for logging, you can view it by running:
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="hll">visualdl --logdir outputs_darcy2d/2023-10-08/10-00-00/TRAIN.epochs=400/vdl --port 8080
+</span></span></code></pre></div>
+<p>Enter the above visualization command in the terminal, and use a browser to enter the visualization address given by VisualDL, then you can view the recorded data in the browser, as shown in the figure below.</p>
+<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png"><img alt="visualdl_record" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png" /></a></p>
+</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p><a href="https://wandb.ai/">WandB</a> is a third-party experiment recording tool that can upload data to the user's private account while recording experimental data to prevent loss of experimental records.</p>
+<p>PaddleScience supports using WandB to record basic experimental data, including train/eval loss, eval metric, learning rate and other basic information. You can use this function as follows.</p>
+<ol>
+<li>
+<p>Install wandb</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>pip<span class="w"> </span>install<span class="w"> </span>wandb
+</span></code></pre></div>
+</li>
+<li>
+<p>Register wandb and log in at the terminal</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1"># Log in to wandb to get API key</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>wandb<span class="w"> </span>login
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="c1"># Follow the login prompt, enter the API key and press Enter to confirm</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Enable wandb in the case</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_9_2">Method 2: Modify Code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>use_wandb</code> after the training command, and then execute it, avoiding modifying the case code.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_wandb<span class="o">=</span>True</ins>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="hll">    <span class="n">use_wandb</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span></span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="hll">    <span class="n">wandb_config</span><span class="o">=</span><span class="p">{</span>
+</span></span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="hll">        <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"PaddleScience"</span><span class="p">,</span>
+</span></span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="hll">        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Laplace2D"</span><span class="p">,</span>
+</span></span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="hll">        <span class="s2">"dir"</span><span class="p">:</span> <span class="n">OUTPUT_DIR</span><span class="p">,</span>
+</span></span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="hll">    <span class="p">},</span>
+</span></span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>    <span class="o">...</span>
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="p">)</span>
+</span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>As shown in the code above, specify <code>use_wandb=True</code>, set the <code>project</code>, <code>name</code>, and <code>dir</code> fields in the <code>wandb_config</code> configuration dictionary, and then start training. The training process will upload recorded data to the wandb server in real time. After training, you can enter the preview address printed in the terminal to view the complete training record curve on the web page.</p>
+<div class="admonition warning">
+<p class="admonition-title">Note</p>
+<p>Since each call to <code>wandb.log</code> increments its built-in counter <code>Step</code> by 1, when viewing training records on the wandb website, you need to manually change the unit of the x-axis to <code>step</code> (all lowercase), as shown below.</p>
+<p>Otherwise, the default unit is the <code>Step</code> (uppercase S) field built into wandb, which will cause the displayed steps to be several times more than the actual steps.
+<a class="glightbox" data-type="image" href="../images/overview/wandb_step.JPG"><img alt="wandb_step settings" src="../images/overview/wandb_step.JPG" /></a></p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<h3 id="16-model-export">1.6 Model Export<a class="headerlink" href="#16-model-export" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Paddle</label><label for="__tabbed_10_2">ONNX</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition warning">
@@ -5831,20 +6098,20 @@
 <p>A few cases do not support the export function yet, so the export command is not given in the corresponding document.</p>
 </div>
 <p>After training, we usually need to export the model into three files: <code>*.json</code>, <code>*.pdiparams</code>, and <code>*.pdiparams.info</code> for subsequent inference and deployment. Taking the <a href=".././examples/aneurysm/">Aneurysm</a> case as an example, the general command for exporting the model is as follows.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span>INFER.pretrained_model_path<span class="o">=</span><span class="s2">"https://paddle-org.bj.bcebos.com/paddlescience/models/aneurysm/aneurysm_pretrained.pdparams"</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span>INFER.pretrained_model_path<span class="o">=</span><span class="s2">"https://paddle-org.bj.bcebos.com/paddlescience/models/aneurysm/aneurysm_pretrained.pdparams"</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Since the YAML files of cases supporting model export have set the default value of <code>INFER.pretrained_model_path</code> to the officially provided pre-trained model address, the <code>INFER.pretrained_model_path=...</code> parameter can be omitted in the command line when exporting the officially provided pre-trained model.</p>
 </div>
 <p>According to the terminal output information, the exported model will be saved in the relative path of the directory where the export command is executed: <code>./inference/</code> folder, as shown below.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>...
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>...
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
 </span></code></pre></div>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>./inference/
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>├──<span class="w"> </span>aneurysm.json
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>├──<span class="w"> </span>aneurysm.pdiparams.info
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>./inference/
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>├──<span class="w"> </span>aneurysm.json
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>├──<span class="w"> </span>aneurysm.pdiparams.info
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -5858,80 +6125,80 @@ For this purpose, PaddleScience has been adapted (<a href="https://github.com/Pa
 <blockquote>
 <p>For more detailed usage, please refer to <a href="https://github.com/PaddlePaddle/Paddle2ONNX"><strong>paddle2onnx Official Documentation</strong></a>.</p>
 </blockquote>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"paddle2onnx&gt;=2.0.0"</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"paddle2onnx&gt;=2.0.0"</span>
 </span></code></pre></div>
 <p>Taking the aneurysm case as an example, we introduce two methods: command line direct export and PaddleScience export.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Command Line Export</label><label for="__tabbed_4_2">PaddleScience Export</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Command Line Export</label><label for="__tabbed_11_2">PaddleScience Export</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>paddle2onnx<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span>--model_dir<span class="o">=</span>./inference/<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span>--model_filename<span class="o">=</span>aneurysm.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">    </span>--params_filename<span class="o">=</span>aneurysm.pdiparams<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span>--save_file<span class="o">=</span>./inference/aneurysm.onnx<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">    </span>--opset_version<span class="o">=</span><span class="m">19</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span>--enable_onnx_checker<span class="o">=</span>True
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>paddle2onnx<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span>--model_dir<span class="o">=</span>./inference/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span>--model_filename<span class="o">=</span>aneurysm.json<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span>--params_filename<span class="o">=</span>aneurysm.pdiparams<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="w">    </span>--save_file<span class="o">=</span>./inference/aneurysm.onnx<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">    </span>--opset_version<span class="o">=</span><span class="m">19</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="w">    </span>--enable_onnx_checker<span class="o">=</span>True
 </span></code></pre></div>
 <p>If the export is successful, the output information is as follows.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>[Paddle2ONNX] PIR Program:
-</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>...
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
-</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
-</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>...
-</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>[Paddle2ONNX] Construct operation : builtin_split
-</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>[Paddle2ONNX] PIR Program:
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>...
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>
+</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
+</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
+</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>...
+</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a>[Paddle2ONNX] Construct operation : builtin_split
+</span><span id="__span-38-13"><a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>In the <code>export</code> function in aneurysm.py, change the <code>with_onnx</code> parameter to <code>True</code>,</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="c1"># set model</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="c1"># initialize solver</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        <span class="n">model</span><span class="p">,</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="p">)</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>    <span class="c1"># export model</span>
-</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">paddle.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputSpec</span>
-</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>
-</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>    <span class="n">input_spec</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>        <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">InputSpec</span><span class="p">([</span><span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">input_keys</span><span class="p">},</span>
-</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>    <span class="p">]</span>
-</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="hll">    <span class="n">solver</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">input_spec</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">INFER</span><span class="o">.</span><span class="n">export_path</span><span class="p">,</span> <span class="n">with_onnx</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">DictConfig</span><span class="p">):</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>    <span class="c1"># set model</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>    <span class="c1"># initialize solver</span>
+</span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>    <span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-39-7"><a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>        <span class="n">model</span><span class="p">,</span>
+</span><span id="__span-39-8"><a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a>        <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+</span><span id="__span-39-9"><a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a>    <span class="p">)</span>
+</span><span id="__span-39-10"><a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a>    <span class="c1"># export model</span>
+</span><span id="__span-39-11"><a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">paddle.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputSpec</span>
+</span><span id="__span-39-12"><a id="__codelineno-39-12" name="__codelineno-39-12" href="#__codelineno-39-12"></a>
+</span><span id="__span-39-13"><a id="__codelineno-39-13" name="__codelineno-39-13" href="#__codelineno-39-13"></a>    <span class="n">input_spec</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-39-14"><a id="__codelineno-39-14" name="__codelineno-39-14" href="#__codelineno-39-14"></a>        <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">InputSpec</span><span class="p">([</span><span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"float32"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">input_keys</span><span class="p">},</span>
+</span><span id="__span-39-15"><a id="__codelineno-39-15" name="__codelineno-39-15" href="#__codelineno-39-15"></a>    <span class="p">]</span>
+</span><span id="__span-39-16"><a id="__codelineno-39-16" name="__codelineno-39-16" href="#__codelineno-39-16"></a><span class="hll">    <span class="n">solver</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">input_spec</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">INFER</span><span class="o">.</span><span class="n">export_path</span><span class="p">,</span> <span class="n">with_onnx</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></span></code></pre></div>
 <p>Then execute the model export command.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nb">export</span>
 </span></code></pre></div>
 <p>If the export is successful, the output information is as follows.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ppsci MESSAGE: Found /root/.paddlesci/weights/aneurysm_pretrained.pdparams already in /root/.paddlesci/weights, skip downloading.
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ppsci MESSAGE: Finish loading pretrained model from: /root/.paddlesci/weights/aneurysm_pretrained.pdparams
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>ppsci INFO: Using paddlepaddle 3.0.0 on device Place(gpu:0)
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>ppsci MESSAGE: Set to_static=False for computational optimization.
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>.venv/lib/python3.12/site-packages/paddle/jit/api.py:662: UserWarning: Found 'dict' in given outputs, the values will be returned in a sequence sorted in lexicographical order by their keys.
-</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>warnings.warn(
-</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
-</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
-</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
-</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
-</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
-</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
-</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>[Paddle2ONNX] PIR Program:
-</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>...
-</span><span id="__span-22-15"><a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>
-</span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
-</span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
-</span><span id="__span-22-18"><a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>[Paddle2ONNX] Getting paramas value name from pir::program successfully
-</span><span id="__span-22-19"><a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>...
-</span><span id="__span-22-20"><a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
-</span><span id="__span-22-21"><a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>ppsci MESSAGE: ONNX model has been exported to: ./inference/aneurysm.onnx
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>ppsci MESSAGE: Found /root/.paddlesci/weights/aneurysm_pretrained.pdparams already in /root/.paddlesci/weights, skip downloading.
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>ppsci MESSAGE: Finish loading pretrained model from: /root/.paddlesci/weights/aneurysm_pretrained.pdparams
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>ppsci INFO: Using paddlepaddle 3.0.0 on device Place(gpu:0)
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>ppsci MESSAGE: Set to_static=False for computational optimization.
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>.venv/lib/python3.12/site-packages/paddle/jit/api.py:662: UserWarning: Found 'dict' in given outputs, the values will be returned in a sequence sorted in lexicographical order by their keys.
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>warnings.warn(
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>ppsci MESSAGE: Inference model has been exported to: ./inference/aneurysm, including *.json, *.pdiparams files.
+</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>[Paddle2ONNX] Start to parse PaddlePaddle model...
+</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>[Paddle2ONNX] Model file path: ./inference/aneurysm.json
+</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>[Paddle2ONNX] Parameters file path: ./inference/aneurysm.pdiparams
+</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a>[Paddle2ONNX] Start to parsing Paddle model saved in pir program format...
+</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a>[Paddle2ONNX] Start to parsing Paddle Pir model...
+</span><span id="__span-41-13"><a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a>[Paddle2ONNX] PIR Program:
+</span><span id="__span-41-14"><a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a>...
+</span><span id="__span-41-15"><a id="__codelineno-41-15" name="__codelineno-41-15" href="#__codelineno-41-15"></a>
+</span><span id="__span-41-16"><a id="__codelineno-41-16" name="__codelineno-41-16" href="#__codelineno-41-16"></a>[Paddle2ONNX] Load PaddlePaddle pir model successfully
+</span><span id="__span-41-17"><a id="__codelineno-41-17" name="__codelineno-41-17" href="#__codelineno-41-17"></a>[Paddle2ONNX] Start getting paramas value name from pir::program
+</span><span id="__span-41-18"><a id="__codelineno-41-18" name="__codelineno-41-18" href="#__codelineno-41-18"></a>[Paddle2ONNX] Getting paramas value name from pir::program successfully
+</span><span id="__span-41-19"><a id="__codelineno-41-19" name="__codelineno-41-19" href="#__codelineno-41-19"></a>...
+</span><span id="__span-41-20"><a id="__codelineno-41-20" name="__codelineno-41-20" href="#__codelineno-41-20"></a>[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
+</span><span id="__span-41-21"><a id="__codelineno-41-21" name="__codelineno-41-21" href="#__codelineno-41-21"></a>ppsci MESSAGE: ONNX model has been exported to: ./inference/aneurysm.onnx
 </span></code></pre></div>
 </div>
 </div>
@@ -5939,53 +6206,53 @@ For this purpose, PaddleScience has been adapted (<a href="https://github.com/Pa
 </div>
 </div>
 </div>
-<h3 id="13-model-inference">1.3 Model Inference<a class="headerlink" href="#13-model-inference" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Dynamic Graph Inference</label><label for="__tabbed_5_2">Static Graph Inference</label></div>
+<h3 id="17-model-inference">1.7 Model Inference<a class="headerlink" href="#17-model-inference" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Dynamic Graph Inference</label><label for="__tabbed_12_2">Static Graph Inference</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>If you need to use the model file <code>*.pdparams</code> saved or downloaded after training to perform inference (prediction) directly, you can refer to the following code example.</p>
 <ol>
 <li>
 <p>Load parameters in the <code>*.pdparams</code> file into the model</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># Instantiate a model with input as coordinates in three dimensions (x, y, z) and output as velocities in three dimensions (u, v, w)</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">((</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="s2">"tanh"</span><span class="p">)</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="c1"># Initialize solver with the model and its corresponding pretrained model path (or download address url)</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="hll">    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-</span></span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrained.pdparams"</span><span class="p">,</span>
-</span></span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="p">)</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="c1"># In Solver(...), parameters will be automatically loaded (downloaded) from the given pretrained_model_path and assigned to the corresponding parameters of the model</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="c1"># Instantiate a model with input as coordinates in three dimensions (x, y, z) and output as velocities in three dimensions (u, v, w)</span>
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">MLP</span><span class="p">((</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="s2">"tanh"</span><span class="p">)</span>
+</span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>
+</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a><span class="c1"># Initialize solver with the model and its corresponding pretrained model path (or download address url)</span>
+</span><span id="__span-42-8"><a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
+</span><span id="__span-42-9"><a id="__codelineno-42-9" name="__codelineno-42-9" href="#__codelineno-42-9"></a><span class="hll">    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+</span></span><span id="__span-42-10"><a id="__codelineno-42-10" name="__codelineno-42-10" href="#__codelineno-42-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrained.pdparams"</span><span class="p">,</span>
+</span></span><span id="__span-42-11"><a id="__codelineno-42-11" name="__codelineno-42-11" href="#__codelineno-42-11"></a><span class="p">)</span>
+</span><span id="__span-42-12"><a id="__codelineno-42-12" name="__codelineno-42-12" href="#__codelineno-42-12"></a><span class="c1"># In Solver(...), parameters will be automatically loaded (downloaded) from the given pretrained_model_path and assigned to the corresponding parameters of the model</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>Prepare input data for prediction and pass it to <code>solver.predict</code> as a dictionary <code>dict</code>.</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">N</span> <span class="o">=</span> <span class="mi">100</span> <span class="c1"># Assume predicting the results of 100 samples</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Input data x</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Input data y</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Input data z</span>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="n">input_dict</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>    <span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
-</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span>
-</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>    <span class="s2">"z"</span><span class="p">:</span> <span class="n">z</span><span class="p">,</span>
-</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="p">}</span>
-</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>
-</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="hll"><span class="n">output_dict</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
-</span></span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="hll">    <span class="n">input_dict</span><span class="p">,</span>
-</span></span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="hll">    <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="c1"># batch_size during inference</span>
-</span></span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a><span class="hll">    <span class="n">return_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># Whether to convert the result to numpy</span>
-</span></span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="hll"><span class="p">)</span>
-</span></span><span id="__span-24-17"><a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>
-</span><span id="__span-24-18"><a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="c1"># output_dict prediction results are also saved in output_dict in the form of a dictionary, the specific content is as follows</span>
-</span><span id="__span-24-19"><a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">output_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-</span><span id="__span-24-20"><a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-24-21"><a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a><span class="c1"># "u": (100, 1)</span>
-</span><span id="__span-24-22"><a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a><span class="c1"># "v": (100, 1)</span>
-</span><span id="__span-24-23"><a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a><span class="c1"># "w": (100, 1)</span>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">N</span> <span class="o">=</span> <span class="mi">100</span> <span class="c1"># Assume predicting the results of 100 samples</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Input data x</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Input data y</span>
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="c1"># Input data z</span>
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a><span class="n">input_dict</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>    <span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
+</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a>    <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span>
+</span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9" href="#__codelineno-43-9"></a>    <span class="s2">"z"</span><span class="p">:</span> <span class="n">z</span><span class="p">,</span>
+</span><span id="__span-43-10"><a id="__codelineno-43-10" name="__codelineno-43-10" href="#__codelineno-43-10"></a><span class="p">}</span>
+</span><span id="__span-43-11"><a id="__codelineno-43-11" name="__codelineno-43-11" href="#__codelineno-43-11"></a>
+</span><span id="__span-43-12"><a id="__codelineno-43-12" name="__codelineno-43-12" href="#__codelineno-43-12"></a><span class="hll"><span class="n">output_dict</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
+</span></span><span id="__span-43-13"><a id="__codelineno-43-13" name="__codelineno-43-13" href="#__codelineno-43-13"></a><span class="hll">    <span class="n">input_dict</span><span class="p">,</span>
+</span></span><span id="__span-43-14"><a id="__codelineno-43-14" name="__codelineno-43-14" href="#__codelineno-43-14"></a><span class="hll">    <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="c1"># batch_size during inference</span>
+</span></span><span id="__span-43-15"><a id="__codelineno-43-15" name="__codelineno-43-15" href="#__codelineno-43-15"></a><span class="hll">    <span class="n">return_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># Whether to convert the result to numpy</span>
+</span></span><span id="__span-43-16"><a id="__codelineno-43-16" name="__codelineno-43-16" href="#__codelineno-43-16"></a><span class="hll"><span class="p">)</span>
+</span></span><span id="__span-43-17"><a id="__codelineno-43-17" name="__codelineno-43-17" href="#__codelineno-43-17"></a>
+</span><span id="__span-43-18"><a id="__codelineno-43-18" name="__codelineno-43-18" href="#__codelineno-43-18"></a><span class="c1"># output_dict prediction results are also saved in output_dict in the form of a dictionary, the specific content is as follows</span>
+</span><span id="__span-43-19"><a id="__codelineno-43-19" name="__codelineno-43-19" href="#__codelineno-43-19"></a><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">output_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-43-20"><a id="__codelineno-43-20" name="__codelineno-43-20" href="#__codelineno-43-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-43-21"><a id="__codelineno-43-21" name="__codelineno-43-21" href="#__codelineno-43-21"></a><span class="c1"># "u": (100, 1)</span>
+</span><span id="__span-43-22"><a id="__codelineno-43-22" name="__codelineno-43-22" href="#__codelineno-43-22"></a><span class="c1"># "v": (100, 1)</span>
+</span><span id="__span-43-23"><a id="__codelineno-43-23" name="__codelineno-43-23" href="#__codelineno-43-23"></a><span class="c1"># "w": (100, 1)</span>
 </span></code></pre></div>
 </li>
 </ol>
@@ -5998,23 +6265,27 @@ For this purpose, PaddleScience has been adapted (<a href="https://github.com/Pa
 <p class="admonition-title">Warning</p>
 <p>A few cases do not support export and inference functions yet, so export and inference commands are not given in the corresponding documents.</p>
 </div>
-<p>First, refer to the <a href="#12-model-export">1.2 Model Export</a> chapter to export <code>*.json</code> and <code>*.pdiparams</code> files from the <code>*.pdparams</code> file.</p>
+<p>First, refer to the <a href="#16-model-export">1.6 Model Export</a> chapter to export <code>*.json</code> and <code>*.pdiparams</code> files from the <code>*.pdparams</code> file.</p>
 <p>Taking the <a href=".././examples/aneurysm/">Aneurysm</a> case as an example, assuming the exported model file is saved in the form of <code>./inference/aneurysm.*</code>, the inference code example is as follows.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># linux</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>wget<span class="w"> </span>-c<span class="w"> </span>https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="c1"># windows</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1"># curl https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar -o aneurysm_dataset.tar</span>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="c1"># unzip it</span>
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>tar<span class="w"> </span>-xvf<span class="w"> </span>aneurysm_dataset.tar
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="c1"># linux</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>wget<span class="w"> </span>-c<span class="w"> </span>https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="c1"># windows</span>
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="c1"># curl https://paddle-org.bj.bcebos.com/paddlescience/datasets/aneurysm/aneurysm_dataset.tar -o aneurysm_dataset.tar</span>
+</span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a><span class="c1"># unzip it</span>
+</span><span id="__span-44-6"><a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>tar<span class="w"> </span>-xvf<span class="w"> </span>aneurysm_dataset.tar
+</span><span id="__span-44-7"><a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer
 </span></code></pre></div>
 <p>The output information is as follows:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>...
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>...
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>ppsci INFO: Predicting batch 2880/2894
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>ppsci INFO: Predicting batch 2894/2894
-</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>ppsci MESSAGE: Visualization result is saved to: ./aneurysm_pred.vtu
+<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>...
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>...
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>ppsci INFO: Predicting batch 2880/2894
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a>ppsci INFO: Predicting batch 2894/2894
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a>ppsci MESSAGE: Visualization result is saved to: ./aneurysm_pred.vtu
 </span></code></pre></div>
+<details class="example" open="open">
+<summary>Terminal Demo: Model Export and Static Graph Inference</summary>
+<p><div class="asciinema-cast" data-cast="export_infer.cast" data-poster="npt:0:24"></div></p>
+</details>
 <details class="note">
 <summary>Use Different Inference Configurations</summary>
 <p>PaddleScience provides a variety of inference configuration combinations, which can be combined via command line. Currently supported inference configurations are as follows:</p>
@@ -6057,20 +6328,20 @@ For this purpose, PaddleScience has been adapted (<a href="https://github.com/Pa
 </tbody>
 </table>
 <p>Next, taking the aneurysm case and Linux x86_64 + TensorRT 8.6 GA + CUDA 11.6 software and hardware environment as an example, we introduce how to use different inference configurations.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:4"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><input id="__tabbed_6_4" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Use Paddle Native Inference</label><label for="__tabbed_6_2">Use TensorRT Inference</label><label for="__tabbed_6_3">Use ONNX Inference</label><label for="__tabbed_6_4">Use oneDNN Inference</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:4"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><input id="__tabbed_13_3" name="__tabbed_13" type="radio" /><input id="__tabbed_13_4" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Use Paddle Native Inference</label><label for="__tabbed_13_2">Use TensorRT Inference</label><label for="__tabbed_13_3">Use ONNX Inference</label><label for="__tabbed_13_4">Use oneDNN Inference</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Paddle provides native inference functionality, supporting CPU and GPU.</p>
 <p>Run the following command to perform inference:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># CPU</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
-</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="c1"># GPU</span>
-</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="c1"># CPU</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
+</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>
+</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a><span class="c1"># GPU</span>
+</span><span id="__span-46-7"><a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>native
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6082,40 +6353,40 @@ For this purpose, PaddleScience has been adapted (<a href="https://github.com/Pa
 </li>
 <li>
 <p>In the unzipped files, find the directory where the <code>libnvinfer.so</code> file is located and add it to the <code>LD_LIBRARY_PATH</code> environment variable.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nv">TRT_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>find<span class="w"> </span><span class="nv">$TRT_PATH</span><span class="w"> </span>-name<span class="w"> </span>libnvinfer.so
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="c1"># /PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/libnvinfer.so   &lt;---- use this path</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/:<span class="nv">$LD_LIBRARY_PATH</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="nv">TRT_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>find<span class="w"> </span><span class="nv">$TRT_PATH</span><span class="w"> </span>-name<span class="w"> </span>libnvinfer.so
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a><span class="c1"># /PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/libnvinfer.so   &lt;---- use this path</span>
+</span><span id="__span-47-5"><a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/PATH/TO/TensorRT-8.6.1.6/targets/x86_64-linux-gnu/lib/:<span class="nv">$LD_LIBRARY_PATH</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>[Optional] Ensure that PaddlePaddle with TensorRT inference function is installed.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Pip Installation</label><label for="__tabbed_7_2">Source Compilation</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Pip Installation</label><label for="__tabbed_14_2">Source Compilation</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># cuda 11.8</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu118/
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="c1"># cuda 12.3</span>
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu123/
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="c1"># cuda 11.8</span>
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu118/
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="c1"># cuda 12.3</span>
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a>pip<span class="w"> </span>install<span class="w"> </span>--pre<span class="w"> </span>paddlepaddle-gpu<span class="w"> </span>-i<span class="w"> </span>https://www.paddlepaddle.org.cn/packages/nightly/cu123/
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PaddlePaddle/Paddle.git<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Paddle/
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>cmake<span class="w"> </span>..<span class="w"> </span>-DPY_VERSION<span class="o">=</span><span class="m">3</span>.12<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span>-DPYTHON_EXECUTABLE<span class="o">=</span><span class="k">$(</span>which<span class="w"> </span>python3<span class="k">)</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">    </span>-DWITH_GPU<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">    </span>-DWITH_DISTRIBUTE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">    </span>-DWITH_TESTING<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">    </span>-DPYTHON_INCLUDE_DIR<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_path('include'))"</span><span class="k">)</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="hll"><span class="w">    </span>-DPYTHON_LIBRARY<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_config_var('LIBDIR'))"</span><span class="k">)</span>/libpython3.so<span class="w"> </span><span class="se">\</span>
-</span></span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="hll"><span class="w">    </span>-DWITH_TENSORRT<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
-</span></span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">    </span>-DTENSORRT_ROOT<span class="o">=</span><span class="nv">$TRT_PATH</span>
-</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a>
-</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>pip<span class="w"> </span>install<span class="w"> </span>python/dist/paddlepaddle_gpu-0.0.0-cp*
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PaddlePaddle/Paddle.git<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Paddle/
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>cmake<span class="w"> </span>..<span class="w"> </span>-DPY_VERSION<span class="o">=</span><span class="m">3</span>.12<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a><span class="w">    </span>-DPYTHON_EXECUTABLE<span class="o">=</span><span class="k">$(</span>which<span class="w"> </span>python3<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a><span class="w">    </span>-DWITH_GPU<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-7"><a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a><span class="w">    </span>-DWITH_DISTRIBUTE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-8"><a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a><span class="w">    </span>-DWITH_TESTING<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-9"><a id="__codelineno-49-9" name="__codelineno-49-9" href="#__codelineno-49-9"></a><span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-10"><a id="__codelineno-49-10" name="__codelineno-49-10" href="#__codelineno-49-10"></a><span class="w">    </span>-DPYTHON_INCLUDE_DIR<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_path('include'))"</span><span class="k">)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-49-11"><a id="__codelineno-49-11" name="__codelineno-49-11" href="#__codelineno-49-11"></a><span class="hll"><span class="w">    </span>-DPYTHON_LIBRARY<span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sysconfig; print(sysconfig.get_config_var('LIBDIR'))"</span><span class="k">)</span>/libpython3.so<span class="w"> </span><span class="se">\</span>
+</span></span><span id="__span-49-12"><a id="__codelineno-49-12" name="__codelineno-49-12" href="#__codelineno-49-12"></a><span class="hll"><span class="w">    </span>-DWITH_TENSORRT<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+</span></span><span id="__span-49-13"><a id="__codelineno-49-13" name="__codelineno-49-13" href="#__codelineno-49-13"></a><span class="w">    </span>-DTENSORRT_ROOT<span class="o">=</span><span class="nv">$TRT_PATH</span>
+</span><span id="__span-49-14"><a id="__codelineno-49-14" name="__codelineno-49-14" href="#__codelineno-49-14"></a>
+</span><span id="__span-49-15"><a id="__codelineno-49-15" name="__codelineno-49-15" href="#__codelineno-49-15"></a>pip<span class="w"> </span>install<span class="w"> </span>python/dist/paddlepaddle_gpu-0.0.0-cp*
 </span></code></pre></div>
 </div>
 </div>
@@ -6123,42 +6394,42 @@ For this purpose, PaddleScience has been adapted (<a href="https://github.com/Pa
 </li>
 <li>
 <p>Run the inference function of <code>aneurysm.py</code> while specifying the inference engine as TensorRT.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># Specify GPU before running, otherwise TensorRT may not start</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">    </span>INFER.engine<span class="o">=</span>tensorrt<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">    </span>INFER.min_subgraph_size<span class="o">=</span><span class="m">5</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="c1"># Specify GPU before running, otherwise TensorRT may not start</span>
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-50-6"><a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a><span class="w">    </span>INFER.engine<span class="o">=</span>tensorrt<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-50-7"><a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a><span class="w">    </span>INFER.min_subgraph_size<span class="o">=</span><span class="m">5</span>
 </span></code></pre></div>
 </li>
 </ol>
 </div>
 <div class="tabbed-block">
 <p>ONNX is an open source deep learning inference framework by Microsoft. PaddleScience supports ONNX inference function.</p>
-<p>First, convert <code>*.json</code> and <code>*.pdiparams</code> to <code>*.onnx</code> files according to the "ONNX" tab in <a href="#12-model-export">1.2 Model Export</a>,
+<p>First, convert <code>*.json</code> and <code>*.pdiparams</code> to <code>*.onnx</code> files according to the "ONNX" tab in <a href="#16-model-export">1.6 Model Export</a>,
 then install the CPU or GPU version of onnxruntime according to the hardware environment:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime<span class="w">  </span><span class="c1"># CPU</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime-gpu<span class="w">  </span><span class="c1"># GPU</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime<span class="w">  </span><span class="c1"># CPU</span>
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>pip<span class="w"> </span>install<span class="w"> </span>onnxruntime-gpu<span class="w">  </span><span class="c1"># GPU</span>
 </span></code></pre></div>
 <p>Finally run the following command to perform inference:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># CPU</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="c1"># GPU</span>
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="c1"># CPU</span>
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
+</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>
+</span><span id="__span-52-6"><a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a><span class="c1"># GPU</span>
+</span><span id="__span-52-7"><a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-8"><a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a><span class="w">    </span>INFER.device<span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-9"><a id="__codelineno-52-9" name="__codelineno-52-9" href="#__codelineno-52-9"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onnx
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>oneDNN is a high-performance inference engine launched by Intel, suitable for CPU inference acceleration. PaddleScience supports oneDNN inference function.</p>
 <p>Run the following command to perform inference:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onednn
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>python<span class="w"> </span>aneurysm.py<span class="w"> </span><span class="nv">mode</span><span class="o">=</span>infer<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="w">    </span>INFER.device<span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="w">    </span>INFER.engine<span class="o">=</span>onednn
 </span></code></pre></div>
 </div>
 </div>
@@ -6228,265 +6499,6 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 </table>
 </div>
 </details>
-</div>
-</div>
-</div>
-<h3 id="14-resume-training-from-breakpoint">1.4 Resume Training from Breakpoint<a class="headerlink" href="#14-resume-training-from-breakpoint" title="Permanent link">&para;</a></h3>
-<p>In the daily training of models, there may be cases where training is interrupted due to machine failure or user manual operation. For this situation, PaddleScience provides the function of resuming training from a breakpoint, that is, various parameters corresponding to the <strong>last trained epoch</strong> will be saved to the following 6 files by default during training:</p>
-<ol>
-<li><code>latest.pdparams</code>, this file saves all weight parameters of the neural network model.</li>
-<li><code>latest.pdopt</code>, this file saves all parameters of the optimizer (such as Adam and other optimizers with momentum recording functions).</li>
-<li><code>latest.pdeqn</code>, this file saves the parameters of all equations. In some inverse problems, if the equation itself contains parameters to be estimated (learnable), then this file will save these parameters.</li>
-<li><code>latest.pdstates</code>, this file saves all evaluation metrics and epoch numbers corresponding to latest.</li>
-<li><code>latest.pdscaler</code> (optional), when the Automatic Mixed Precision (AMP) function is enabled, this file saves the parameters inside the <code>GradScaler</code> gradient scaler.</li>
-<li><code>latest.pddata</code>, this file saves the data-reading state: the pass position and sampler state of each training dataloader, and the global NumPy and random RNG states used by datasets that do not implement <code>state_dict</code>. A resumed run restores these states and continues from the corresponding data position.</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">Scope of the data state</p>
-<p><code>latest.pddata</code> makes a resumed run continue from the same data position as an uninterrupted run. This includes PINN datasets that generate each batch from <code>np.random</code>. A <code>shuffle=True</code> sampler uses its own random number generator, whose state is saved and restored.</p>
-<p>If the checkpoint falls in the middle of a dataloader pass, which happens when <code>TRAIN.iters_per_epoch</code> is smaller than the dataloader length, the resumed run replays that pass and skips the batches already read, so the batch order matches an uninterrupted run. Skipped batches are not fetched for map-style datasets, so random operations inside their <code>Dataset.__getitem__</code> or transforms are not replayed. An iterable dataset can implement <code>state_dict</code> and <code>load_state_dict</code> to restore its own state.</p>
-<p>When <code>num_workers &gt; 0</code>, dataset state and randomness inside worker processes are not saved. If data reading depends on them, a resumed run may differ.</p>
-<p>Checkpoints from older versions have no <code>latest.pddata</code>. Resuming then restores only the model and optimizer, and data restarts from the first epoch, as before.</p>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_8_2">Method 2: Modify Code</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.checkpoint_path</code> as the path where <code>latest.*</code> is located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code. The shorter alias <code>ckpt</code> is equivalent and is interpolated into <code>TRAIN.checkpoint_path</code> during config parsing.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.checkpoint_path<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="c1"># or</span>
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">ckpt<span class="o">=</span><span class="se">\'</span>/path/to/latest<span class="se">\'</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>Just specify the <code>checkpoint_path</code> parameter as the path where <code>latest.*</code> is located when instantiating <code>Solver</code>, and the above files can be automatically loaded, and training can be continued from the epoch recorded in <code>latest</code>.</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="o">...</span>
-</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>
-</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-36-7"><a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a><span class="hll">    <span class="n">checkpoint_path</span><span class="o">=</span><span class="s2">"/path/to/latest"</span>
-</span></span><span id="__span-36-8"><a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Path Filling Precautions</p>
-<p>Here you only need to fill in the path up to "latest", without adding its suffix. The program will automatically supplement the suffixes corresponding to different files according to "/path/to/latest" to load <code>latest.pdparams</code>, <code>latest.pdopt</code> and other files.</p>
-</div>
-<h3 id="15-transfer-learning">1.5 Transfer Learning<a class="headerlink" href="#15-transfer-learning" title="Permanent link">&para;</a></h3>
-<p>Transfer learning is a widely used and low-cost training method to improve model accuracy. In PaddleScience, you can manually load pre-trained model weights after <code>model</code> instantiation and start fine-tuning training; you can also call the <code>Solver.finetune</code> interface and specify the <code>pretrained_model_path</code> parameter to automatically load pre-trained model weights and start fine-tuning training.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:3"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><input id="__tabbed_9_3" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_9_2">Method 2: Manually Load Pre-trained Model</label><label for="__tabbed_9_3">Method 3: Call <code>Solver.finetune</code> Interface</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>TRAIN.pretrained_model_path</code> as the path where pre-trained weights are located (recommended to wrap with <code>\'</code>) after the training command, and then execute it, avoiding modifying the case code. The shorter alias <code>pretrain</code> is equivalent and is interpolated into the <code>pretrained_model_path</code> field during config parsing.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">TRAIN.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="c1"># or</span>
-</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">pretrain<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ppsci.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_load</span>
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>
-</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="o">...</span>
-</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="o">...</span>
-</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>
-</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="hll"><span class="n">save_load</span><span class="o">.</span><span class="n">load_pretrain</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
-</span></span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="p">)</span>
-</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-</span></span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>
-</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>
-</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="o">...</span>
-</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="o">...</span>
-</span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>
-</span><span id="__span-39-7"><a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a><span class="n">model</span> <span class="o">=</span> <span class="o">...</span>
-</span><span id="__span-39-8"><a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-39-9"><a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-39-10"><a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a><span class="p">)</span>
-</span><span id="__span-39-11"><a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a><span class="hll"><span class="n">solver</span><span class="o">.</span><span class="n">finetune</span><span class="p">(</span><span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/pretrain"</span><span class="p">)</span>
-</span></span></code></pre></div>
-</div>
-</div>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">Transfer Learning Suggestions</p>
-<p>In transfer learning, compared with completely randomly initialized parameters, the loaded pre-trained model weight parameters are a better initialization state, so there is no need to use a too large learning rate. Instead, the learning rate can be appropriately reduced by 2~10 times to obtain a more stable training process and better accuracy.</p>
-</div>
-<h3 id="16-model-evaluation">1.6 Model Evaluation<a class="headerlink" href="#16-model-evaluation" title="Permanent link">&para;</a></h3>
-<p>After the model training is completed, if you want to manually evaluate the accuracy of a model weight file on the dataset, you can choose one of the following methods for evaluation.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_10_2">Method 2: Modify Code</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>EVAL.pretrained_model_path</code> as the path where the model weights to be evaluated are located (recommended to wrap with <code>\'</code>) through the command line, and specify the mode as <code>eval</code>, then execute the evaluation command, avoiding modifying the case code. The shorter alias <code>pretrain</code> is equivalent and is interpolated into <code>EVAL.pretrained_model_path</code> during config parsing.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span>EVAL.pretrained_model_path<span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="c1"># or</span>
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">mode<span class="o">=</span><span class="nb">eval</span><span class="w"> </span><span class="nv">pretrain</span><span class="o">=</span><span class="se">\'</span>/path/to/pretrain<span class="se">\'</span></ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>Specify the parameter <code>pretrained_model_path</code> as the path of the weight file when instantiating <code>Solver</code>, and then call <code>Solver.eval()</code>.</p>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci</span>
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ppsci.utils</span>
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>
-</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="o">...</span>
-</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="o">...</span>
-</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>
-</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a><span class="hll">    <span class="n">pretrained_model_path</span><span class="o">=</span><span class="s2">"/path/to/model"</span>
-</span></span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a><span class="p">)</span>
-</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a><span class="n">solver</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<h3 id="17-experiment-visualization">1.7 Experiment Visualization⭐<a class="headerlink" href="#17-experiment-visualization" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="11:3"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><input id="__tabbed_11_3" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">TensorBoardX</label><label for="__tabbed_11_2">VisualDL</label><label for="__tabbed_11_3">WandB</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><a href="https://github.com/lanpa/tensorboardX">TensorBoardX</a> is a visualization analysis tool written based on TensorBoard. It presents training parameter trends, data samples, model structures, PR curves, ROC curves, high-dimensional data distribution, etc., with rich charts. It helps users clearly and intuitively understand the deep learning model training process and model structure, thereby achieving efficient model tuning.</p>
-<p>PaddleScience supports using TensorBoardX to record basic experimental data during training, including train/eval loss, eval metric, learning rate and other basic information. You can use this function as follows.</p>
-<ol>
-<li>
-<p>Install Tensorboard and TensorBoardX</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>pip<span class="w"> </span>install<span class="w"> </span>tensorboard<span class="w"> </span>tensorboardX
-</span></code></pre></div>
-</li>
-<li>
-<p>Enable tensorboardX in the case</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_12_2">Method 2: Modify Code</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>use_tbd</code> after the training command, and then execute it, avoiding modifying the case code.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_tbd<span class="o">=</span>True</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="hll">    <span class="n">use_tbd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-</li>
-<li>
-<p>Visualize Recorded Data</p>
-<p>According to the above steps, during training, TensorBoardX will automatically record data and save it to the <code>${solver.output_dir}/tensorboard</code> directory. The specific path will be automatically printed in the terminal when instantiating <code>Solver</code>, as shown below.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>ppsci MESSAGE: TensorboardX tool is enabled for logging, you can view it by running:
-</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="hll">tensorboard --logdir outputs_VIV/2024-01-01/08-00-00/tensorboard
-</span></span></code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>You can also enter <code>tensorboard --logdir ./outputs_VIV</code> to display all training records under the <code>outputs_VIV</code> directory on the webpage at once, facilitating comparison.</p>
-</div>
-<p>Enter the above visualization command in the terminal, and use a browser to enter the visualization address given by TensorBoardX, then you can view the recorded data in the browser, as shown in the figure below.</p>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG"><img alt="tensorboardx_preview" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/tensorboardx_preview.JPG" /></a></p>
-</li>
-</ol>
-</div>
-<div class="tabbed-block">
-<p><a href="https://www.paddlepaddle.org.cn/paddle/visualdl">VisualDL</a> is a visualization analysis tool launched by PaddlePaddle. It presents training parameter trends, data samples, model structures, PR curves, ROC curves, high-dimensional data distribution, etc., with rich charts. It helps users clearly and intuitively understand the deep learning model training process and model structure, thereby achieving efficient model tuning.</p>
-<p>PaddleScience supports using VisualDL to record basic experimental data during training, including train/eval loss, eval metric, learning rate and other basic information. You can use this function as follows.</p>
-<ol>
-<li>
-<p>Install VisualDL</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>visualdl
-</span></code></pre></div>
-</li>
-<li>
-<p>Enable visualDL in the case</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_13_2">Method 2: Modify Code</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>use_vdl</code> after the training command, and then execute it, avoiding modifying the case code.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_vdl<span class="o">=</span>True</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="hll">    <span class="n">use_vdl</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="p">)</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-</li>
-<li>
-<p>Visualize Recorded Data</p>
-<p>According to the above steps, during training, VisualDL will automatically record data and save it to the <code>${solver.output_dir}/vdl</code> directory. The specific path will be automatically printed in the terminal when instantiating <code>Solver</code>, as shown below.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>Please NOTE: device: 0, GPU Compute Capability: 7.0, Driver API Version: 11.8, Runtime API Version: 11.6
-</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>device: 0, cuDNN Version: 8.4.
-</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>ppsci INFO: VisualDL tool enabled for logging, you can view it by running:
-</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a><span class="hll">visualdl --logdir outputs_darcy2d/2023-10-08/10-00-00/TRAIN.epochs=400/vdl --port 8080
-</span></span></code></pre></div>
-<p>Enter the above visualization command in the terminal, and use a browser to enter the visualization address given by VisualDL, then you can view the recorded data in the browser, as shown in the figure below.</p>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png"><img alt="visualdl_record" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/user_guide/VisualDL_preview.png" /></a></p>
-</li>
-</ol>
-</div>
-<div class="tabbed-block">
-<p><a href="https://wandb.ai/">WandB</a> is a third-party experiment recording tool that can upload data to the user's private account while recording experimental data to prevent loss of experimental records.</p>
-<p>PaddleScience supports using WandB to record basic experimental data, including train/eval loss, eval metric, learning rate and other basic information. You can use this function as follows.</p>
-<ol>
-<li>
-<p>Install wandb</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>pip<span class="w"> </span>install<span class="w"> </span>wandb
-</span></code></pre></div>
-</li>
-<li>
-<p>Register wandb and log in at the terminal</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="c1"># Log in to wandb to get API key</span>
-</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>wandb<span class="w"> </span>login
-</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="c1"># Follow the login prompt, enter the API key and press Enter to confirm</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>Enable wandb in the case</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Method 1: Command Line Specification [Recommended]</label><label for="__tabbed_14_2">Method 2: Modify Code</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>If the <code>cfg</code> parameter is passed for <code>Solver</code> construction in the case code, you can specify <code>use_wandb</code> after the training command, and then execute it, avoiding modifying the case code.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>python<span class="w"> </span>example.py<span class="w"> </span><ins class="critic">use_wandb<span class="o">=</span>True</ins>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-py highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">solver</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">solver</span><span class="o">.</span><span class="n">Solver</span><span class="p">(</span>
-</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>    <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="hll">    <span class="n">use_wandb</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span></span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="hll">    <span class="n">wandb_config</span><span class="o">=</span><span class="p">{</span>
-</span></span><span id="__span-53-5"><a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a><span class="hll">        <span class="s2">"project"</span><span class="p">:</span> <span class="s2">"PaddleScience"</span><span class="p">,</span>
-</span></span><span id="__span-53-6"><a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a><span class="hll">        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Laplace2D"</span><span class="p">,</span>
-</span></span><span id="__span-53-7"><a id="__codelineno-53-7" name="__codelineno-53-7" href="#__codelineno-53-7"></a><span class="hll">        <span class="s2">"dir"</span><span class="p">:</span> <span class="n">OUTPUT_DIR</span><span class="p">,</span>
-</span></span><span id="__span-53-8"><a id="__codelineno-53-8" name="__codelineno-53-8" href="#__codelineno-53-8"></a><span class="hll">    <span class="p">},</span>
-</span></span><span id="__span-53-9"><a id="__codelineno-53-9" name="__codelineno-53-9" href="#__codelineno-53-9"></a>    <span class="o">...</span>
-</span><span id="__span-53-10"><a id="__codelineno-53-10" name="__codelineno-53-10" href="#__codelineno-53-10"></a><span class="p">)</span>
-</span><span id="__span-53-11"><a id="__codelineno-53-11" name="__codelineno-53-11" href="#__codelineno-53-11"></a><span class="n">solver</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
-<p>As shown in the code above, specify <code>use_wandb=True</code>, set the <code>project</code>, <code>name</code>, and <code>dir</code> fields in the <code>wandb_config</code> configuration dictionary, and then start training. The training process will upload recorded data to the wandb server in real time. After training, you can enter the preview address printed in the terminal to view the complete training record curve on the web page.</p>
-<div class="admonition warning">
-<p class="admonition-title">Note</p>
-<p>Since each call to <code>wandb.log</code> increments its built-in counter <code>Step</code> by 1, when viewing training records on the wandb website, you need to manually change the unit of the x-axis to <code>step</code> (all lowercase), as shown below.</p>
-<p>Otherwise, the default unit is the <code>Step</code> (uppercase S) field built into wandb, which will cause the displayed steps to be several times more than the actual steps.
-<a class="glightbox" data-type="image" href="../images/overview/wandb_step.JPG"><img alt="wandb_step settings" src="../images/overview/wandb_step.JPG" /></a></p>
-</div>
-</li>
-</ol>
 </div>
 </div>
 </div>
@@ -7044,6 +7056,10 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 </tbody>
 </table>
 <p>Per-step time is the median <code>batch_cost</code> over all training log lines after the first iteration; total training time is the wall-clock time from the first to the last training log line.</p>
+<details class="example" open="open">
+<summary>Terminal Demo: Eager and cinn + jet + CUDA Graph</summary>
+<p><div class="asciinema-cast" data-cast="train_accel_gpinn.cast" data-speed="1.5" data-poster="npt:0:39"></div></p>
+</details>
 <p>From the table:</p>
 <ul>
 <li><strong>CUDA Graph gives a significant speedup in both modes.</strong> Adding it on top of eager mode speeds up each step by 7.67x, and on top of <code>cinn + jet</code> it still gives 3.53x, for a cumulative 25.79x over eager when all three are enabled.</li>
@@ -7377,6 +7393,10 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 </span><span id="__span-81-18"><a id="__codelineno-81-18" name="__codelineno-81-18" href="#__codelineno-81-18"></a>    ...
 </span><span id="__span-81-19"><a id="__codelineno-81-19" name="__codelineno-81-19" href="#__codelineno-81-19"></a>    ...
 </span></code></pre></div>
+<details class="example" open="open">
+<summary>Terminal Demo: Nsight Systems Performance Analysis</summary>
+<p><div class="asciinema-cast" data-cast="nsys_profile.cast" data-poster="npt:0:11"></div></p>
+</details>
 </li>
 </ol>
 </div>
@@ -7396,6 +7416,10 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <p>Open the trace file with Perfetto: go to <a href="https://ui.perfetto.dev/">https://ui.perfetto.dev/</a>, click Open trace file and select the exported <code>.paddle_trace.json</code> file.</p>
 </li>
 </ol>
+<details class="example" open="open">
+<summary>Terminal Demo: Paddle Profiler Performance Analysis</summary>
+<p><div class="asciinema-cast" data-cast="paddle_profiler.cast" data-poster="npt:0:12"></div></p>
+</details>
 </div>
 </div>
 </div>
@@ -7517,6 +7541,8 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
         <script src="../javascripts/mathjax.js"></script>
       
         <script src="../javascripts/contributors.js"></script>
+      
+        <script src="../javascripts/asciinema.js"></script>
       
     
   </body>
