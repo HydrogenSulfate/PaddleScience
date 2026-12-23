@@ -5469,20 +5469,20 @@ Therefore, after the image pull and container construction are completed, please
 </div>
 <h3 id="12-python-environment-installation-with-uv-optional">1.2 Python Environment Installation with uv [Optional]<a class="headerlink" href="#12-python-environment-installation-with-uv-optional" title="Permanent link">&para;</a></h3>
 <p>We recommend <a href="https://docs.astral.sh/uv/">uv</a> for managing Python and the project virtual environment. uv can download the required Python version and create a lightweight <code>.venv</code> in the project directory without an additional environment manager.</p>
-<p>Install uv with the system Python's pip, then create and activate a Python 3.10 virtual environment from the PaddleScience project root. uv downloads Python 3.10 automatically when it is not installed.</p>
+<p>Install uv with the system Python's pip, then create and activate a Python 3.12 virtual environment from the PaddleScience project root. uv downloads Python 3.12 automatically when it is not installed.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux / macOS</label><label for="__tabbed_2_2">Windows PowerShell</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>uv
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>PaddleScience
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.10<span class="w"> </span>.venv
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>.venv
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">py</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-user</span> <span class="n">uv</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd </span><span class="n">PaddleScience</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">uv</span> <span class="n">venv</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">10</span> <span class="p">.</span><span class="n">venv</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">uv</span> <span class="n">venv</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="p">.</span><span class="n">venv</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
 </span></code></pre></div>
 </div>
@@ -5490,11 +5490,11 @@ Therefore, after the image pull and container construction are completed, please
 </div>
 <p>Use <code>uv pip install</code> to install subsequent Python packages into the active <code>.venv</code>.</p>
 <h3 id="13-install-paddlepaddle">1.3 Install PaddlePaddle<a class="headerlink" href="#13-install-paddlepaddle" title="Permanent link">&para;</a></h3>
-<p>Please visit the <a href="https://www.paddlepaddle.org.cn/install/quick?docurl=/documentation/docs/en/develop/install/pip/linux-pip.html">PaddlePaddle</a> website according to your environment. We recommend installing PaddlePaddle <font color="red"><b>3.0+ stable or the latest develop version</b></font>.</p>
-<p>After installation, run the following command to verify that PaddlePaddle is installed properly:</p>
+<p>Visit the <a href="https://www.paddlepaddle.org.cn/install/quick?docurl=/documentation/docs/en/develop/install/pip/linux-pip.html">PaddlePaddle installation page</a> and install <strong>PaddlePaddle 3.0+ stable or the latest develop release</strong>.</p>
+<p>Run the command below to verify the installation:</p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import paddle; paddle.utils.run_check()"</span>
 </span></code></pre></div>
-<p>If you see <code>PaddlePaddle is installed successfully! Let's start deep learning with PaddlePaddle now.</code>, PaddlePaddle is ready and you can proceed to install PaddleScience.</p>
+<p>If the terminal prints <code>PaddlePaddle is installed successfully! Let's start deep learning with PaddlePaddle now.</code>, PaddlePaddle is installed.</p>
 <h3 id="14-install-paddlescience">1.4 Install PaddleScience<a class="headerlink" href="#14-install-paddlescience" title="Permanent link">&para;</a></h3>
 <h4 id="141-install-basic-functions">1.4.1 Install Basic Functions<a class="headerlink" href="#141-install-basic-functions" title="Permanent link">&para;</a></h4>
 <p>Choose <strong>one</strong> of the following three installation methods.</p>
@@ -5503,13 +5503,11 @@ Therefore, after the image pull and container construction are completed, please
 <div class="tabbed-block">
 <p>Execute the following command to clone the PaddleScience source code from github and install PaddleScience in editable mode.</p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span>https://github.com/PaddlePaddle/PaddleScience.git
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># If cloning from GitHub is slow, you can use the Gitee mirror:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># If cloning from GitHub is slow, use the Gitee mirror:</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># git clone -b develop https://gitee.com/paddlepaddle/PaddleScience.git</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nb">cd</span><span class="w"> </span>PaddleScience
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># install paddlesci in editable mode</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--default-index<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--default-index<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -5731,14 +5729,15 @@ Therefore, after the image pull and container construction are completed, please
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
+<p>Prebuilt wheels support Python 3.10 only. If you use Python 3.12, build Open3D from source.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span>PaddleScience
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>ppsci/externals/Open3D
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># install from whl(cuda 118)(recommended)</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>https://paddle-qa.bj.bcebos.com/Open3D/whl/cuda11.8/latest/open3d-0.18.0-cp310-cp310-linux_x86_64.whl
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># install from whl(cuda 123)(recommended)</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>https://paddle-qa.bj.bcebos.com/Open3D/whl/cuda12.3/latest/open3d-0.18.0-cp310-cp310-linux_x86_64.whl
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="c1"># install from source: https://github.com/PFCCLab/Open3D?tab=readme-ov-file#build-and-install</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Build from source (recommended for Python 3.12): https://github.com/PFCCLab/Open3D?tab=readme-ov-file#build-and-install</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Prebuilt wheel (Python 3.10 only, CUDA 11.8)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>https://paddle-qa.bj.bcebos.com/Open3D/whl/cuda11.8/latest/open3d-0.18.0-cp310-cp310-linux_x86_64.whl
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># Prebuilt wheel (Python 3.10 only, CUDA 12.3)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>https://paddle-qa.bj.bcebos.com/Open3D/whl/cuda12.3/latest/open3d-0.18.0-cp310-cp310-linux_x86_64.whl
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">

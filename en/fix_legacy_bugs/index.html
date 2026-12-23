@@ -5409,17 +5409,17 @@
 
 
 <h1 id="paddlescience">PaddleScience<a class="headerlink" href="#paddlescience" title="Permanent link">&para;</a></h1>
-<p><a class="glightbox" data-type="image" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/paddlescience_logo.svg"><img alt="paddlescience_icon" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/paddlescience_logo.svg" /></a></p>
-<blockquote>
+<div align="center">
+<p><a href="https://github.com/PaddlePaddle/PaddleScience"><img class="off-glb" src="https://paddle-org.bj.bcebos.com/paddlescience/docs/paddlescience_logo.svg" alt="PaddleScience" width="460"></a></p>
 <p><em>Developed with <a href="https://www.paddlepaddle.org.cn/en">PaddlePaddle</a></em></p>
-</blockquote>
-<p><a href="https://pypi.org/project/paddlesci/"><img alt="Version" src="https://img.shields.io/pypi/v/paddlesci" /></a>
-<a href="https://pypi.org/project/paddlesci/"><img alt="Python Version" src="https://img.shields.io/pypi/pyversions/paddlesci" /></a>
-<a href="https://github.com/astral-sh/uv"><img alt="uv" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json" /></a>
-<a href="/PaddleScience/en/fix_legacy_bugs/"><img alt="Doc" src="https://img.shields.io/readthedocs/paddlescience-docs/latest" /></a>
-<a href="https://github.com/psf/black"><img alt="Code Style" src="https://img.shields.io/badge/code_style-black-black" /></a>
-<a href="https://hydra.cc/"><img alt="Hydra" src="https://img.shields.io/badge/config-hydra-89b8cd" /></a>
-<a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE"><img alt="License" src="https://img.shields.io/github/license/PaddlePaddle/PaddleScience" /></a></p>
+<p><a href="https://pypi.org/project/paddlesci/"><img alt="PyPI Version" src="https://img.shields.io/pypi/v/paddlesci?style=flat-square" /></a>
+<a href="https://pypi.org/project/paddlesci/"><img alt="Python Version" src="https://img.shields.io/pypi/pyversions/paddlesci?style=flat-square" /></a>
+<a href="/PaddleScience/en/fix_legacy_bugs/"><img alt="Documentation" src="https://img.shields.io/readthedocs/paddlescience-docs/latest?style=flat-square" /></a>
+<a href="https://github.com/astral-sh/uv"><img alt="uv" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json&amp;style=flat-square" /></a>
+<a href="https://github.com/psf/black"><img alt="Code Style: Black" src="https://img.shields.io/badge/code_style-black-000000?style=flat-square" /></a>
+<a href="https://hydra.cc/"><img alt="Hydra" src="https://img.shields.io/badge/config-hydra-89b8cd?style=flat-square" /></a>
+<a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/LICENSE"><img alt="License" src="https://img.shields.io/github/license/PaddlePaddle/PaddleScience?style=flat-square" /></a></p>
+</div>
 <style>
     .container {
         display: flex;
@@ -5467,18 +5467,14 @@
 </style>
 
 <h2 id="description">👀Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p>PaddleScience is a scientific computing toolkit built on the deep learning framework PaddlePaddle. Leveraging deep neural networks and PaddlePaddle's automatic (higher-order) differentiation engine, it addresses problems across physics, chemistry, meteorology, and engineering. It supports physics-driven, data-driven, and physics-data hybrid solving paradigms, and provides clean APIs and comprehensive documentation for both end users and secondary development.</p>
+<p>PaddleScience is a deep-learning toolkit for scientific computing built on <a href="https://www.paddlepaddle.org.cn/en">PaddlePaddle</a>. It combines neural networks with higher-order automatic differentiation to solve problems across mathematics, engineering science, materials science, earth sciences, and chemical sciences. It unifies physics-driven, data-driven, and hybrid solving paradigms with modular APIs and complete documentation.</p>
 <h2 id="feature">✨Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#22-training-acceleration">training acceleration</a></strong> ⚡ (experimental): enable <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_2">graph compilation</a></strong>, <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_3">jet forward-mode differentiation</a></strong>, and <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_4">CUDA Graph</a></strong> with a single line of configuration. The three are independent and can be combined to significantly speed up training.</li>
-<li>Supports <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_1_2">experiment source tracking</a></strong> and <strong><a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_2_2">one-click parallel experiment launching</a></strong> to boost research productivity.</li>
-<li>Supports sampling and Boolean operations on both primitive geometries and complex STL meshes.</li>
-<li>Supports Dirichlet, Neumann, Robin, and custom boundary conditions.</li>
-<li>Supports physics-driven, data-driven, and hybrid solving paradigms across 20+ cases in fluid dynamics, structural mechanics, meteorology, materials, and chemistry.</li>
-<li>Supports structured logging and visualization output.</li>
-<li>Provides full type hints, end-to-end user &amp; contributor documentation, and quick-start AI Studio projects for classic cases.</li>
-<li>Supports SymPy-based symbolic equation definitions and coupled equation systems.</li>
-<li>More features are actively under development...</li>
+<li><strong>Unified Solving Paradigms</strong>: Supports physics-driven, data-driven, and hybrid solving across 90+ cases in five scientific domains.</li>
+<li><strong>Training Acceleration</strong>: Enables <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_2">graph compilation</a>, <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_3">jet forward-mode differentiation</a>, or <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_4">CUDA Graph</a> with one configuration line (<a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#22-training-acceleration">experimental</a>); all three combine independently.</li>
+<li><strong>Geometry &amp; Symbolic Equations</strong>: Models primitive geometries, STL mesh sampling and Boolean operations, and standard or custom boundary conditions. Defines symbolic equations and coupled systems with SymPy.</li>
+<li><strong>Research Workflow</strong>: Integrates <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_1_2">experiment source tracking</a>, <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_2_2">parallel experiment launching</a>, structured logging, and visualization output.</li>
+<li><strong>Developer &amp; Hardware Support</strong>: Provides full type hints, bilingual user and developer documentation, and <a href="/PaddleScience/en/fix_legacy_bugs/multi_device/">multi-hardware support</a>.</li>
 </ul>
 <p><a class="glightbox" href="https://paddle-org.bj.bcebos.com/paddlescience/docs/overview/panorama.png" data-type="image"><img src="https://paddle-org.bj.bcebos.com/paddlescience/docs/overview/panorama.png" alt="panorama" width="100%" height="auto"></a></p>
 <h2 id="case-list">📝Case List<a class="headerlink" href="#case-list" title="Permanent link">&para;</a></h2>
@@ -5652,6 +5648,24 @@
 <td>-</td>
 <td><a href="https://arxiv.org/abs/2406.03923">Paper</a></td>
 </tr>
+<tr>
+<td>Operator Learning</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/neuraloperator/">NeuralOperator</a></td>
+<td>Data-driven</td>
+<td>TFNO / UNO / SFNO</td>
+<td>Supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/neuraloperator/darcy_flow/darcy_train_16.npy">Darcy Train</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/neuraloperator/darcy_flow/darcy_test_16.npy">Darcy Test 16</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/neuraloperator/darcy_flow/darcy_test_32.npy">Darcy Test 32</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/neuraloperator/SWE_data/train_SWE_32x64.npy">SWE Train</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/neuraloperator/SWE_data/test_SWE_32x64.npy">SWE Test 32</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/neuraloperator/SWE_data/test_SWE_64x128.npy">SWE Test 64</a></td>
+<td><a href="https://arxiv.org/abs/2010.08895">Paper</a></td>
+</tr>
+<tr>
+<td>Generative Model</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/wgan_gp/">Gradient Penalty Application in Image Generation</a></td>
+<td>Data-driven</td>
+<td>WGAN GP</td>
+<td>Supervised Learning</td>
+<td><a href="https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz">CIFAR-10</a><br><a href="http://www.iro.umontreal.ca/~lisa/deep/data/mnist/mnist.pkl.gz">MNIST</a></td>
+<td><a href="https://arxiv.org/abs/1704.00028">Paper</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -5677,7 +5691,7 @@
 <td>Data-driven</td>
 <td>Transolver</td>
 <td>Supervised Learning</td>
-<td><a href="http://www.nobuyuki-umetani.com/publication/mlcfd_data.zip">Data</a></td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlecfd/datasets/pptransformer/mlcfd_data.zip">Data</a></td>
 <td><a href="https://arxiv.org/abs/2402.02366">Paper</a></td>
 </tr>
 <tr>
@@ -5688,6 +5702,15 @@
 <td>Supervised Learning</td>
 <td><a href="https://dataset.bj.bcebos.com/PaddleScience/DNNFluid-Car/DrivAer%2B%2B/data.tar">Data</a></td>
 <td><a href="https://www.researchgate.net/publication/378937154_DrivAerNet_A_Parametric_Car_Dataset_for_Data-Driven_Aerodynamic_Design_and_Graph-Based_Drag_Prediction">Paper</a></td>
+</tr>
+<tr>
+<td>Vehicle Surface Drag Prediction</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/drivaernetplusplus/">DrivAerNet++</a></td>
+<td>Data-driven</td>
+<td>RegPointNet</td>
+<td>Supervised Learning</td>
+<td><a href="https://dataset.bj.bcebos.com/PaddleScience/DNNFluid-Car/DrivAer%2B%2B/DrivAer%2B%2B_Points.tar">Data</a><br><a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/OYU2FG">Dataverse</a></td>
+<td><a href="https://github.com/Mohamedelrefaie/DrivAerNet/tree/main/DeepSurrogates">Project</a></td>
 </tr>
 <tr>
 <td>1D Linear Convection Problem</td>
@@ -5768,7 +5791,7 @@
 <td>MLP</td>
 <td>Semi-supervised Learning</td>
 <td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/cylinder2d_unsteady_Re100/cylinder2d_unsteady_Re100_dataset.tar">Data</a></td>
-<td><a href="https://arxiv.org/abs/2004.08826">Paper</a></td>
+<td>-</td>
 </tr>
 <tr>
 <td>Unsteady Incompressible Flow</td>
@@ -5778,6 +5801,33 @@
 <td>Supervised Learning</td>
 <td><a href="https://github.com/zabaras/transformer-physx">Data</a></td>
 <td><a href="https://arxiv.org/abs/2010.03957">Paper</a></td>
+</tr>
+<tr>
+<td>Incompressible Flow</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/nsfnet/">NSFNets</a></td>
+<td>Physics-driven</td>
+<td>MLP</td>
+<td>Unsupervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/NSFNet/cylinder_nektar_wake.mat">Data</a></td>
+<td><a href="https://arxiv.org/abs/2003.06496">Paper</a></td>
+</tr>
+<tr>
+<td>Unsteady Incompressible Flow</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/nsfnet4/">NSFNet4</a></td>
+<td>Physics-driven</td>
+<td>MLP</td>
+<td>Unsupervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/NSFNet/NSF4_data.zip">JHTDB</a></td>
+<td><a href="https://arxiv.org/abs/2003.06496">Paper</a></td>
+</tr>
+<tr>
+<td>Spatiotemporal PDE</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/phycrnet/">PhyCRNet</a></td>
+<td>Physics-driven</td>
+<td>PhyCRNet</td>
+<td>Unsupervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/PhyCRNet/burgers_1501x2x128x128.mat">Data</a></td>
+<td><a href="https://arxiv.org/abs/2106.14103">Paper</a></td>
 </tr>
 <tr>
 <td>Compressible Flow</td>
@@ -5822,7 +5872,7 @@
 <td>AMGNet</td>
 <td>Supervised Learning</td>
 <td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/AMGNet/data.zip">Data</a></td>
-<td><a href="https://arxiv.org/abs/1810.08217">Paper</a></td>
+<td><a href="https://doi.org/10.1080/09540091.2022.2131737">Paper</a></td>
 </tr>
 <tr>
 <td>Fluid-Structure Interaction</td>
@@ -5831,7 +5881,7 @@
 <td>MLP</td>
 <td>Semi-supervised Learning</td>
 <td><a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/examples/fsi/VIV_Training_Neta100.mat">Data</a></td>
-<td><a href="https://arxiv.org/abs/2206.03864">Paper</a></td>
+<td>-</td>
 </tr>
 <tr>
 <td>Multiphase Flow</td>
@@ -5876,16 +5926,25 @@
 <td>CNN</td>
 <td>Supervised Learning</td>
 <td><a href="https://drive.google.com/drive/folders/1K7upSyHAIVtsyNAqe6P8TY1nS5WpxJ2c">Data1</a><br><a href="https://drive.google.com/drive/folders/1pVW4epkeHkT2WHZB7Dym5IURcfOP4cXu">Data2</a><br><a href="https://drive.google.com/drive/folders/1xIY_jIu-hNcRY-TTf4oYX1Xg4_fx8ZvD">Data3</a></td>
-<td><a href="https://arxiv.org/pdf/2202.11214.pdf">Paper</a></td>
+<td><a href="https://doi.org/10.1038/s42256-021-00402-2">Paper</a></td>
 </tr>
 <tr>
 <td>Flow Field Prediction</td>
-<td><a href="https://aistudio.baidu.com/projectdetail/5379212">Catheter</a></td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/catheter/">Catheter</a></td>
 <td>Data-driven</td>
 <td>FNO</td>
 <td>Supervised Learning</td>
 <td><a href="https://aistudio.baidu.com/datasetdetail/291940">Data</a></td>
 <td><a href="https://www.science.org/doi/pdf/10.1126/sciadv.adj1741">Paper</a></td>
+</tr>
+<tr>
+<td>Flow Field Prediction</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/fundiff/">FunDiff</a></td>
+<td>Data-driven</td>
+<td>FAE + DiT</td>
+<td>Supervised Learning</td>
+<td><a href="https://drive.google.com/drive/folders/1GX5uG_3R-yfuP9nMIk0v7ChuEytYwYPW?usp=drive_link">Data</a></td>
+<td><a href="https://arxiv.org/abs/2506.07902v1">Paper</a></td>
 </tr>
 <tr>
 <td>Solver Coupling</td>
@@ -6004,6 +6063,15 @@
 <td>-</td>
 <td><a href="https://doi.org/10.1063/5.0194245">Paper</a></td>
 </tr>
+<tr>
+<td>Thermal Simulation</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/phygeonet/">PhyGeoNet</a></td>
+<td>Physics-driven</td>
+<td>USCNN</td>
+<td>Unsupervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/PhyGeoNet/heat_equation.npz">Heat</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/PhyGeoNet/heat_equation_bc.npz">Heat BC</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/PhyGeoNet/heat_equation_bc_test.npz">Heat BC Test</a></td>
+<td><a href="https://www.sciencedirect.com/science/article/pii/S0021999120308536?via%3Dihub">Paper</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -6049,6 +6117,42 @@
 <td>Supervised Learning</td>
 <td>Coming Soon</td>
 <td><a href="https://arxiv.org/pdf/2507.00584">Paper</a></td>
+</tr>
+<tr>
+<td>Solar Cell Performance Prediction</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/perovskite_solar_cells_nn/">Perovskite Solar Cell Performance Prediction (psc_NN)</a></td>
+<td>Data-driven</td>
+<td>MLP</td>
+<td>Supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/psc/data.zip">PDP</a></td>
+<td><a href="https://onlinelibrary.wiley.com/doi/10.1002/apxr.202400060">Paper</a></td>
+</tr>
+<tr>
+<td>Battery Material Performance Prediction</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/MLP_LI/">Lithium-ion Battery Electrode Material Performance Prediction (Battery_LI)</a></td>
+<td>Data-driven</td>
+<td>MLP</td>
+<td>Supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/docs/MP_data_down_loading(train+validate).csv">Train / Val</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/docs/MP_data_down_loading(train+validate+test).csv">Full Data</a></td>
+<td><a href="https://doi.org/10.1016/j.gee.2022.10.002">Paper</a></td>
+</tr>
+<tr>
+<td>Material Classification</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/xrdmatch/">XRDMatch</a></td>
+<td>Data-driven</td>
+<td>VGG</td>
+<td>Semi-supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/xrdmatch/lbs.csv">Labeled</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/xrdmatch/ulbs.csv">Unlabeled</a></td>
+<td><a href="https://pubs.rsc.org/en/content/articlelanding/2024/ee/d4ee02970d">Paper</a></td>
+</tr>
+<tr>
+<td>Composite Strength Prediction</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/CNN_UTS/">Composite Ultimate Tensile Strength Prediction (CNN_UTS)</a></td>
+<td>Data-driven</td>
+<td>ResNet-18</td>
+<td>Supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/CNN_UTS/Dataset.zip">Data</a></td>
+<td><a href="https://pubs.acs.org/doi/10.1021/acsmaterialslett.4c02424">Paper</a></td>
 </tr>
 </tbody>
 </table>
@@ -6102,7 +6206,7 @@
 <td>Data-driven</td>
 <td>GAN</td>
 <td>Supervised Learning</td>
-<td><a href="https://app.globus.org/file-manager?origin_id=945b3c9e-0f8c-11ed-8daf-9f359c660fbd&amp;origin_path=%2F~%2Fdata%2F">MRMS</a></td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/nowcastnet/mrms.tar">MRMS</a></td>
 <td><a href="https://www.nature.com/articles/s41586-023-06184-4">Paper</a></td>
 </tr>
 <tr>
@@ -6241,15 +6345,6 @@
 <td><a href="https://arxiv.org/abs/2301.10343">Paper</a></td>
 </tr>
 <tr>
-<td>Generative Model</td>
-<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/wgan_gp/">Gradient Penalty Application in Image Generation</a></td>
-<td>Data-driven</td>
-<td>WGAN GP</td>
-<td>Supervised Learning</td>
-<td><a href="https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz">Data1</a><br><a href="http://www.iro.umontreal.ca/~lisa/deep/data/mnist/mnist.pkl.gz">Data2</a></td>
-<td><a href="https://github.com/igul222/improved_wgan_training">Paper</a></td>
-</tr>
-<tr>
 <td>Remote Sensing Image Segmentation</td>
 <td><a href="/PaddleScience/en/fix_legacy_bugs/examples/UTAE/">UTAE Remote Sensing Time Series Semantic/Panoptic Segmentation</a></td>
 <td>Data-driven</td>
@@ -6257,6 +6352,69 @@
 <td>Supervised Learning</td>
 <td><a href="https://zenodo.org/records/5012942">PASTIS</a></td>
 <td><a href="https://arxiv.org/abs/2107.07933">Paper</a></td>
+</tr>
+<tr>
+<td>Weather Forecasting</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/weather_rf/">Weather RF Precipitation Nowcasting</a></td>
+<td>Data-driven</td>
+<td>Rectified Flow</td>
+<td>Supervised Learning</td>
+<td><a href="https://registry.opendata.aws/sevir/">SEVIR</a></td>
+<td><a href="https://arxiv.org/abs/2605.31204">Paper</a></td>
+</tr>
+<tr>
+<td>Weather Forecasting</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/aurora/">Aurora Weather Forecasting</a></td>
+<td>Data-driven</td>
+<td>Perceiver + 3D Swin</td>
+<td>Supervised Learning</td>
+<td><a href="https://weatherbench2.readthedocs.io/en/latest/data-guide.html">ERA5</a></td>
+<td><a href="https://github.com/microsoft/aurora">Project</a></td>
+</tr>
+<tr>
+<td>Weather Forecasting</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/stldm/">STLDM Precipitation Nowcasting</a></td>
+<td>Data-driven</td>
+<td>Latent Diffusion</td>
+<td>Supervised Learning</td>
+<td><a href="https://github.com/sxjscience/HKO-7#download-the-hko-7-dataset-and-use-the-iterator">HKO-7</a><br><a href="https://huggingface.co/sqfoo/STLDM_official">Sample</a></td>
+<td><a href="https://openreview.net/forum?id=f4oJwXn3qg">Paper</a></td>
+</tr>
+<tr>
+<td>Weather Forecasting</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/earthformer/">EarthFormer Weather Forecasting</a></td>
+<td>Data-driven</td>
+<td>Cuboid Transformer</td>
+<td>Supervised Learning</td>
+<td><a href="https://tianchi.aliyun.com/dataset/98942">ICAR-ENSO</a><br><a href="https://nbviewer.org/github/MIT-AI-Accelerator/eie-sevir/blob/master/examples/SEVIR_Tutorial.ipynb#download">SEVIR</a></td>
+<td><a href="https://arxiv.org/abs/2207.05833">Paper</a></td>
+</tr>
+<tr>
+<td>Weather Forecasting</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/mosaic/">Mosaic Global Probabilistic Weather Forecasting</a></td>
+<td>Data-driven</td>
+<td>Transformer UNet</td>
+<td>Supervised Learning</td>
+<td><a href="https://weatherbench2.readthedocs.io/en/latest/data-guide.html">ERA5</a></td>
+<td><a href="https://arxiv.org/abs/2604.16429">Paper</a></td>
+</tr>
+<tr>
+<td>Weather Forecasting</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/ucast/">U-Cast Weather Forecasting</a></td>
+<td>Data-driven</td>
+<td>UNet</td>
+<td>Supervised Learning</td>
+<td><a href="https://github.com/google-research/weatherbench2">ERA5</a></td>
+<td><a href="https://arxiv.org/abs/2604.09041">Paper</a></td>
+</tr>
+<tr>
+<td>Atmospheric Pollutants</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/iops/">IOPS Pollution Source Identification</a></td>
+<td>Data-driven</td>
+<td>MLP</td>
+<td>Supervised Learning</td>
+<td><a href="https://github.com/PaddlePaddle/PaddleScience/blob/develop/examples/iops/trainData.xlsx">Data</a></td>
+<td>-</td>
 </tr>
 </tbody>
 </table>
@@ -6304,6 +6462,24 @@
 <td><a href="https://github.com/junxia97/IFM">IFM</a></td>
 <td><a href="https://openreview.net/pdf?id=NLFqlDeuzt">Paper</a></td>
 </tr>
+<tr>
+<td>Molecular Generation</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/synthemol/">SyntheMol</a></td>
+<td>Data-driven</td>
+<td>Chemprop + MCTS</td>
+<td>Supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/synthemol/Data.zip">Data</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/synthemol/resources.zip">Resources</a></td>
+<td><a href="https://www.nature.com/articles/s42256-024-00809-7">Paper</a></td>
+</tr>
+<tr>
+<td>Molecular Property Prediction</td>
+<td><a href="/PaddleScience/en/fix_legacy_bugs/examples/tadf/">TADF Property Prediction</a></td>
+<td>Data-driven</td>
+<td>MLP</td>
+<td>Supervised Learning</td>
+<td><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/TADF/Est/Est.dat">Est</a> / <a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/TADF/f/f.dat">f</a><br><a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/TADF/angle/angle.dat">angle</a> / <a href="https://paddle-org.bj.bcebos.com/paddlescience/datasets/TADF/smis.txt">smis</a></td>
+<td><a href="https://doi.org/10.1021/acs.jpcc.3c05337">Paper</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -6315,13 +6491,11 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>develop<span class="w"> </span>https://github.com/PaddlePaddle/PaddleScience.git
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># If cloning from GitHub is slow, you can use the Gitee mirror:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># If cloning from GitHub is slow, use the Gitee mirror:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># git clone -b develop https://gitee.com/paddlepaddle/PaddleScience.git</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">cd</span><span class="w"> </span>PaddleScience
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># install paddlesci in editable mode</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--default-index<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--default-index<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6336,13 +6510,13 @@
 <p><strong>Complete Installation Guide</strong>: <a href="./install_setup/">Installation and Setup</a></p>
 <h2 id="recent-updates">🕘Recent Updates<a class="headerlink" href="#recent-updates" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Training Acceleration (Experimental)</strong>: <code>Solver</code> supports <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_2">Graph Compilation</a> (<code>cinn=True</code>, static graph and CINN full-graph compilation), <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_3">jet Forward-Mode Differentiation</a> (<code>jet=True</code>, Taylor-mode forward differentiation) and <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_4">CUDA Graph</a> (<code>cuda_graph=True</code>, capturing and replaying the whole training step); up to <strong>25.8x</strong> speedup over eager execution.</li>
-<li><strong>New Frontier Scientific Computing Examples</strong>: Added native PaddlePaddle <a href="/PaddleScience/en/fix_legacy_bugs/examples/aurora/">Aurora</a> foundation atmospheric model (ERA5 &amp; Solver workflows), <a href="/PaddleScience/en/fix_legacy_bugs/examples/climax/">ClimaX</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/kmcast/">KMCast</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/transolver/">Transolver</a> (car aerodynamics), <a href="/PaddleScience/en/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/preformer/">Preformer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/UTAE/">UTAE</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/tadf/">TADF</a>, and more.</li>
-<li><strong>Documentation Upgrade</strong>: Added full English documentation support, and recommend using <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> to help explore the codebase.</li>
-<li><a href="https://www.metax-tech.com/">MetaX</a> and <a href="http://www.tecorigin.com/cn/index.html">Tecorigin</a> completed phase-1 adaptation with PaddleScience; see <a href="/PaddleScience/en/fix_legacy_bugs/multi_device/">Multi-Hardware Support</a>.</li>
+<li><strong>Training Acceleration (Experimental)</strong>: <code>Solver</code> adds <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_2">graph compilation</a> (<code>cinn=True</code>), <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_3">jet forward-mode differentiation</a> (<code>jet=True</code>), and <a href="/PaddleScience/en/fix_legacy_bugs/user_guide/#__tabbed_15_4">CUDA Graph</a> (<code>cuda_graph=True</code>). Training runs up to <strong>25.8x</strong> faster than eager execution.</li>
+<li><strong>New Frontier Cases</strong>: Added <a href="/PaddleScience/en/fix_legacy_bugs/examples/aurora/">Aurora</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/climax/">ClimaX</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/kmcast/">KMCast</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/transolver/">Transolver</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/meteoformer/">MeteoFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/climateformer/">ClimateFormer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/preformer/">Preformer</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/UTAE/">UTAE</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/xrdmatch/">xrdmatch</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/CNN_UTS/">CNN_UTS</a>, <a href="/PaddleScience/en/fix_legacy_bugs/examples/tadf/">TADF</a>, and more.</li>
+<li><strong>Documentation Upgrade</strong>: Added full English documentation and <a href="https://deepwiki.com/PaddlePaddle/PaddleScience">DeepWiki</a> codebase exploration.</li>
+<li><strong>Multi-Hardware Support</strong>: PaddleScience completed phase-1 adaptation for <a href="https://www.metax-tech.com/">MetaX</a> and <a href="http://www.tecorigin.com/cn/index.html">Tecorigin</a>; see <a href="/PaddleScience/en/fix_legacy_bugs/multi_device/">Multi-Hardware Support</a>.</li>
 </ul>
 <h2 id="ecosystem-tools">🎈Ecosystem Tools<a class="headerlink" href="#ecosystem-tools" title="Permanent link">&para;</a></h2>
-<p>In addition to PaddleScience, PaddlePaddle supports a wide range of scientific computing toolkits and foundational libraries:</p>
+<p>In addition to PaddleScience, PaddlePaddle supports the following scientific computing toolkits and libraries:</p>
 <table>
 <thead>
 <tr>
@@ -6420,11 +6594,11 @@
 </tbody>
 </table>
 <h2 id="support">💬Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h2>
-<p>If you have questions or suggestions while using PaddleScience, please start a topic in <a href="https://github.com/PaddlePaddle/PaddleScience/discussions/new?category=general"><strong>Discussions</strong></a> or open an <a href="https://github.com/PaddlePaddle/PaddleScience/issues/new/choose"><strong>Issue</strong></a>. Our maintainers will be glad to help.</p>
+<p>Ask questions in <a href="https://github.com/PaddlePaddle/PaddleScience/discussions/new?category=general">Discussions</a> or report bugs and feature requests in <a href="https://github.com/PaddlePaddle/PaddleScience/issues/new/choose">Issues</a>.</p>
 <h2 id="thanks">❤️Thanks<a class="headerlink" href="#thanks" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
-<p>Parts of PaddleScience's modules and example designs are inspired by outstanding open-source toolkits including <a href="https://github.com/NVIDIA/modulus/tree/main">NVIDIA-Modulus</a>, <a href="https://github.com/lululxvi/deepxde/tree/master">DeepXDE</a>, <a href="https://github.com/PaddlePaddle/PaddleNLP/tree/develop">PaddleNLP</a>, and <a href="https://github.com/PaddlePaddle/PaddleClas/tree/develop">PaddleClas</a>.</p>
+<p>PaddleScience adapts parts of its modules and examples from <a href="https://github.com/NVIDIA/modulus/tree/main">NVIDIA-Modulus</a>, <a href="https://github.com/lululxvi/deepxde/tree/master">DeepXDE</a>, <a href="https://github.com/PaddlePaddle/PaddleNLP/tree/develop">PaddleNLP</a>, and <a href="https://github.com/PaddlePaddle/PaddleClas/tree/develop">PaddleClas</a>.</p>
 </li>
 <li>
 <p>Part of PaddleScience's code is contributed by the following outstanding developers (sorted by <a href="https://github.com/PaddlePaddle/PaddleScience/graphs/contributors">Contributors</a>):</p>
