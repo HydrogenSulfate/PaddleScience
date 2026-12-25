@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../images/icons/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -44,7 +44,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -7230,6 +7230,59 @@
 </tbody>
 </table>
 <p>不开启 <code>jet</code> 时，四维方程的二阶反向图在 <code>cinn=1 cuda_graph=1</code> 下报 <code>CUDA error(905)</code>。开启 <code>jet=1</code> 后，三项加速方式稳定叠加，单步相对动态图提速 <strong>33.07 倍</strong>。完整训练总耗时从 8 分 08 秒（仅 <code>cuda_graph=1</code>）缩短至 4 分 38 秒。最终精度与仅 <code>cuda_graph=1</code> 一致（<code>l2_err</code> 为 <code>3.2004e-03</code> 对 <code>3.2491e-03</code>）。</p>
+<p><a href=".././examples/euler_beam/">Euler Beam</a>（一维四阶）同样支持三项加速方式叠加。测试环境同上，按默认配置训练 10000 个 epoch，每 1000 个 epoch 评估一次。CUDA Graph 两组运行均关闭每步写盘（<code>TRAIN.save_latest=false</code>）；动态图与 <code>cinn=1 jet=1</code> 单步耗时引自 "jet 前向微分" 标签页：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模式</th>
+<th style="text-align: left;">单步耗时（中位数）</th>
+<th style="text-align: left;">相对动态图加速</th>
+<th style="text-align: left;">首个 iter 耗时</th>
+<th style="text-align: left;">训练阶段总耗时</th>
+<th style="text-align: left;">最终 loss</th>
+<th style="text-align: left;">最佳 L2Rel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">动态图（默认）</td>
+<td style="text-align: left;">24.85 ms</td>
+<td style="text-align: left;">1.00x</td>
+<td style="text-align: left;">0.70 s</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">0.00084</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cuda_graph=1</code></td>
+<td style="text-align: left;">3.49 ms</td>
+<td style="text-align: left;"><strong>7.12x</strong></td>
+<td style="text-align: left;">0.70 s</td>
+<td style="text-align: left;">39 s</td>
+<td style="text-align: left;">0.00002</td>
+<td style="text-align: left;">0.00084</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
+<td style="text-align: left;">3.24 ms</td>
+<td style="text-align: left;">7.67x</td>
+<td style="text-align: left;">63 s（含编译）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">0.00031</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>0.78 ms</strong></td>
+<td style="text-align: left;"><strong>31.86x</strong></td>
+<td style="text-align: left;">64.53 s（含编译）</td>
+<td style="text-align: left;"><strong>11 s</strong></td>
+<td style="text-align: left;">0.00002</td>
+<td style="text-align: left;"><strong>0.00031</strong></td>
+</tr>
+</tbody>
+</table>
+<p>叠加 <code>cuda_graph=1</code> 后，单步耗时相对动态图提速 <strong>31.86 倍</strong>，10000 个 epoch 的纯训练耗时缩短至 11 秒。两种模式下叠加 <code>cuda_graph=1</code> 前后的最佳 L2Rel（0.00084 与 0.00031）与最终 L2Rel（0.00182 与 0.00593）均完全一致。</p>
 <p>下面是各案例在最优开关组合下，相对动态图的单步耗时加速比（测试环境为单卡 NVIDIA A100 40GB、PaddlePaddle 3.5.0.dev20260914，详见对应标签页）：</p>
 <table>
 <thead>
@@ -7254,6 +7307,12 @@
 <td style="text-align: left;">CUDA Graph</td>
 </tr>
 <tr>
+<td style="text-align: left;">Euler Beam</td>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>31.86x</strong></td>
+<td style="text-align: left;">CUDA Graph</td>
+</tr>
+<tr>
 <td style="text-align: left;">gPINN 1D Poisson</td>
 <td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
 <td style="text-align: left;"><strong>25.79x</strong></td>
@@ -7265,19 +7324,9 @@
 <td style="text-align: left;"><strong>9.02x</strong></td>
 <td style="text-align: left;">CUDA Graph</td>
 </tr>
-<tr>
-<td style="text-align: left;">Euler Beam</td>
-<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
-<td style="text-align: left;"><strong>7.67x</strong></td>
-<td style="text-align: left;">jet 前向微分</td>
-</tr>
 </tbody>
 </table>
 <p>编译加速、jet 和 CUDA Graph 均为实验性功能，建议先在小规模上对比 loss 和最终指标，确认与动态图一致后再长时间训练。</p>
-<div class="admonition warning">
-<p class="admonition-title">已知不支持的写法</p>
-<p>约束的输出表达式中若对张量做切片索引（例如 <code>lambda d: d["u"][0:1]</code>），会在图捕获期间触发 <code>CUDA error(901) cudaErrorStreamCaptureInvalidated</code>。目前已确认 <a href=".././examples/euler_beam/">Euler Beam</a> 的 BC 约束受此影响，开启 <code>cuda_graph</code> 会直接报错；将这类表达式改写为 <code>paddle.index_select</code> 后可以正常捕获。该问题属于 Paddle 侧 <code>slice</code> 算子在 CUDA Graph 下的行为，遇到时请先回退到 <code>cuda_graph=0</code>。</p>
-</div>
 </div>
 </div>
 </div>
@@ -7605,7 +7654,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":{"alias":true,"default":"feat-v2.0","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../javascripts/bd_statistics.js"></script>

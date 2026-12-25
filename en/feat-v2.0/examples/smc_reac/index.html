@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../../images/icons/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -44,7 +44,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -5750,8 +5750,7 @@ Where SMILES are used to represent electrophiles, nucleophiles, catalytic ligand
 <span class="normal"><a href="#__codelineno-7-102">102</a></span>
 <span class="normal"><a href="#__codelineno-7-103">103</a></span>
 <span class="normal"><a href="#__codelineno-7-104">104</a></span>
-<span class="normal"><a href="#__codelineno-7-105">105</a></span>
-<span class="normal"><a href="#__codelineno-7-106">106</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">SuzukiMiyauraModel</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">Arch</span><span class="p">):</span>
+<span class="normal"><a href="#__codelineno-7-105">105</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="k">class</span><span class="w"> </span><span class="nc">SuzukiMiyauraModel</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">Arch</span><span class="p">):</span>
 </span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
 </span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9"></a>        <span class="bp">self</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">,</span> <span class="n">hidden_dim2</span><span class="p">,</span> <span class="n">hidden_dim3</span><span class="p">,</span> <span class="n">hidden_dim4</span><span class="p">,</span> <span class="n">output_dim</span>
 </span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10"></a>    <span class="p">):</span>
@@ -5815,42 +5814,41 @@ Where SMILES are used to represent electrophiles, nucleophiles, catalytic ligand
 </span><span id="__span-7-68"><a id="__codelineno-7-68" name="__codelineno-7-68"></a>        <span class="p">)</span>
 </span><span id="__span-7-69"><a id="__codelineno-7-69" name="__codelineno-7-69"></a>
 </span><span id="__span-7-70"><a id="__codelineno-7-70" name="__codelineno-7-70"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">weighted_average</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
-</span><span id="__span-7-71"><a id="__codelineno-7-71" name="__codelineno-7-71"></a>        <span class="n">weighted_sum</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span> <span class="o">*</span> <span class="n">w</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">weights</span><span class="p">))</span>
-</span><span id="__span-7-72"><a id="__codelineno-7-72" name="__codelineno-7-72"></a>
+</span><span id="__span-7-71"><a id="__codelineno-7-71" name="__codelineno-7-71"></a>        <span class="n">weight_list</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-7-72"><a id="__codelineno-7-72" name="__codelineno-7-72"></a>        <span class="n">weighted_sum</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">add_n</span><span class="p">([</span><span class="n">f</span> <span class="o">*</span> <span class="n">w</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">weight_list</span><span class="p">)])</span>
 </span><span id="__span-7-73"><a id="__codelineno-7-73" name="__codelineno-7-73"></a>        <span class="n">total_weight</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-</span><span id="__span-7-74"><a id="__codelineno-7-74" name="__codelineno-7-74"></a>
-</span><span id="__span-7-75"><a id="__codelineno-7-75" name="__codelineno-7-75"></a>        <span class="k">return</span> <span class="n">weighted_sum</span> <span class="o">/</span> <span class="n">total_weight</span>
-</span><span id="__span-7-76"><a id="__codelineno-7-76" name="__codelineno-7-76"></a>
-</span><span id="__span-7-77"><a id="__codelineno-7-77" name="__codelineno-7-77"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-</span><span id="__span-7-78"><a id="__codelineno-7-78" name="__codelineno-7-78"></a>        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">concat_to_tensor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="s2">"v"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-79"><a id="__codelineno-7-79" name="__codelineno-7-79"></a>
-</span><span id="__span-7-80"><a id="__codelineno-7-80" name="__codelineno-7-80"></a>        <span class="n">input_splits</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_or_sections</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-81"><a id="__codelineno-7-81" name="__codelineno-7-81"></a>
-</span><span id="__span-7-82"><a id="__codelineno-7-82" name="__codelineno-7-82"></a>        <span class="n">r1_input</span><span class="p">,</span> <span class="n">r2_input</span><span class="p">,</span> <span class="n">ligand_input</span><span class="p">,</span> <span class="n">base_input</span><span class="p">,</span> <span class="n">solvent_input</span> <span class="o">=</span> <span class="n">input_splits</span>
-</span><span id="__span-7-83"><a id="__codelineno-7-83" name="__codelineno-7-83"></a>
-</span><span id="__span-7-84"><a id="__codelineno-7-84" name="__codelineno-7-84"></a>        <span class="n">r1_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">r1_fc</span><span class="p">(</span><span class="n">r1_input</span><span class="p">)</span>
-</span><span id="__span-7-85"><a id="__codelineno-7-85" name="__codelineno-7-85"></a>
-</span><span id="__span-7-86"><a id="__codelineno-7-86" name="__codelineno-7-86"></a>        <span class="n">r2_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">r2_fc</span><span class="p">(</span><span class="n">r2_input</span><span class="p">)</span>
-</span><span id="__span-7-87"><a id="__codelineno-7-87" name="__codelineno-7-87"></a>
-</span><span id="__span-7-88"><a id="__codelineno-7-88" name="__codelineno-7-88"></a>        <span class="n">ligand_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ligand_fc</span><span class="p">(</span><span class="n">ligand_input</span><span class="p">)</span>
-</span><span id="__span-7-89"><a id="__codelineno-7-89" name="__codelineno-7-89"></a>
-</span><span id="__span-7-90"><a id="__codelineno-7-90" name="__codelineno-7-90"></a>        <span class="n">base_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_fc</span><span class="p">(</span><span class="n">base_input</span><span class="p">)</span>
-</span><span id="__span-7-91"><a id="__codelineno-7-91" name="__codelineno-7-91"></a>
-</span><span id="__span-7-92"><a id="__codelineno-7-92" name="__codelineno-7-92"></a>        <span class="n">solvent_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent_fc</span><span class="p">(</span><span class="n">solvent_input</span><span class="p">)</span>
-</span><span id="__span-7-93"><a id="__codelineno-7-93" name="__codelineno-7-93"></a>
-</span><span id="__span-7-94"><a id="__codelineno-7-94" name="__codelineno-7-94"></a>        <span class="n">features</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-7-95"><a id="__codelineno-7-95" name="__codelineno-7-95"></a>            <span class="n">r1_features</span><span class="p">,</span>
-</span><span id="__span-7-96"><a id="__codelineno-7-96" name="__codelineno-7-96"></a>            <span class="n">r2_features</span><span class="p">,</span>
-</span><span id="__span-7-97"><a id="__codelineno-7-97" name="__codelineno-7-97"></a>            <span class="n">ligand_features</span><span class="p">,</span>
-</span><span id="__span-7-98"><a id="__codelineno-7-98" name="__codelineno-7-98"></a>            <span class="n">base_features</span><span class="p">,</span>
-</span><span id="__span-7-99"><a id="__codelineno-7-99" name="__codelineno-7-99"></a>            <span class="n">solvent_features</span><span class="p">,</span>
-</span><span id="__span-7-100"><a id="__codelineno-7-100" name="__codelineno-7-100"></a>        <span class="p">]</span>
-</span><span id="__span-7-101"><a id="__codelineno-7-101" name="__codelineno-7-101"></a>
-</span><span id="__span-7-102"><a id="__codelineno-7-102" name="__codelineno-7-102"></a>        <span class="n">combined_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighted_average</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
-</span><span id="__span-7-103"><a id="__codelineno-7-103" name="__codelineno-7-103"></a>
-</span><span id="__span-7-104"><a id="__codelineno-7-104" name="__codelineno-7-104"></a>        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc_combined</span><span class="p">(</span><span class="n">combined_features</span><span class="p">)</span>
-</span><span id="__span-7-105"><a id="__codelineno-7-105" name="__codelineno-7-105"></a>        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_to_dict</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-7-106"><a id="__codelineno-7-106" name="__codelineno-7-106"></a>        <span class="k">return</span> <span class="n">output</span>
+</span><span id="__span-7-74"><a id="__codelineno-7-74" name="__codelineno-7-74"></a>        <span class="k">return</span> <span class="n">weighted_sum</span> <span class="o">/</span> <span class="n">total_weight</span>
+</span><span id="__span-7-75"><a id="__codelineno-7-75" name="__codelineno-7-75"></a>
+</span><span id="__span-7-76"><a id="__codelineno-7-76" name="__codelineno-7-76"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span id="__span-7-77"><a id="__codelineno-7-77" name="__codelineno-7-77"></a>        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">concat_to_tensor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="s2">"v"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-78"><a id="__codelineno-7-78" name="__codelineno-7-78"></a>
+</span><span id="__span-7-79"><a id="__codelineno-7-79" name="__codelineno-7-79"></a>        <span class="n">input_splits</span> <span class="o">=</span> <span class="n">paddle</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_or_sections</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-80"><a id="__codelineno-7-80" name="__codelineno-7-80"></a>
+</span><span id="__span-7-81"><a id="__codelineno-7-81" name="__codelineno-7-81"></a>        <span class="n">r1_input</span><span class="p">,</span> <span class="n">r2_input</span><span class="p">,</span> <span class="n">ligand_input</span><span class="p">,</span> <span class="n">base_input</span><span class="p">,</span> <span class="n">solvent_input</span> <span class="o">=</span> <span class="n">input_splits</span>
+</span><span id="__span-7-82"><a id="__codelineno-7-82" name="__codelineno-7-82"></a>
+</span><span id="__span-7-83"><a id="__codelineno-7-83" name="__codelineno-7-83"></a>        <span class="n">r1_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">r1_fc</span><span class="p">(</span><span class="n">r1_input</span><span class="p">)</span>
+</span><span id="__span-7-84"><a id="__codelineno-7-84" name="__codelineno-7-84"></a>
+</span><span id="__span-7-85"><a id="__codelineno-7-85" name="__codelineno-7-85"></a>        <span class="n">r2_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">r2_fc</span><span class="p">(</span><span class="n">r2_input</span><span class="p">)</span>
+</span><span id="__span-7-86"><a id="__codelineno-7-86" name="__codelineno-7-86"></a>
+</span><span id="__span-7-87"><a id="__codelineno-7-87" name="__codelineno-7-87"></a>        <span class="n">ligand_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ligand_fc</span><span class="p">(</span><span class="n">ligand_input</span><span class="p">)</span>
+</span><span id="__span-7-88"><a id="__codelineno-7-88" name="__codelineno-7-88"></a>
+</span><span id="__span-7-89"><a id="__codelineno-7-89" name="__codelineno-7-89"></a>        <span class="n">base_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_fc</span><span class="p">(</span><span class="n">base_input</span><span class="p">)</span>
+</span><span id="__span-7-90"><a id="__codelineno-7-90" name="__codelineno-7-90"></a>
+</span><span id="__span-7-91"><a id="__codelineno-7-91" name="__codelineno-7-91"></a>        <span class="n">solvent_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solvent_fc</span><span class="p">(</span><span class="n">solvent_input</span><span class="p">)</span>
+</span><span id="__span-7-92"><a id="__codelineno-7-92" name="__codelineno-7-92"></a>
+</span><span id="__span-7-93"><a id="__codelineno-7-93" name="__codelineno-7-93"></a>        <span class="n">features</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-7-94"><a id="__codelineno-7-94" name="__codelineno-7-94"></a>            <span class="n">r1_features</span><span class="p">,</span>
+</span><span id="__span-7-95"><a id="__codelineno-7-95" name="__codelineno-7-95"></a>            <span class="n">r2_features</span><span class="p">,</span>
+</span><span id="__span-7-96"><a id="__codelineno-7-96" name="__codelineno-7-96"></a>            <span class="n">ligand_features</span><span class="p">,</span>
+</span><span id="__span-7-97"><a id="__codelineno-7-97" name="__codelineno-7-97"></a>            <span class="n">base_features</span><span class="p">,</span>
+</span><span id="__span-7-98"><a id="__codelineno-7-98" name="__codelineno-7-98"></a>            <span class="n">solvent_features</span><span class="p">,</span>
+</span><span id="__span-7-99"><a id="__codelineno-7-99" name="__codelineno-7-99"></a>        <span class="p">]</span>
+</span><span id="__span-7-100"><a id="__codelineno-7-100" name="__codelineno-7-100"></a>
+</span><span id="__span-7-101"><a id="__codelineno-7-101" name="__codelineno-7-101"></a>        <span class="n">combined_features</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weighted_average</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span>
+</span><span id="__span-7-102"><a id="__codelineno-7-102" name="__codelineno-7-102"></a>
+</span><span id="__span-7-103"><a id="__codelineno-7-103" name="__codelineno-7-103"></a>        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc_combined</span><span class="p">(</span><span class="n">combined_features</span><span class="p">)</span>
+</span><span id="__span-7-104"><a id="__codelineno-7-104" name="__codelineno-7-104"></a>        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_to_dict</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="p">(</span><span class="s2">"u"</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-7-105"><a id="__codelineno-7-105" name="__codelineno-7-105"></a>        <span class="k">return</span> <span class="n">output</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The model is instantiated according to the configuration file information</p>
 <div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">examples/smc_reac/smc_reac.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-90">90</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-90"><a id="__codelineno-8-90" name="__codelineno-8-90"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ppsci</span><span class="o">.</span><span class="n">arch</span><span class="o">.</span><span class="n">SuzukiMiyauraModel</span><span class="p">(</span><span class="o">**</span><span class="n">cfg</span><span class="o">.</span><span class="n">MODEL</span><span class="p">)</span>
@@ -6366,7 +6364,7 @@ Where SMILES are used to represent electrophiles, nucleophiles, catalytic ligand
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"feat-v2.0","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../javascripts/bd_statistics.js"></script>

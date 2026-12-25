@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../images/icons/favicon.png">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -44,7 +44,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -7229,6 +7229,59 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 </tbody>
 </table>
 <p>Without <code>jet</code>, the 4D double-backward graph fails under <code>cinn=1 cuda_graph=1</code> with <code>CUDA error(905)</code>. With <code>jet=1</code>, all three acceleration methods run together stably and reach <strong>33.07x</strong> per-step speedup over eager execution. Full 20-epoch total time decreases from 8 min 08 s (<code>cuda_graph=1</code> alone) to 4 min 38 s. Final accuracy matches <code>cuda_graph=1</code> (<code>l2_err = 3.2004e-03</code> vs. <code>3.2491e-03</code>).</p>
+<p><a href=".././examples/euler_beam/">Euler Beam</a> (1D fourth order) also supports all three acceleration methods together. This benchmark uses the same test environment and the default 10000 epochs, evaluated every 1000 epochs. Both CUDA Graph runs set <code>TRAIN.save_latest=false</code> to avoid per-epoch checkpoint I/O; eager and <code>cinn=1 jet=1</code> per-step times are taken from the "jet Forward-Mode Differentiation" tab:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mode</th>
+<th style="text-align: left;">Per-step time (median)</th>
+<th style="text-align: left;">Speedup vs. eager</th>
+<th style="text-align: left;">First iter time</th>
+<th style="text-align: left;">Total training time</th>
+<th style="text-align: left;">Final loss</th>
+<th style="text-align: left;">Best L2Rel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Eager (default)</td>
+<td style="text-align: left;">24.85 ms</td>
+<td style="text-align: left;">1.00x</td>
+<td style="text-align: left;">0.70 s</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">0.00084</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cuda_graph=1</code></td>
+<td style="text-align: left;">3.49 ms</td>
+<td style="text-align: left;"><strong>7.12x</strong></td>
+<td style="text-align: left;">0.70 s</td>
+<td style="text-align: left;">39 s</td>
+<td style="text-align: left;">0.00002</td>
+<td style="text-align: left;">0.00084</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
+<td style="text-align: left;">3.24 ms</td>
+<td style="text-align: left;">7.67x</td>
+<td style="text-align: left;">63 s (incl. compilation)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">0.00031</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>0.78 ms</strong></td>
+<td style="text-align: left;"><strong>31.86x</strong></td>
+<td style="text-align: left;">64.53 s (incl. compilation)</td>
+<td style="text-align: left;"><strong>11 s</strong></td>
+<td style="text-align: left;">0.00002</td>
+<td style="text-align: left;"><strong>0.00031</strong></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>cuda_graph=1</code> enabled, per-step training runs <strong>31.86x</strong> faster than eager execution, and total training time for 10000 epochs drops to 11 s. In both modes, best L2Rel (<code>0.00084</code> and <code>0.00031</code>) and final L2Rel (<code>0.00182</code> and <code>0.00593</code>) match the runs without <code>cuda_graph=1</code> exactly.</p>
 <p>The table below shows the per-step speedup over eager execution that each case achieves with its best switch combination (measured on a single NVIDIA A100 40GB GPU with PaddlePaddle 3.5.0.dev20260914; see the corresponding tab for details):</p>
 <table>
 <thead>
@@ -7253,6 +7306,12 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <td style="text-align: left;">CUDA Graph</td>
 </tr>
 <tr>
+<td style="text-align: left;">Euler Beam</td>
+<td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;"><strong>31.86x</strong></td>
+<td style="text-align: left;">CUDA Graph</td>
+</tr>
+<tr>
 <td style="text-align: left;">gPINN 1D Poisson</td>
 <td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
 <td style="text-align: left;"><strong>25.79x</strong></td>
@@ -7264,19 +7323,9 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <td style="text-align: left;"><strong>9.02x</strong></td>
 <td style="text-align: left;">CUDA Graph</td>
 </tr>
-<tr>
-<td style="text-align: left;">Euler Beam</td>
-<td style="text-align: left;"><code>cinn=1 jet=1</code></td>
-<td style="text-align: left;"><strong>7.67x</strong></td>
-<td style="text-align: left;">jet Forward-Mode Differentiation</td>
-</tr>
 </tbody>
 </table>
 <p>Graph compilation, jet, and CUDA Graph are experimental. Compare the loss and final metrics on a small scale first, and confirm they agree with eager execution before training for a long time.</p>
-<div class="admonition warning">
-<p class="admonition-title">Known unsupported pattern</p>
-<p>If a constraint's output expression slices a tensor (e.g. <code>lambda d: d["u"][0:1]</code>), graph capture fails with <code>cudaErrorStreamCaptureInvalidated</code>. The BC constraint of <a href=".././examples/euler_beam/">Euler Beam</a> is confirmed to be affected, and enabling <code>cuda_graph</code> raises an error directly; rewriting such expressions with <code>paddle.index_select</code> makes them capturable. This is the behavior of Paddle's <code>slice</code> operator under CUDA Graph; fall back to <code>cuda_graph=0</code> when you hit it.</p>
-</div>
 </div>
 </div>
 </div>
@@ -7604,7 +7653,7 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"feat-v2.0","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../javascripts/bd_statistics.js"></script>
