@@ -7,11 +7,6 @@
     ]
   },
   {
-    "version": "fix_legacy_bugs",
-    "title": "fix_legacy_bugs",
-    "aliases": []
-  },
-  {
     "version": "develop",
     "title": "develop",
     "aliases": []
