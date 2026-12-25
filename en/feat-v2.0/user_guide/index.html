@@ -6766,8 +6766,7 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <p>The same setting can be fixed in YAML:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="nt">cinn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
-<p>When <code>cinn</code> is enabled, <code>Solver</code> automatically enables primitive operator decomposition, so <code>prim=True</code> is not required, and Paddle's default skip for <code>matmul_grad</code> Prim VJP decomposition is cleared to support some higher-order derivative models.</p>
-<p><code>cinn</code> also makes <code>InitCallback</code> disable DataLoader pinned memory to avoid repeated PIR FastGC warnings caused by checking CUDAPinned tensor lifetimes during asynchronous H2D copies.</p>
+<p>When <code>cinn</code> is enabled, <code>Solver</code> enables operator decomposition automatically, so <code>prim=True</code> is not required.</p>
 <p>This feature is most suitable when:</p>
 <ul>
 <li>input shapes, dtypes, and control flow remain stable during execution;</li>
@@ -6848,7 +6847,7 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <div class="tabbed-block">
 <div class="admonition warning">
 <p class="admonition-title">Experimental feature</p>
-<p><code>jet</code> is experimental and disabled by default. Standard models (<code>MLP</code>, <code>ModifiedMLP</code>, and <code>PirateNet</code>) activate <code>jet</code> only when the highest derivative order is at least 3. Below order 3, runtime falls back to reverse mode. This order counts derivatives of model outputs with respect to input coordinates, excluding parameter gradients. When <code>jet</code> is enabled, separable SPINN models activate <code>jet</code> from order 1. Before a long training job, compare loss and evaluation metrics against reverse mode over a short run.</p>
+<p><code>jet</code> is experimental and disabled by default. When conditions are not met, runtime falls back to reverse mode automatically. Before a long training job, compare loss and evaluation metrics against reverse mode over a short run.</p>
 </div>
 <p>Higher-order derivatives in PINNs are computed by nested <code>paddle.grad</code> calls by default, each order running another backward pass on the graph of the previous one, so the graph grows with the order. PaddleScience experimentally supports Taylor-mode (jet) forward differentiation: every derivative of the model outputs w.r.t. the input coordinates, both pure ones (e.g. <code>u__x__x__x__x</code>) and mixed partials (e.g. <code>u__x__x__y__y</code>), is computed in a single forward pass, while gradients w.r.t. parameters still use reverse mode.</p>
 <p>It is independent of graph compilation in the "Graph Compilation" tab and can be enabled on its own:</p>
@@ -6861,8 +6860,7 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <ul>
 <li>It only applies to equations written as sympy expressions; constraints written as Python functions (e.g. a <code>lambda</code> calling <code>jacobian</code> or <code>hessian</code> directly) keep using reverse mode.</li>
 <li><code>MLP</code>, <code>ModifiedMLP</code>, <code>PirateNet</code>, and <code>SPINN</code> support <code>jet</code>. Supported activations are tanh, sigmoid, silu, sin, cos, siren, and identity. When a model does not support <code>jet</code>, PaddleScience prints a notice and falls back to reverse mode.</li>
-<li>Standard models activate <code>jet</code> only when the highest derivative order is at least 3, because reverse mode is usually faster for orders 1 and 2. Separable SPINN activates <code>jet</code> from order 1 and avoids nested reverse graphs. It runs 1D forward <code>jet</code> independently along each coordinate axis.</li>
-<li>Mixed partials need no extra handling. <code>lambdify</code> selects differentiation directions and combines Taylor coefficients to compute mixed partials such as <span class="arithmatex">\(u_{xxyy}\)</span>.</li>
+<li>Applies to equations with 3rd-order or higher derivatives and SPINN models, supporting both pure derivatives and mixed partials (such as <span class="arithmatex">\(u_{xxyy}\)</span>).</li>
 </ul>
 <p>The table below compares three modes on <a href=".././examples/euler_beam/">Euler Beam</a> (fourth order), <a href=".././examples/biharmonic2d/">Biharmonic2D</a> (2D fourth order), and <a href=".././examples/gpinn/">gPINN 1D Poisson</a> (third order).</p>
 <table>
@@ -7000,10 +6998,9 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <p>Limitations:</p>
 <ul>
 <li>CUDA Graph supports AMP <code>O1</code> and <code>O2</code> (<code>use_amp=True</code>) and dynamic loss scaling. <code>L-BFGS</code>, <code>mtl.AGDA()</code>, and <code>mtl.PCGrad()</code> do not support AMP;</li>
-<li>CUDA Graph supports <code>mtl.Sum()</code>, <code>mtl.NTK()</code>, and <code>mtl.GradNorm()</code>. For <code>mtl.NTK()</code> and <code>mtl.GradNorm()</code>, weight-update steps (<code>step % update_freq == 0</code>) fall back to eager execution and update weights in place. Other steps replay the captured graph. <code>mtl.NTK()</code> and <code>mtl.GradNorm()</code> do not work with <code>cinn=1</code> (<code>to_static=True</code>). <code>Solver</code> raises an error during initialization for <code>mtl.Relobralo()</code>, <code>mtl.AGDA()</code>, and <code>mtl.PCGrad()</code>;</li>
-<li>CUDA Graph captures and replays batches matching the first batch shape. Steps with a different shape (for example, a shorter tail batch when <code>drop_last=False</code>) fall back to eager execution for that step. Subsequent matching batches continue to replay the captured graph.</li>
+<li>CUDA Graph supports <code>mtl.Sum()</code>, <code>mtl.NTK()</code>, and <code>mtl.GradNorm()</code>. <code>mtl.NTK()</code> and <code>mtl.GradNorm()</code> do not work with <code>cinn=1</code>. <code>Solver</code> raises an error during initialization for <code>mtl.Relobralo()</code>, <code>mtl.AGDA()</code>, and <code>mtl.PCGrad()</code>;</li>
+<li>CUDA Graph captures and replays batches matching the first batch shape; steps with a different shape (such as a tail batch when <code>drop_last=False</code>) fall back to eager execution for that step.</li>
 </ul>
-<p>When enabled, <code>Solver</code> builds every training constraint's DataLoader with a CPU output so that its background GPU prefetch does not run concurrently with graph capture, then moves each batch back to the GPU outside of the capture region; DataLoaders used for evaluation are unaffected and still output directly to the GPU. <code>cuda_graph</code> therefore adds one extra H2D copy per training batch, but that cost is far smaller than the dispatch time it saves.</p>
 <p>The table below shows one full training run of the <a href=".././examples/gpinn/">gPINN 1D Poisson</a> case with the default configuration (20000 epochs, evaluated every 1000 epochs). Test environment: single NVIDIA A100 40GB, PaddlePaddle 3.5.0.dev20260914:</p>
 <table>
 <thead>
@@ -7066,7 +7063,7 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <li><strong>CUDA Graph gives a significant speedup in both modes.</strong> Adding it on top of eager mode speeds up each step by 7.67x, and on top of <code>cinn + jet</code> it still gives 3.53x, for a cumulative 25.79x over eager when all three are enabled.</li>
 <li><strong>The gain diminishes as other optimizations are added.</strong> Dispatch overhead accounts for a large share of the eager per-step time (12.12 ms), so removing it pays off most there; <code>cinn + jet</code> already brings the step down to 1.66 ms, leaving a smaller dispatch share, so the additional gain drops from 7.67x to 3.53x.</li>
 <li><strong>No accuracy loss.</strong> In both modes the final loss and best L2Rel are identical with and without CUDA Graph (0.00985 / 0.00345 and 0.00029 / 0.00339), and all 21 evaluations match bit for bit.</li>
-<li><strong>Compilation time also improves.</strong> With CUDA Graph enabled the first iteration drops from 34.48 s to 25.67 s, because the capture phase reuses the static buffers built during warmup.</li>
+<li><strong>Compilation time also improves.</strong> With CUDA Graph enabled, the first iteration drops from 34.48 s to 25.67 s.</li>
 </ul>
 <p>The improvement in total training time (248 s to 32 s, 43 s to 10 s) is consistent with the per-step speedup; compilation time (34.48 s) occurs only in the first iteration and is amortized over more iterations.</p>
 <p>The Adam stage (1000 epochs) of the <a href=".././examples/biharmonic2d/">Biharmonic2D</a> case (2D fourth order) benefits as well, same test environment:</p>
@@ -7117,7 +7114,7 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 </tbody>
 </table>
 <p>The final loss is identical in all four modes (0.01913), matching the value reported in the "jet Forward-Mode Differentiation" tab without <code>cuda_graph</code>; adding <code>cuda_graph</code> gives a further 1.39x per-step speedup.</p>
-<p>With per-axis 1D <code>jet</code> support on <a href=".././examples/spinn/">SPINN</a> (Helmholtz3D), you can combine all three acceleration methods. This benchmark uses the same test environment and the default 50 epochs (50000 iterations). Every row reports steady-state median per-step time and first-iteration time. The last two columns cover full 50-epoch runs (measured from the first log line to the last training log line, including compilation):</p>
+<p><a href=".././examples/spinn/">SPINN</a> (Helmholtz3D) also supports combining all three acceleration methods. This benchmark uses the same test environment and the default 50 epochs (50000 iterations). Every row reports steady-state median per-step time and first-iteration time. The last two columns cover full 50-epoch runs (measured from the first log line to the last training log line, including compilation):</p>
 <table>
 <thead>
 <tr>
@@ -7219,16 +7216,32 @@ then install the CPU or GPU version of onnxruntime according to the hardware env
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>jet=1 cuda_graph=1</code></td>
+<td style="text-align: left;">13.15 ms</td>
+<td style="text-align: left;">16.25x</td>
+<td style="text-align: left;">0.61 s</td>
+<td style="text-align: left;"><strong>4 min 26 s</strong></td>
+<td style="text-align: left;">2.7594e-03 / 2.0937e-03</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cinn=1 cuda_graph=1</code></td>
+<td style="text-align: left;">8.50 ms</td>
+<td style="text-align: left;">25.13x</td>
+<td style="text-align: left;">198.27 s (incl. compilation)</td>
+<td style="text-align: left;">6 min 08 s (incl. compilation)</td>
+<td style="text-align: left;">2.6422e-03 / 2.0047e-03</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>cinn=1 jet=1 cuda_graph=1</code></td>
 <td style="text-align: left;"><strong>6.46 ms</strong></td>
 <td style="text-align: left;"><strong>33.07x</strong></td>
 <td style="text-align: left;">140.44 s (incl. compilation)</td>
-<td style="text-align: left;"><strong>4 min 38 s</strong> (incl. compilation)</td>
-<td style="text-align: left;"><strong>3.2004e-03 / 2.4283e-03</strong></td>
+<td style="text-align: left;">4 min 38 s (incl. compilation)</td>
+<td style="text-align: left;">3.2004e-03 / 2.4283e-03</td>
 </tr>
 </tbody>
 </table>
-<p>Without <code>jet</code>, the 4D double-backward graph fails under <code>cinn=1 cuda_graph=1</code> with <code>CUDA error(905)</code>. With <code>jet=1</code>, all three acceleration methods run together stably and reach <strong>33.07x</strong> per-step speedup over eager execution. Full 20-epoch total time decreases from 8 min 08 s (<code>cuda_graph=1</code> alone) to 4 min 38 s. Final accuracy matches <code>cuda_graph=1</code> (<code>l2_err = 3.2004e-03</code> vs. <code>3.2491e-03</code>).</p>
+<p>Compared with <code>cinn=1 cuda_graph=1</code>, adding <code>jet=1</code> reduces compilation time by 29% (198.27 s to 140.44 s) and cuts per-step time by another 24% (8.50 ms to 6.46 ms). With all three methods combined, per-step training runs <strong>33.07x</strong> faster than eager execution. Because 20 epochs is a shorter horizon, compile-free <code>jet=1 cuda_graph=1</code> achieves the shortest total wall-clock time (4 min 26 s vs. 4 min 38 s with compilation for <code>cinn=1 jet=1 cuda_graph=1</code>), while the full combination pulls ahead on longer runs. All four full-run modes reach consistent final accuracy (<code>l2_err</code> from <code>2.6422e-03</code> to <code>3.2491e-03</code>, <code>rmse</code> from <code>2.0047e-03</code> to <code>2.4652e-03</code>).</p>
 <p><a href=".././examples/euler_beam/">Euler Beam</a> (1D fourth order) also supports all three acceleration methods together. This benchmark uses the same test environment and the default 10000 epochs, evaluated every 1000 epochs. Both CUDA Graph runs set <code>TRAIN.save_latest=false</code> to avoid per-epoch checkpoint I/O; eager and <code>cinn=1 jet=1</code> per-step times are taken from the "jet Forward-Mode Differentiation" tab:</p>
 <table>
 <thead>
