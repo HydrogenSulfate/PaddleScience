@@ -26,14 +26,14 @@
       
       
         
-          <link rel="alternate" href="/PaddleScience/zh/develop/" hreflang="zh">
+          <link rel="alternate" href="/PaddleScience/zh/develop/api/utils/symbolic/" hreflang="zh">
         
-          <link rel="alternate" href="/PaddleScience/en/develop/" hreflang="en">
+          <link rel="alternate" href="/PaddleScience/en/develop/api/utils/symbolic/" hreflang="en">
         
       
       
-      <link rel="icon" href="../../../images/icons/favcion.png">
-      <meta name="generator" content="zensical-0.1.5">
+      <link rel="icon" href="../../../images/icons/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -44,7 +44,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -77,7 +77,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -186,13 +186,13 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="/PaddleScience/zh/develop/" hreflang="zh" class="md-select__link">
+            <a href="/PaddleScience/zh/develop/api/utils/symbolic/" hreflang="zh" class="md-select__link">
               简体中文
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="/PaddleScience/en/develop/" hreflang="en" class="md-select__link">
+            <a href="/PaddleScience/en/develop/api/utils/symbolic/" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
@@ -219,10 +219,10 @@
     
     <div class="md-header__source">
       
-        <a href="https://github.com/PaddlePaddle/PaddleScience" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/HydrogenSulfate/PaddleScience" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     PaddleScience
@@ -280,16 +280,6 @@
     
     
     
-      
-  
-  
-  
-  
-    
-      
-    
-    
-    
       <li class="md-tabs__item">
         <a href="../../../examples/allen_cahn/" class="md-tabs__link">
           
@@ -298,9 +288,6 @@
 
         </a>
       </li>
-    
-  
-
     
   
 
@@ -417,38 +404,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../../cooperation/" class="md-tabs__link">
-        
-  
-  Collaboration
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-tabs__link">
-        
-  
-  Practice Community
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -486,10 +441,10 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/PaddlePaddle/PaddleScience" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/HydrogenSulfate/PaddleScience" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     PaddleScience
@@ -510,8 +465,6 @@
     
     
       
-      
-        
       
     
     
@@ -732,8 +685,6 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -783,8 +734,6 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -795,57 +744,6 @@
         
           
           <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-   
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-   
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
             
   
   
@@ -863,8 +761,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_1">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1177,6 +1075,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../examples/gpinn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  gPINN
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../examples/xpinns/" class="md-nav__link">
         
   
@@ -1326,18 +1251,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
             
   
   
@@ -1355,8 +1278,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_2">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1377,18 +1300,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_1" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_2_1" id="__nav_2_1_2_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_1" id="__nav_2_2_1_label" tabindex="0">
             
   
   
@@ -1406,8 +1327,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_1_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_2_1">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2_1">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2085,18 +2006,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
             
   
   
@@ -2114,8 +2033,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_2_2">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2_2">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2361,18 +2280,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_2_3" id="__nav_2_1_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
             
   
   
@@ -2390,8 +2307,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_2_3">
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2_3">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2538,18 +2455,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
             
   
   
@@ -2567,8 +2482,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_3">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2787,18 +2702,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_4" id="__nav_2_1_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
             
   
   
@@ -2816,8 +2729,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_4">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2825,6 +2738,33 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/weather_rf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weather RF
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -2949,6 +2889,33 @@
     
   
   NowcastNet
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/stldm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  STLDM
 
     
   </span>
@@ -3184,6 +3151,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../examples/mosaic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mosaic
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../examples/gencast/" class="md-nav__link">
         
   
@@ -3192,6 +3186,33 @@
     
   
   GenCast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/ucast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  U-Cast
 
     
   </span>
@@ -3468,18 +3489,16 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
         
           
-          <label class="md-nav__link" for="__nav_2_1_5" id="__nav_2_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
             
   
   
@@ -3497,8 +3516,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_2_1_5">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3658,15 +3677,6 @@
     </li>
   
 
-                
-              
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
     
       
       
@@ -3684,8 +3694,6 @@
         
         
       
-      
-        
       
     
     
@@ -3738,21 +3746,16 @@
     
       
       
-        
-          
-          
-        
-      
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
             
   
   
@@ -3872,8 +3875,6 @@
     
     
       
-      
-        
       
     
     
@@ -4068,8 +4069,6 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4208,8 +4207,6 @@
     
     
       
-      
-        
       
     
     
@@ -4351,8 +4348,6 @@
     
     
       
-      
-        
       
     
     
@@ -4874,21 +4869,16 @@
     
       
       
-        
-          
-          
-        
-      
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -4923,7 +4913,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../depoly/python_infer/" class="md-nav__link">
+      <a href="../../deploy/python_infer/" class="md-nav__link">
         
   
   
@@ -4997,8 +4987,6 @@
     
     
       
-      
-        
       
     
     
@@ -5151,58 +5139,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cooperation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Collaboration
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://aistudio.baidu.com/aistudio/projectoverview/public?topic=15" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Practice Community
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -5282,13 +5218,103 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../arch/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    API Documentation
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../arch/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    ppsci
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../checker/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    ppsci.utils
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
                 
                   
 
   
-    <a href="https://github.com/PaddlePaddle/PaddleScience/edit/develop/docs/en/api/utils/symbolic.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/edit/develop/docs/en/api/utils/symbolic.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
@@ -5300,7 +5326,7 @@
     
       
     
-    <a href="https://github.com/PaddlePaddle/PaddleScience/raw/develop/docs/en/api/utils/symbolic.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/HydrogenSulfate/PaddleScience/raw/develop/docs/en/api/utils/symbolic.md" title="View source of this page" class="md-content__button md-icon">
       
       <span aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5 5 5 0 0 1 5-5 5 5 0 0 1 5 5 5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"/></svg>
@@ -5351,7 +5377,7 @@
 
 
 <h4 id="ppsci.utils.symbolic.lambdify" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">lambdify</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">models</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra_parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">graph_filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">create_graph</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">retain_graph</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fuse_derivative</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">lambdify</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">models</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra_parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">graph_filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">create_graph</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">retain_graph</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fuse_derivative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">jet</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#ppsci.utils.symbolic.lambdify" class="headerlink" title="Permanent link">&para;</a></h4>
 
@@ -5502,6 +5528,30 @@ enabled by default if used independently.</p>
                   <code>False</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>jet</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to compute derivatives of model outputs
+w.r.t. model inputs, both pure(e.g. 'u__x__x__x__x') and mixed(e.g.
+'u__x__x__y__y') ones, by Taylor-mode forward differentiation in one
+pass(see <code>ppsci.autodiff.jet</code>) instead of nested <code>paddle.grad</code>. Only
+applied to models whose <code>jet_supported()</code> returns True(e.g. MLP,
+ModifiedMLP, PirateNet and SPINN) and whose highest derivative order
+reaches <code>model.jet_min_deriv_order</code>(defaults to 3, since reverse mode
+is usually faster for lower orders on dense nets). Other derivatives
+still use reverse mode. Defaults to False.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -5571,611 +5621,6 @@ with necessary input(s) data in dict given.</p>
 </span></code></pre></div>
 
 
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>ppsci/utils/symbolic.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-682">682</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-683">683</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-684">684</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-685">685</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-686">686</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-687">687</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-688">688</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-689">689</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-690">690</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-691">691</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-692">692</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-693">693</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-694">694</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-695">695</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-696">696</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-697">697</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-698">698</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-699">699</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-700">700</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-701">701</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-702">702</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-703">703</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-704">704</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-705">705</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-706">706</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-707">707</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-708">708</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-709">709</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-710">710</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-711">711</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-712">712</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-713">713</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-714">714</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-715">715</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-716">716</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-717">717</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-718">718</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-719">719</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-720">720</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-721">721</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-722">722</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-723">723</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-724">724</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-725">725</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-726">726</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-727">727</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-728">728</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-729">729</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-730">730</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-731">731</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-732">732</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-733">733</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-734">734</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-735">735</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-736">736</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-737">737</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-738">738</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-739">739</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-740">740</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-741">741</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-742">742</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-743">743</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-744">744</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-745">745</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-746">746</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-747">747</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-748">748</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-749">749</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-750">750</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-751">751</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-752">752</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-753">753</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-754">754</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-755">755</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-756">756</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-757">757</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-758">758</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-759">759</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-760">760</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-761">761</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-762">762</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-763">763</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-764">764</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-765">765</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-766">766</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-767">767</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-768">768</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-769">769</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-770">770</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-771">771</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-772">772</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-773">773</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-774">774</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-775">775</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-776">776</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-777">777</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-778">778</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-779">779</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-780">780</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-781">781</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-782">782</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-783">783</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-784">784</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-785">785</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-786">786</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-787">787</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-788">788</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-789">789</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-790">790</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-791">791</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-792">792</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-793">793</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-794">794</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-795">795</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-796">796</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-797">797</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-798">798</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-799">799</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-800">800</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-801">801</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-802">802</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-803">803</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-804">804</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-805">805</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-806">806</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-807">807</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-808">808</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-809">809</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-810">810</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-811">811</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-812">812</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-813">813</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-814">814</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-815">815</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-816">816</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-817">817</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-818">818</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-819">819</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-820">820</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-821">821</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-822">822</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-823">823</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-824">824</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-825">825</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-826">826</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-827">827</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-828">828</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-829">829</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-830">830</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-831">831</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-832">832</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-833">833</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-834">834</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-835">835</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-836">836</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-837">837</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-838">838</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-839">839</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-840">840</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-841">841</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-842">842</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-843">843</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-844">844</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-845">845</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-846">846</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-847">847</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-848">848</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-849">849</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-850">850</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-851">851</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-852">852</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-853">853</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-854">854</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-855">855</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-856">856</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-857">857</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-858">858</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-859">859</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-860">860</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-861">861</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-862">862</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-863">863</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-864">864</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-865">865</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-866">866</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-867">867</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-868">868</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-869">869</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-870">870</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-871">871</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-872">872</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-873">873</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-874">874</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-875">875</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-876">876</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-877">877</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-878">878</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-879">879</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-880">880</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-881">881</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-882">882</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-883">883</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-884">884</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-885">885</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-886">886</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-887">887</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-888">888</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-889">889</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-890">890</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-891">891</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-892">892</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-893">893</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-894">894</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-895">895</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-896">896</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-897">897</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-898">898</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-899">899</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-900">900</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-901">901</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-902">902</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-903">903</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-904">904</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-905">905</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-906">906</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-907">907</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-908">908</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-909">909</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-910">910</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-911">911</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-912">912</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-913">913</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-914">914</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-915">915</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-916">916</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-917">917</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-918">918</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-919">919</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-920">920</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-921">921</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-922">922</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-923">923</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-924">924</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-925">925</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-926">926</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-927">927</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-928">928</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-929">929</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-930">930</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-931">931</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-932">932</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-933">933</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-934">934</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-935">935</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-936">936</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-937">937</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-938">938</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-939">939</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-940">940</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-941">941</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-942">942</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-943">943</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-944">944</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-945">945</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-946">946</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-947">947</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-948">948</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-949">949</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-950">950</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-951">951</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-952">952</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-953">953</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-954">954</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-955">955</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-956">956</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-957">957</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-958">958</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-959">959</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-960">960</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-961">961</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-962">962</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-963">963</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-964">964</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-965">965</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-966">966</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-967">967</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-968">968</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-969">969</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-970">970</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-971">971</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-972">972</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-973">973</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-974">974</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-975">975</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-976">976</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-977">977</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-978">978</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-979">979</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-980">980</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-981">981</a></span>
-<span class="normal"><a href="#ppsci.utils.symbolic.lambdify--source--__codelineno-0-982">982</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="ppsci.utils.symbolic.lambdify--source--__span-0-682"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-682" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-682"></a><span class="k">def</span><span class="w"> </span><span class="nf">lambdify</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-683"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-683" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-683"></a>    <span class="n">expr</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Basic</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Basic</span><span class="p">]],</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-684"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-684" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-684"></a>    <span class="n">models</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">arch</span><span class="o">.</span><span class="n">Arch</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">arch</span><span class="o">.</span><span class="n">Arch</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-685"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-685" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-685"></a>    <span class="n">extra_parameters</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">paddle</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-686"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-686" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-686"></a>    <span class="n">graph_filename</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-687"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-687" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-687"></a>    <span class="n">create_graph</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-688"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-688" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-688"></a>    <span class="n">retain_graph</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-689"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-689" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-689"></a>    <span class="n">fuse_derivative</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-690"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-690" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-690"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">ComposedNode</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">ComposedNode</span><span class="p">]]:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-691"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-691" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-691"></a><span class="w">    </span><span class="sd">"""Convert sympy expression to callable function.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-692"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-692" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-692"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-693"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-693" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-693"></a><span class="sd">    Args:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-694"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-694" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-694"></a><span class="sd">        expr (Union[sp.Basic, List[sp.Basic]]): Sympy expression(s) to be converted.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-695"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-695" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-695"></a><span class="sd">            Will return callable functions in list if multiple expressions are given,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-696"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-696" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-696"></a><span class="sd">            else return one single callable function.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-697"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-697" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-697"></a><span class="sd">        models (Optional[Union[arch.Arch, Tuple[arch.Arch, ...]]]): Model(s) for</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-698"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-698" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-698"></a><span class="sd">            computing forward result in `LayerNode`.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-699"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-699" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-699"></a><span class="sd">        extra_parameters (Optional[Sequence[paddle.Tensor]]): Extra learnable parameters.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-700"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-700" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-700"></a><span class="sd">            Defaults to None.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-701"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-701" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-701"></a><span class="sd">        graph_filename (Optional[str]): Save computational graph to `graph_filename.png`</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-702"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-702" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-702"></a><span class="sd">            for given `expr`, if `graph_filename` is not None and a valid string,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-703"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-703" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-703"></a><span class="sd">            such as 'momentum_x'. Defaults to None.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-704"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-704" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-704"></a><span class="sd">        create_graph (bool, optional): Whether to create the gradient graphs of</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-705"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-705" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-705"></a><span class="sd">            the computing process. When it is True, higher order derivatives are</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-706"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-706" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-706"></a><span class="sd">            supported to compute. When it is False, the gradient graphs of the</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-707"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-707" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-707"></a><span class="sd">            computing process would be discarded. Defaults to True.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-708"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-708" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-708"></a><span class="sd">        retain_graph (Optional[bool]): Whether to retain the forward graph which</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-709"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-709" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-709"></a><span class="sd">            is used to calculate the gradient. When it is True, the graph would</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-710"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-710" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-710"></a><span class="sd">            be retained, in which way users can calculate backward twice for the</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-711"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-711" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-711"></a><span class="sd">            same graph. When it is False, the graph would be freed. Defaults to None,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-712"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-712" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-712"></a><span class="sd">            which means it is equal to `create_graph`.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-713"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-713" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-713"></a><span class="sd">        fuse_derivative (bool, optional): Whether to fuse the derivative nodes.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-714"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-714" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-714"></a><span class="sd">            For example, if `expr` is 'Derivative(u, x) + Derivative(u, y)'</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-715"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-715" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-715"></a><span class="sd">            It will compute grad(u, x) + grad(u, y) if fuse_derivative=False,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-716"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-716" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-716"></a><span class="sd">            else will compute sum(grad(u, [x, y])) if fuse_derivative=True as is more</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-717"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-717" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-717"></a><span class="sd">            efficient in backward-graph. Defaults to False, as it is experimental so not</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-718"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-718" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-718"></a><span class="sd">            enabled by default if used independently.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-719"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-719" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-719"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-720"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-720" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-720"></a><span class="sd">    Returns:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-721"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-721" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-721"></a><span class="sd">        Union[ComposedNode, List[ComposedNode]]: Callable object(s) for computing expr</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-722"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-722" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-722"></a><span class="sd">            with necessary input(s) data in dict given.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-723"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-723" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-723"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-724"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-724" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-724"></a><span class="sd">    Examples:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-725"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-725" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-725"></a><span class="sd">        &gt;&gt;&gt; import paddle</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-726"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-726" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-726"></a><span class="sd">        &gt;&gt;&gt; import ppsci</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-727"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-727" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-727"></a><span class="sd">        &gt;&gt;&gt; import sympy as sp</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-728"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-728" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-728"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-729"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-729" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-729"></a><span class="sd">        &gt;&gt;&gt; a, b, c, x, y = sp.symbols("a b c x y")</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-730"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-730" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-730"></a><span class="sd">        &gt;&gt;&gt; u = sp.Function("u")(x, y)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-731"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-731" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-731"></a><span class="sd">        &gt;&gt;&gt; v = sp.Function("v")(x, y)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-732"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-732" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-732"></a><span class="sd">        &gt;&gt;&gt; z = -a + b * (c ** 2) + u * v + 2.3</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-733"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-733" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-733"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-734"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-734" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-734"></a><span class="sd">        &gt;&gt;&gt; model = ppsci.arch.MLP(("x", "y"), ("u", "v"), 4, 16)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-735"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-735" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-735"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-736"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-736" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-736"></a><span class="sd">        &gt;&gt;&gt; batch_size = 13</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-737"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-737" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-737"></a><span class="sd">        &gt;&gt;&gt; a_tensor = paddle.randn([batch_size, 1])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-738"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-738" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-738"></a><span class="sd">        &gt;&gt;&gt; b_tensor = paddle.randn([batch_size, 1])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-739"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-739" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-739"></a><span class="sd">        &gt;&gt;&gt; c_tensor = paddle.randn([batch_size, 1])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-740"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-740" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-740"></a><span class="sd">        &gt;&gt;&gt; x_tensor = paddle.randn([batch_size, 1])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-741"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-741" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-741"></a><span class="sd">        &gt;&gt;&gt; y_tensor = paddle.randn([batch_size, 1])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-742"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-742" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-742"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-743"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-743" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-743"></a><span class="sd">        &gt;&gt;&gt; model_output_dict = model({"x": x_tensor, "y": y_tensor})</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-744"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-744" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-744"></a><span class="sd">        &gt;&gt;&gt; u_tensor, v_tensor = model_output_dict["u"], model_output_dict["v"]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-745"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-745" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-745"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-746"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-746" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-746"></a><span class="sd">        &gt;&gt;&gt; z_tensor_manually = (</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-747"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-747" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-747"></a><span class="sd">        ...     -a_tensor + b_tensor * (c_tensor ** 2)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-748"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-748" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-748"></a><span class="sd">        ...     + u_tensor * v_tensor + 2.3</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-749"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-749" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-749"></a><span class="sd">        ... )</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-750"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-750" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-750"></a><span class="sd">        &gt;&gt;&gt; z_tensor_sympy = ppsci.lambdify(z, model)(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-751"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-751" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-751"></a><span class="sd">        ...     {</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-752"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-752" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-752"></a><span class="sd">        ...         "a": a_tensor,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-753"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-753" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-753"></a><span class="sd">        ...         "b": b_tensor,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-754"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-754" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-754"></a><span class="sd">        ...         "c": c_tensor,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-755"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-755" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-755"></a><span class="sd">        ...         "x": x_tensor,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-756"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-756" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-756"></a><span class="sd">        ...         "y": y_tensor,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-757"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-757" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-757"></a><span class="sd">        ...     }</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-758"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-758" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-758"></a><span class="sd">        ... )</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-759"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-759" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-759"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-760"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-760" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-760"></a><span class="sd">        &gt;&gt;&gt; paddle.allclose(z_tensor_manually, z_tensor_sympy).item()</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-761"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-761" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-761"></a><span class="sd">        True</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-762"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-762" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-762"></a><span class="sd">    """</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-763"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-763" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-763"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">extra_parameters</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-764"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-764" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-764"></a>        <span class="n">extra_parameters</span> <span class="o">=</span> <span class="p">()</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-765"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-765" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-765"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-766"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-766" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-766"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">models</span><span class="p">,</span> <span class="n">arch</span><span class="o">.</span><span class="n">ModelList</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-767"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-767" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-767"></a>        <span class="n">models</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">model_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">model_list</span><span class="p">)))</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-768"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-768" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-768"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">models</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">)):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-769"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-769" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-769"></a>        <span class="n">models</span> <span class="o">=</span> <span class="p">(</span><span class="n">models</span><span class="p">,)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-770"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-770" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-770"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-771"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-771" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-771"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_expr_to_callable_nodes</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-772"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-772" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-772"></a>        <span class="n">single_expr</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Basic</span><span class="p">,</span> <span class="n">graph_filename_</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-773"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-773" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-773"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Node</span><span class="p">]:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-774"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-774" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-774"></a><span class="w">        </span><span class="sd">"""Convert sympy expression to a sequence of nodes in topologic order.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-775"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-775" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-775"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-776"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-776" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-776"></a><span class="sd">        Args:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-777"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-777" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-777"></a><span class="sd">            single_expr (sp.Basic): Single sympy expression, such as "a+b*c".</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-778"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-778" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-778"></a><span class="sd">            graph_filename_ (Optional[str]): Save computational graph to</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-779"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-779" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-779"></a><span class="sd">                `/path/to/graph_filename.png` for given `expr`, if `graph_filename` is not</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-780"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-780" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-780"></a><span class="sd">                None and a valid string, such as 'momentum_x'. Defaults to None.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-781"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-781" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-781"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-782"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-782" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-782"></a><span class="sd">        Returns:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-783"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-783" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-783"></a><span class="sd">            List[Node]: Sequence of callable nodes.</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-784"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-784" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-784"></a><span class="sd">        """</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-785"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-785" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-785"></a>        <span class="c1"># NOTE: Those simplify methods may complicate given expr instead, so not use here</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-786"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-786" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-786"></a>        <span class="c1"># simplify expression to reduce nodes in tree</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-787"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-787" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-787"></a>        <span class="c1"># expr = sp.nsimplify(expr)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-788"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-788" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-788"></a>        <span class="c1"># expr = sp.expand(expr)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-789"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-789" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-789"></a>        <span class="c1"># expr = sp.simplify(expr)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-790"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-790" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-790"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-791"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-791" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-791"></a>        <span class="c1"># remove 1.0 from sympy expression tree</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-792"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-792" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-792"></a>        <span class="n">single_expr</span> <span class="o">=</span> <span class="n">single_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-793"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-793" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-793"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-794"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-794" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-794"></a>        <span class="c1"># convert sympy expression tree to list of nodes in post-order</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-795"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-795" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-795"></a>        <span class="n">sympy_nodes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Basic</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-796"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-796" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-796"></a>        <span class="n">sympy_nodes</span> <span class="o">=</span> <span class="n">_post_traverse</span><span class="p">(</span><span class="n">single_expr</span><span class="p">,</span> <span class="n">sympy_nodes</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-797"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-797" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-797"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-798"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-798" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-798"></a>        <span class="c1"># remove unnecessary symbol nodes already in input dict(except for parameter symbol)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-799"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-799" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-799"></a>        <span class="n">_parameter_names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">extra_parameters</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-800"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-800" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-800"></a>        <span class="n">sympy_nodes</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-801"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-801" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-801"></a>            <span class="n">node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-802"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-802" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-802"></a>            <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">sympy_nodes</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-803"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-803" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-803"></a>            <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">node</span><span class="o">.</span><span class="n">is_Symbol</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">_cvt_to_key</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_parameter_names</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-804"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-804" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-804"></a>        <span class="p">]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-805"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-805" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-805"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-806"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-806" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-806"></a>        <span class="c1"># remove duplicated node(s) with topological order kept</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-807"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-807" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-807"></a>        <span class="n">sympy_nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">sympy_nodes</span><span class="p">))</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-808"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-808" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-808"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-809"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-809" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-809"></a>        <span class="c1"># convert sympy node to callable node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-810"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-810" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-810"></a>        <span class="n">callable_nodes</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-811"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-811" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-811"></a>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sympy_nodes</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-812"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-812" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-812"></a>            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-813"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-813" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-813"></a>                <span class="n">node</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">SYMPY_TO_PADDLE</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">+</span> <span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Add</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Mul</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Derivative</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-814"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-814" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-814"></a>            <span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-815"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-815" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-815"></a>                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Derivative</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-816"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-816" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-816"></a>                    <span class="n">callable_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-817"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-817" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-817"></a>                        <span class="n">DerivativeNode</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">create_graph</span><span class="p">,</span> <span class="n">retain_graph</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-818"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-818" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-818"></a>                    <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-819"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-819" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-819"></a>                <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-820"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-820" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-820"></a>                    <span class="n">callable_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">OperatorNode</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-821"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-821" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-821"></a>            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Function</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-822"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-822" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-822"></a>                <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">func</span><span class="p">)</span> <span class="o">==</span> <span class="n">equation</span><span class="o">.</span><span class="n">DETACH_FUNC_NAME</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-823"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-823" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-823"></a>                    <span class="n">callable_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DetachNode</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-824"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-824" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-824"></a>                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Detected detach node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-825"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-825" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-825"></a>                <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-826"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-826" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-826"></a>                    <span class="n">match_index</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-827"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-827" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-827"></a>                    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">models</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-828"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-828" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-828"></a>                        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">func</span><span class="p">)</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">output_keys</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-829"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-829" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-829"></a>                            <span class="n">callable_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-830"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-830" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-830"></a>                                <span class="n">LayerNode</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-831"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-831" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-831"></a>                                    <span class="n">node</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-832"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-832" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-832"></a>                                    <span class="n">model</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-833"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-833" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-833"></a>                                <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-834"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-834" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-834"></a>                            <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-835"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-835" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-835"></a>                            <span class="k">if</span> <span class="n">match_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-836"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-836" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-836"></a>                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-837"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-837" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-837"></a>                                    <span class="sa">f</span><span class="s2">"Name of function: '</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">' should be unique along given"</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-838"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-838" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-838"></a>                                    <span class="sa">f</span><span class="s2">" models, but got same output_key: '</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">func</span><span class="p">)</span><span class="si">}</span><span class="s2">' "</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-839"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-839" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-839"></a>                                    <span class="sa">f</span><span class="s2">"in given models[</span><span class="si">{</span><span class="n">match_index</span><span class="si">}</span><span class="s2">] and models[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">]."</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-840"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-840" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-840"></a>                                <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-841"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-841" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-841"></a>                            <span class="n">match_index</span> <span class="o">=</span> <span class="n">j</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-842"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-842" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-842"></a>                    <span class="c1"># NOTE: Skip 'sdf' function, which should be already generated in</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-843"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-843" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-843"></a>                    <span class="c1"># given data_dict</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-844"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-844" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-844"></a>                    <span class="k">if</span> <span class="n">match_index</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">func</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"sdf"</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-845"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-845" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-845"></a>                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-846"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-846" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-846"></a>                            <span class="sa">f</span><span class="s2">"Node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2"> can not match any model in given model(s)."</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-847"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-847" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-847"></a>                        <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-848"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-848" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-848"></a>            <span class="k">elif</span> <span class="n">node</span><span class="o">.</span><span class="n">is_Number</span> <span class="ow">or</span> <span class="n">node</span><span class="o">.</span><span class="n">is_NumberSymbol</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-849"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-849" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-849"></a>                <span class="n">callable_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ConstantNode</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-850"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-850" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-850"></a>            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-851"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-851" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-851"></a>                <span class="n">callable_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-852"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-852" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-852"></a>                    <span class="n">ParameterNode</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-853"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-853" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-853"></a>                        <span class="n">node</span><span class="p">,</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-854"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-854" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-854"></a>                        <span class="o">*</span><span class="p">[</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-855"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-855" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-855"></a>                            <span class="n">param</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-856"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-856" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-856"></a>                            <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">extra_parameters</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-857"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-857" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-857"></a>                            <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">node</span><span class="o">.</span><span class="n">name</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-858"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-858" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-858"></a>                        <span class="p">],</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-859"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-859" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-859"></a>                    <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-860"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-860" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-860"></a>                <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-861"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-861" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-861"></a>            <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-862"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-862" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-862"></a>                <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-863"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-863" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-863"></a>                    <span class="sa">f</span><span class="s2">"The node </span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2"> is not supported in lambdify."</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-864"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-864" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-864"></a>                <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-865"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-865" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-865"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-866"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-866" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-866"></a>        <span class="c1"># NOTE: visualize computational graph using 'pygraphviz'</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-867"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-867" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-867"></a>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_filename</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-868"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-868" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-868"></a>            <span class="n">_visualize_graph</span><span class="p">(</span><span class="n">sympy_nodes</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">graph_filename</span><span class="p">,</span> <span class="n">graph_filename_</span><span class="p">))</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-869"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-869" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-869"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-870"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-870" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-870"></a>        <span class="k">return</span> <span class="n">callable_nodes</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-871"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-871" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-871"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-872"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-872" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-872"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-873"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-873" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-873"></a>        <span class="n">callable_nodes_group</span> <span class="o">=</span> <span class="p">[</span><span class="n">_expr_to_callable_nodes</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="s2">"expr"</span><span class="p">)]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-874"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-874" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-874"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-875"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-875" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-875"></a>        <span class="n">callable_nodes_group</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-876"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-876" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-876"></a>            <span class="n">_expr_to_callable_nodes</span><span class="p">(</span><span class="n">expr_i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"expr_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-877"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-877" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-877"></a>            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">expr_i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-878"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-878" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-878"></a>        <span class="p">]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-879"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-879" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-879"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-880"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-880" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-880"></a>    <span class="c1"># [Optional] Fused derivatives nodes that with same function to be differentiated</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-881"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-881" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-881"></a>    <span class="k">while</span> <span class="n">fuse_derivative</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-882"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-882" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-882"></a>        <span class="n">candidate_pos</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># [(group_id, node_id), ...]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-883"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-883" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-883"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-884"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-884" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-884"></a>        <span class="c1"># use 4-nested for-loop to find all potential mergeable derivative nodes</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-885"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-885" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-885"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">)):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-886"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-886" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-886"></a>            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">])):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-887"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-887" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-887"></a>                <span class="c1"># skip non-derivative node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-888"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-888" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-888"></a>                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="n">DerivativeNode</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-889"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-889" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-889"></a>                    <span class="k">continue</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-890"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-890" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-890"></a>                <span class="c1"># skip sdf function since it is always already given in data_dict</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-891"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-891" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-891"></a>                <span class="k">if</span> <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"sdf"</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-892"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-892" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-892"></a>                    <span class="k">continue</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-893"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-893" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-893"></a>                <span class="c1"># skip merged node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-894"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-894" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-894"></a>                <span class="k">if</span> <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">merged</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-895"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-895" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-895"></a>                    <span class="k">continue</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-896"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-896" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-896"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-897"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-897" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-897"></a>                <span class="n">candidate_pos</span> <span class="o">=</span> <span class="p">[[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-898"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-898" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-898"></a>                <span class="k">for</span> <span class="n">ii</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">)):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-899"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-899" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-899"></a>                    <span class="k">for</span> <span class="n">jj</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">ii</span><span class="p">])):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-900"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-900" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-900"></a>                        <span class="c1"># skip non-derivative node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-901"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-901" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-901"></a>                        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">ii</span><span class="p">][</span><span class="n">jj</span><span class="p">],</span> <span class="n">DerivativeNode</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-902"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-902" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-902"></a>                            <span class="k">continue</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-903"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-903" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-903"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-904"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-904" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-904"></a>                        <span class="c1"># skip same node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-905"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-905" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-905"></a>                        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">ii</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">==</span> <span class="n">jj</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-906"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-906" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-906"></a>                            <span class="k">continue</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-907"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-907" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-907"></a>                        <span class="c1"># skip merged node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-908"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-908" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-908"></a>                        <span class="k">if</span> <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">ii</span><span class="p">][</span><span class="n">jj</span><span class="p">]</span><span class="o">.</span><span class="n">merged</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-909"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-909" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-909"></a>                            <span class="k">continue</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-910"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-910" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-910"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-911"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-911" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-911"></a>                        <span class="c1"># has same function item</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-912"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-912" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-912"></a>                        <span class="k">if</span> <span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-913"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-913" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-913"></a>                            <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-914"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-914" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-914"></a>                            <span class="o">==</span> <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">ii</span><span class="p">][</span><span class="n">jj</span><span class="p">]</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-915"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-915" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-915"></a>                        <span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-916"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-916" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-916"></a>                            <span class="n">candidate_pos</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-917"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-917" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-917"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-918"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-918" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-918"></a>                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidate_pos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-919"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-919" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-919"></a>                    <span class="k">break</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-920"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-920" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-920"></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidate_pos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-921"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-921" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-921"></a>                <span class="k">break</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-922"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-922" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-922"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-923"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-923" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-923"></a>        <span class="c1"># merge all candidate nodes into one or more FusedDerivativeNode node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-924"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-924" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-924"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidate_pos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-925"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-925" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-925"></a>            <span class="n">fused_node_seq</span> <span class="o">=</span> <span class="n">_fuse_derivative_nodes</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-926"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-926" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-926"></a>                <span class="p">[</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid</span><span class="p">][</span><span class="n">nid</span><span class="p">]</span><span class="o">.</span><span class="n">expr</span> <span class="k">for</span> <span class="n">gid</span><span class="p">,</span> <span class="n">nid</span> <span class="ow">in</span> <span class="n">candidate_pos</span><span class="p">]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-927"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-927" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-927"></a>            <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-928"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-928" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-928"></a>            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-929"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-929" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-929"></a>                <span class="n">fused_node_seq</span><span class="p">,</span> <span class="nb">list</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-930"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-930" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-930"></a>            <span class="p">),</span> <span class="s2">"'fused_node_seq' should be list of 'FusedDerivativeNode'"</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-931"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-931" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-931"></a>            <span class="n">gid0</span><span class="p">,</span> <span class="n">nid0</span> <span class="o">=</span> <span class="n">candidate_pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-932"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-932" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-932"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-933"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-933" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-933"></a>                <span class="sa">f</span><span class="s2">"Fused </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">candidate_pos</span><span class="p">)</span><span class="si">}</span><span class="s2"> derivatives nodes: "</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-934"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-934" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-934"></a>                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">[</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">expr</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">candidate_pos</span><span class="p">]</span><span class="si">}</span><span class="s2"> into"</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-935"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-935" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-935"></a>                <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fused_node_seq</span><span class="p">)</span><span class="si">}</span><span class="s2"> fuse node sequence: </span><span class="si">{</span><span class="n">fused_node_seq</span><span class="si">}</span><span class="s2"> at position: ([</span><span class="si">{</span><span class="n">gid0</span><span class="si">}</span><span class="s2">][</span><span class="si">{</span><span class="n">nid0</span><span class="si">}</span><span class="s2">])"</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-936"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-936" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-936"></a>            <span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-937"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-937" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-937"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-938"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-938" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-938"></a>            <span class="c1"># mark merged node</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-939"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-939" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-939"></a>            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">gid</span><span class="p">,</span> <span class="n">nid</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">candidate_pos</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-940"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-940" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-940"></a>                <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid</span><span class="p">][</span><span class="n">nid</span><span class="p">],</span> <span class="n">DerivativeNode</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-941"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-941" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-941"></a>                <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid</span><span class="p">][</span><span class="n">nid</span><span class="p">]</span><span class="o">.</span><span class="n">merged</span> <span class="o">=</span> <span class="kc">True</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-942"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-942" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-942"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-943"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-943" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-943"></a>            <span class="c1"># replace first mergeable node with fused node sequence(packed in list)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-944"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-944" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-944"></a>            <span class="c1"># then mask the rest merged node to None(except [gid0, nid0])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-945"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-945" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-945"></a>            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">gid</span><span class="p">,</span> <span class="n">nid</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">candidate_pos</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-946"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-946" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-946"></a>                <span class="c1"># keep the end node of each group to avoid generating empty callable</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-947"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-947" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-947"></a>                <span class="c1"># node sequence, this will not effect performance since cache strategy</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-948"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-948" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-948"></a>                <span class="c1"># in Node.forward</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-949"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-949" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-949"></a>                <span class="k">if</span> <span class="n">nid</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-950"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-950" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-950"></a>                    <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid</span><span class="p">][</span><span class="n">nid</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-951"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-951" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-951"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-952"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-952" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-952"></a>            <span class="k">if</span> <span class="n">nid0</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid0</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-953"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-953" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-953"></a>                <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid0</span><span class="p">]</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">nid0</span><span class="p">,</span> <span class="n">fused_node_seq</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-954"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-954" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-954"></a>            <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-955"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-955" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-955"></a>                <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">gid0</span><span class="p">][</span><span class="n">nid0</span><span class="p">]</span> <span class="o">=</span> <span class="n">fused_node_seq</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-956"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-956" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-956"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-957"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-957" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-957"></a>            <span class="c1"># re-organize callable_nodes_group, remove None element and unpack list</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-958"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-958" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-958"></a>            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">)):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-959"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-959" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-959"></a>                <span class="n">tmp</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-960"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-960" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-960"></a>                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">])):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-961"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-961" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-961"></a>                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-962"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-962" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-962"></a>                        <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="p">(</span><span class="n">Node</span><span class="p">,</span> <span class="n">FusedDerivativeNode</span><span class="p">)</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-963"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-963" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-963"></a>                    <span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-964"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-964" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-964"></a>                        <span class="n">tmp</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-965"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-965" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-965"></a>                    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-966"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-966" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-966"></a>                        <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">FusedDerivativeNode</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-967"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-967" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-967"></a>                    <span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-968"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-968" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-968"></a>                        <span class="n">tmp</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-969"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-969" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-969"></a>                    <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-970"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-970" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-970"></a>                        <span class="k">assert</span> <span class="p">(</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-971"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-971" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-971"></a>                            <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-972"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-972" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-972"></a>                        <span class="p">),</span> <span class="sa">f</span><span class="s2">"Unexpected element: </span><span class="si">{</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-973"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-973" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-973"></a>                <span class="n">callable_nodes_group</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">tmp</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-974"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-974" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-974"></a>        <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-975"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-975" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-975"></a>            <span class="c1"># exit while loop if no more fused</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-976"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-976" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-976"></a>            <span class="k">break</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-977"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-977" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-977"></a>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-978"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-978" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-978"></a>    <span class="c1"># Compose callable nodes into one callable object</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-979"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-979" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-979"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-980"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-980" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-980"></a>        <span class="k">return</span> <span class="n">ComposedNode</span><span class="p">(</span><span class="n">callable_nodes_group</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-981"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-981" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-981"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="ppsci.utils.symbolic.lambdify--source--__span-0-982"><a id="ppsci.utils.symbolic.lambdify--source--__codelineno-0-982" name="ppsci.utils.symbolic.lambdify--source--__codelineno-0-982"></a>        <span class="k">return</span> <span class="p">[</span><span class="n">ComposedNode</span><span class="p">(</span><span class="n">callable_nodes</span><span class="p">)</span> <span class="k">for</span> <span class="n">callable_nodes</span> <span class="ow">in</span> <span class="n">callable_nodes_group</span><span class="p">]</span>
-</span></code></pre></div></td></tr></table></div>
-            </details>
     </div>
 
 </div>
@@ -6221,6 +5666,46 @@ with necessary input(s) data in dict given.</p>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../save_load/" class="md-footer__link md-footer__link--prev" aria-label="Previous: ppsci.utils.save_load">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                ppsci.utils.save_load
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../validate/" class="md-footer__link md-footer__link--next" aria-label="Next: ppsci.validate">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                ppsci.validate
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
@@ -6254,10 +5739,10 @@ with necessary input(s) data in dict given.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.sections","navigation.top","search.suggest","navigation.instant","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","navigation.top","navigation.path","navigation.footer","toc.follow","search.suggest","search.share","content.code.copy","content.code.select","content.code.annotate","search.highlight","content.tabs.link","content.action.edit","content.action.view","content.tooltips","content.footnote.tooltips","navigation.instant"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"provider":"mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../javascripts/bd_statistics.js"></script>
@@ -6266,7 +5751,7 @@ with necessary input(s) data in dict given.</p>
       
         <script src="../../../javascripts/contributors.js"></script>
       
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="../../../javascripts/asciinema.js"></script>
       
     
   </body>

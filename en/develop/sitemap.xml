@@ -25,7 +25,7 @@
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/api/data/process/transform/</loc>
       </url>
       <url>
-        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/api/depoly/python_infer/</loc>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/api/deploy/python_infer/</loc>
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/api/equation/</loc>
@@ -92,9 +92,6 @@
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/api/visualize/</loc>
-      </url>
-      <url>
-        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/cooperation/</loc>
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/development/</loc>
@@ -214,6 +211,9 @@
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/gencast/</loc>
       </url>
       <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/gpinn/</loc>
+      </url>
+      <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/graphcast/</loc>
       </url>
       <url>
@@ -263,6 +263,9 @@
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/moflow/</loc>
+      </url>
+      <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/mosaic/</loc>
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/neuraloperator/</loc>
@@ -322,6 +325,9 @@
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/stafnet/</loc>
       </url>
       <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/stldm/</loc>
+      </url>
+      <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/synthemol/</loc>
       </url>
       <url>
@@ -343,6 +349,9 @@
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/transolver/</loc>
       </url>
       <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/ucast/</loc>
+      </url>
+      <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/unetformer/</loc>
       </url>
       <url>
@@ -353,6 +362,9 @@
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/volterra_ide/</loc>
+      </url>
+      <url>
+        <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/weather_rf/</loc>
       </url>
       <url>
         <loc>https://hydrogensulfate.github.io/PaddleScience/en/develop/examples/wgan_gp/</loc>
